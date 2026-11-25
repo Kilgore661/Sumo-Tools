@@ -545,6 +545,36 @@ support, extreme values, stability across nearby iterations and sensitivity
 to aggregation. Such an audit would make the judgement inspectable; it would
 not convert it into independent validation.
 
+### Proposed rank-pair consistency check
+
+For each represented matchup between two side-free chii, the website shows
+the observed win fraction and the probability obtained by putting the two
+fixed P89 values into the Elo expectation with \(q=400\). This comparison
+tests the probability differences implied by the initialisation table itself.
+Every rikishi at a given chii has the same representative rating for this
+calculation.
+
+Some agreement is plausible because historical results through September
+2026 helped fit P89. It is also compatible with the full model outperforming
+the stronger-chii rule. The table can capture an average difference between
+ranks while individual bout histories help Elo-89 distinguish the actual
+opponents. The [matched winner-selection comparison](../../analysis/chii_prediction/docs/Findings.md)
+supports the full model on the historical record.
+
+The two curves appear similar on visual inspection. Quantitative comparison
+remains open. An audit could measure correlation within selected-rank traces
+and report bout-weighted absolute gaps in percentage points, using each
+underlying rank pair once in pooled summaries. Correlation measures whether
+the curves move together. Absolute gaps show whether the probabilities agree
+in magnitude. Both should be read with the number of observed bouts behind
+each matchup.
+
+Material disagreement on well-supported matchups would warrant investigating
+the table, the probability scale and the schedule. Agreement would support
+the historical consistency of P89 alongside the separate result for the
+complete model. Testing how well the fixed table generalises requires bouts
+outside the fitting history.
+
 ## What has and has not been established
 
 The retained P89 artifact has passed strict schema and hash checks, a complete

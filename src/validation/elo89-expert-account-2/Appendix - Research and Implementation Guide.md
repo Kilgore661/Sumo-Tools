@@ -147,10 +147,11 @@ is in [`accounting.py`](../../analysis/elo89_normalisation/accounting.py).
 ## Chii as evidence and baseline
 
 The [chii prediction findings](../../analysis/chii_prediction/docs/Findings.md)
-measure how often the stronger chii wins on the declared historical snapshot.
-This is a descriptive favourite-selection baseline, not a fitted probability
-model and not a matched demonstration that chii is better or worse than
-Elo-89.
+record the standalone stronger-chii baseline and a later matched
+winner-selection comparison with production Elo-89. The latter compares
+categorical accuracy on the same bouts. The proposed
+[P89 rank-pair consistency check](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#proposed-rank-pair-consistency-check)
+would compare probabilities and observed win fractions.
 
 The measurement and interpretation issues are developed more broadly in
 [Chii and the Measurement of Strength](../../analysis/docs/2026%2009%2026%20Chii%20and%20the%20Measurement%20of%20Strength.md).
@@ -180,6 +181,8 @@ The main retained empirical comparisons are:
 | How large are normalisation contributions? | [Normalisation investigation](../../analysis/elo89_normalisation/docs/Normalisation%20Investigation.md) | Diagnostic rather than a new model-selection gate |
 | Does a fixed mean stabilise every chii? | [Per-chii drift findings](../../analysis/elo89_normalisation/docs/Per-Chii%20Drift%20Findings.md) | Descriptive historical audit |
 | How often does the stronger chii win? | [Chii findings](../../analysis/chii_prediction/docs/Findings.md) | Favourite accuracy, not a probability comparison |
+| Does production Elo-89 pick more winners than stronger chii? | [Matched chii findings](../../analysis/chii_prediction/docs/Findings.md#matched-production-elo89-comparison) | Retrospective, with the same bout denominator for both rules |
+| Do P89-implied rank-pair probabilities match observed rates? | [Appendix B](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#proposed-rank-pair-consistency-check) | Visual comparison available. Quantitative check remains open. |
 
 No comparable completed experiment in the repository establishes superiority
 over a Glicko-like uncertainty model, a dynamic Bayesian paired-comparison

@@ -144,9 +144,36 @@ An independent chii-order probe found that choosing the stronger chii selected
 the winner in 52.637% of 579,412 eligible unequal-chii bouts, with a rate above
 50% in every reported division group.
 
-This establishes that chii order is informative. It does not provide a matched
-winner-selection comparison between chii and Elo-89, and it does not justify
-treating the stronger chii as certain to win.
+Chii order therefore supplies an informative baseline for picking winners.
+The rule makes a categorical choice and assigns no win probability.
+
+### Production Elo-89 beat the stronger-chii rule on matched bouts
+
+The [matched comparison](../../analysis/chii_prediction/docs/Findings.md)
+evaluated both rules on the same 583,115 bouts from January 1989 through
+November 2026. Production Elo-89 selected 57.774% of winners and the
+stronger-chii rule selected 52.635%. The advantage was 5.139 percentage points,
+with a two-sided 95% basho-block bootstrap interval of 4.868 to 5.405 points.
+Both predeclared one-sided criteria were met. Elo-89 beat stronger chii, and
+stronger chii beat random choice.
+
+This was a necessary retrospective check on the case for using the full
+model as a winner selector. Failure would have weakened the case for using
+the more elaborate model in place of a simple banzuke rule. Passing supports
+the current construction on this record. P89 was fitted using much of the
+evaluation history. The comparison scores the complete replay, leaving the
+contribution of P89 alone and performance on unseen bouts as separate
+questions.
+
+There is a complementary check on the initialisation table itself. The
+website's Win Probability by Ranks chart compares historical win rates for
+scheduled rank pairs with the probabilities implied by the two fixed P89
+values. P89 can capture outcome information associated with rank while the
+full model uses individual bout histories to improve on rank alone. The
+curves appear similar on visual inspection. Their agreement has yet to be
+quantified. If it holds up, the two checks would support the coherence of the
+approach at the level of both the entrant prior and the complete rating
+model. See [Appendix B](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#proposed-rank-pair-consistency-check).
 
 ### Normalisation effects have been measured
 
@@ -256,6 +283,8 @@ The project has not established that:
 - a fixed population mean makes equal ratings fully comparable across eras;
 - the lowest ranks are as reliably estimated as mature upper-division
   populations;
+- probabilities derived from fixed P89 values reproduce observed rank-pair
+  win rates to a measured degree across the represented schedule;
 - Elo-89 beats a fitted probabilistic chii model, an uncertainty-aware model,
   a dynamic paired-comparison model or every other reasonable family; or
 - retrospective superiority will persist prospectively.

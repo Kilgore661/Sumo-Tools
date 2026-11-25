@@ -68,9 +68,10 @@ baselines for more elaborate models.
 
 The chii probe, for example, found that the stronger chii won 52.637% of
 eligible unequal-chii bouts on its declared snapshot. That makes chii an
-informative baseline. It does not supply a calibrated probability model or a
-matched comparison showing whether its favourite wins more often than
-Elo-89's.
+informative baseline for categorical winner selection. A later
+[matched comparison](../../analysis/chii_prediction/docs/Findings.md) found
+that production Elo-89 picked more winners than the stronger-chii rule. A
+fitted probability model based on chii would be a separate alternative.
 
 ## Alternatives within the Elo family
 
@@ -181,7 +182,7 @@ The status of an alternative matters.
 | Equal versus informed first ratings | Controlled retrospective comparison |
 | No population adjustment versus whole-population preservation | Direct retrospective comparison with the first-rating input held fixed |
 | Informed first-rating tables | Evaluated retrospectively within their fitting history; P89 inherits a tested fitted-source lineage and has replay/build verification, but the incremental predictive effect of support-weighted aggregation was not isolated |
-| Chii order as a favourite | Separate descriptive baseline, not a matched probability comparison |
+| Chii order as a favourite | Descriptive baseline and completed matched comparison of winner accuracy against production Elo-89 |
 | Comprehensive \(q\) or expectation-curve search | Not performed for the final contract |
 | Uncertainty evolution during inactivity | Not evaluated comparatively |
 | Uncertainty-aware Elo family | Not evaluated comparatively |
