@@ -39,29 +39,46 @@ wins behind each empirical rate. [Site data producer](../../../../../analysis/si
    are complementary views of the same bouts. Orient signed gaps consistently
    by taking the higher chii as the selected side.
 3. Report same-chii matchups separately. P89 assigns them 50% by construction.
-   For the division breakdown, group bouts with both ranks in the same
-   division and report cross-division pairs separately.
+   Use distinct-chii matchups for the primary score. For the division
+   breakdown, group bouts with both ranks in the same division and report
+   cross-division pairs separately.
 
 ## How to measure similarity
 
 - **Magnitude, primary measure.** Compute the bout-weighted mean absolute
   gap between observed and predicted probabilities, in percentage points.
-  Report it overall and by division, alongside bout and distinct-pair
-  counts.
+  Report it overall and by division using all matched distinct-chii pairs,
+  alongside bout and distinct-pair counts. Repeat the calculation using
+  only pairs that meet the support rule and report the counts and shares
+  of pairs and bouts retained. Many sparse pairs can affect the full
+  summary even though each carries little weight.
 - **Shape.** Measure correlation within each selected-rank trace across its
   opponent ranks. Report how much support each trace has and flag traces
   with too few points or no variation. Keep pooled correlation secondary,
   since broad rank ordering can make it high even when particular traces
   disagree.
-- **Systematic differences.** Inspect signed gaps for well-supported pairs,
-  including whether P89 tends to overstate the higher rank's chances.
-  Retain the observed confidence intervals and bout counts so readers can
-  distinguish well-supported discrepancies from noisy rates.
+- **Systematic differences.** Define signed gaps as observed minus predicted
+  for the higher chii. Negative gaps indicate that P89 overstates the higher
+  rank's chances. Use the support rule to decide which individual pairs to
+  highlight. Retain the observed confidence intervals and support counts in
+  the pair table.
+- **Aggregated matchups.** Include sparse pairs in prespecified groups with
+  a clear interpretation, such as within-division matchups by rank distance
+  or matchups across a particular division boundary. For each group,
+  compare the total higher-chii wins divided by total bouts with the
+  bout-weighted mean of the P89 probabilities for those same bouts. Report
+  the pooled signed gap alongside the within-group bout-weighted mean
+  absolute pair gap, plus bout and distinct-pair counts. Opposite errors can
+  cancel in the signed gap even when individual pairs differ substantially.
 
 ## Decision and interpretation
 
-Agree on a practically meaningful tolerance for the primary gap, and a
-support rule for the diagnostics, before examining the discrepancies.
+Before examining gaps, define the matchup groups and the minimum support for
+highlighting individual pairs. Consider both the number of bouts and how
+many distinct basho they span. The trace CSVs provide bout counts. Counting
+distinct basho per pair requires the underlying bout records or counts by
+pair and basho. Agree on a practically meaningful tolerance for the primary
+gap if one can be justified.
 Correlation alone cannot establish agreement in probability. If no tolerance
 can be justified, report the measured agreement without a pass/fail verdict.
 The initial comparison can use the existing CSVs. If the decision requires
@@ -78,9 +95,11 @@ Performance on bouts after the fitting cutoff is a separate test.
 ## Deliverables
 
 Produce an auditable table of the matched rank pairs, a summary of the
-overall and division-level gaps, and the trace-level correlations. Explain
+overall and division-level gaps with the support sensitivity check, summaries
+for the aggregated matchup groups, and the trace-level correlations. Explain
 which rank pairs account for the largest well-supported disagreements and
 give a conclusion scoped to the declared History snapshot.
 
-Start by reviewing the comparison scope and settling the tolerance and
-support rules. Then run the comparison against the frozen inputs.
+Start by reviewing the comparison scope and settling the support rules,
+matchup groups and any tolerance. Then run the comparison against the frozen
+inputs.
