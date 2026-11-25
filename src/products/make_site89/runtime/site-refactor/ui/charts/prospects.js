@@ -1,5 +1,6 @@
 import { escapeHtml } from "../../utils/html.js";
-import { PLOTLY_CONFIG, axisTitle } from "./shared.js";
+import { LEGEND_BEHAVIOR, LEGEND_ISOLATION_CONFIG, attachLegendIsolationHandler, purgeLegendPlot } from "./legend.js";
+import { axisTitle } from "./shared.js";
 
 const COLORS = ["#ab63fa", "#ef553b", "#636efa", "#00cc96", "#ffa15a", "#19d3f3"];
 const SUPPORT = { supported: "#00a651", low: "#ffb000", very_low: "#e31a1c" };
@@ -220,7 +221,7 @@ function renderProspectsPlot(artifact, data, selected, axis, hidden = new Set())
   const host = document.getElementById("prospects-chart");
   if (!host) return;
   if (!selected.length) {
-    if (window.Plotly && host.on) Plotly.purge(host);
+    if (window.Plotly) purgeLegendPlot(host);
     host.innerHTML = '<p class="career-comparison-empty">Add one or more rikishi.</p>';
     return;
   }
@@ -230,7 +231,8 @@ function renderProspectsPlot(artifact, data, selected, axis, hidden = new Set())
   }
   if (host.querySelector(".career-comparison-empty")) host.innerHTML = "";
   const traces = prospectsTraces(data, selected, axis, hidden);
-  Plotly.react(host, traces, prospectsLayout(artifact, axis), PLOTLY_CONFIG).then(() => attachProspectsLegendHandler(host));
+  Plotly.react(host, traces, prospectsLayout(artifact, axis), LEGEND_ISOLATION_CONFIG)
+    .then(() => attachLegendIsolationHandler(host, syncProspectsVisibilityFromPlot));
 }
 
 function prospectsLayout(artifact, axis) {
@@ -251,31 +253,12 @@ function prospectsLayout(artifact, axis) {
     },
     hovermode: "closest",
     legend: {
+      ...LEGEND_BEHAVIOR,
       title: { text: artifact.provenance?.legend_title || "Rikishi" },
-      orientation: "v", yanchor: "top", y: 1, xanchor: "left", x: 1.02, groupclick: "togglegroup",
+      orientation: "v", yanchor: "top", y: 1, xanchor: "left", x: 1.02,
     },
     font: { family: "Arial, Helvetica, sans-serif", color: "#ffffff" },
   };
-}
-
-function attachProspectsLegendHandler(host) {
-  if (!host.on || host.__prospectsLegendHandlerAttached) return;
-  host.__prospectsLegendHandlerAttached = true;
-  host.on("plotly_legendclick", () => {
-    requestAnimationFrame(() => syncProspectsVisibilityFromPlot(host));
-  });
-  host.on("plotly_restyle", () => syncProspectsVisibilityFromPlot(host));
-  host.on("plotly_legenddoubleclick", event => {
-    const target = host.data[event.curveNumber]?.meta?.rikishiId;
-    if (!target) return false;
-    for (const id of state.selected) {
-      if (id === target) state.hidden.delete(id); else state.hidden.add(id);
-    }
-    const visibility = host.data.map(trace => trace.meta?.rikishiId === target ? true : "legendonly");
-    Plotly.restyle(host, { visible: visibility });
-    syncProspectsVisibilityControls();
-    return false;
-  });
 }
 
 function syncProspectsVisibilityFromPlot(host) {

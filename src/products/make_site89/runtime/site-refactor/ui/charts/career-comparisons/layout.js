@@ -1,4 +1,5 @@
 import { axisTitle } from "../shared.js";
+import { LEGEND_BEHAVIOR } from "../legend.js";
 import { buildChiiScale } from "./chii-scale.js";
 import { usesChiiAxis } from "./mode.js";
 import { careerComparisonTraces } from "./traces.js";
@@ -22,6 +23,7 @@ function careerComparisonLayout(artifact, state, data, traces = null) {
     ...yAxes,
     hovermode: "closest",
     legend: {
+      ...LEGEND_BEHAVIOR,
       title: { text: artifact.provenance.legend_title || "" },
       orientation: "v",
       yanchor: "top",

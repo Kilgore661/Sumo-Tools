@@ -54,6 +54,7 @@ function groupedLineTraces(artifact, rowsBySource, state = {}) {
   const trace = groupedLineTraceSpec(artifact);
   const groups = chartGroupOrder(artifact, rows, trace);
   const defaultVisible = artifact.provenance.default_visible || [];
+  const hoverDecimalPlaces = artifact.provenance.hover_y_decimal_places;
   return groups.map(group => {
     const groupRows = rows.filter(row => row[trace.group_by] === group);
     const plotlyTrace = {
@@ -68,6 +69,9 @@ function groupedLineTraces(artifact, rowsBySource, state = {}) {
         (artifact.provenance.hover_fields || []).map(field => row[field])
       ),
     };
+    if (Number.isInteger(hoverDecimalPlaces)) {
+      plotlyTrace.text = plotlyTrace.y.map(value => value?.toFixed(hoverDecimalPlaces) ?? "");
+    }
     const errorFields = trace.error_y || [];
     if (state.error_bars && errorFields.length === 2) {
       const lower = errorFields[0];

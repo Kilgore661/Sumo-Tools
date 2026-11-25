@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-import { attachGroupedLineLegendHandler, groupedChartLayout, groupedLineTraces, groupedLineVisibility, strictLegendVisibility } from "../src/products/make_site89/runtime/site-refactor/ui/charts/generic.js";
+import { groupedChartLayout, groupedLineTraces, groupedLineVisibility, renderGroupedLinePlot, strictLegendVisibility } from "../src/products/make_site89/runtime/site-refactor/ui/charts/generic.js";
 
 const artifact = {
   id: "average_age_by_division",
@@ -83,11 +83,21 @@ assert.equal(groupedLayout.legend.itemdoubleclick, false);
 
 const handlers = {};
 const restyles = [];
-globalThis.Plotly = { restyle: (...args) => restyles.push(args) };
 const host = {
   data: [{ name: "Makuuchi", visible: true }, { name: "Juryo", visible: "legendonly" }],
   on: (eventName, handler) => { handlers[eventName] = handler; },
 };
-attachGroupedLineLegendHandler(host);
+globalThis.document = { getElementById: () => host };
+globalThis.window = globalThis;
+globalThis.Plotly = {
+  react: async (_host, _traces, _layout, config) => {
+    assert.equal(config.doubleClickDelay, 500);
+  },
+  restyle: (...args) => restyles.push(args),
+};
+renderGroupedLinePlot(artifact, rowsBySource);
+await Promise.resolve();
 assert.equal(handlers.plotly_legenddoubleclick({ curveNumber: 0 }), false);
 assert.deepEqual(restyles[0][1], { visible: [true, "legendonly"] });
+assert.equal(handlers.plotly_legenddoubleclick({ curveNumber: 1 }), false);
+assert.deepEqual(restyles[1][1], { visible: ["legendonly", true] });

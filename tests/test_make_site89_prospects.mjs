@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { strictLegendVisibility } from "../src/products/make_site89/runtime/site-refactor/ui/charts/legend.js";
 
 import {
   prospectsLayout,
@@ -62,6 +63,16 @@ test("Prospects layout uses the transparent site chart theme", () => {
   assert.equal(layout.paper_bgcolor, "rgba(0,0,0,0)");
   assert.equal(layout.plot_bgcolor, "rgba(0,0,0,0)");
   assert.equal(layout.font.color, "#ffffff");
+  assert.equal(layout.legend.groupclick, "togglegroup");
+});
+
+test("isolating a Prospects legend entry keeps the rikishi's companion markers", () => {
+  const traces = prospectsTraces({
+    ...data,
+    points_by_rikishi: { ...data.points_by_rikishi, 3: data.points_by_rikishi[2] },
+  }, ["2", "3"], "age");
+  assert.deepEqual(strictLegendVisibility(traces, 0),
+    [true, true, true, "legendonly", "legendonly", "legendonly"]);
 });
 
 test("Prospects traces include a thin line, support marker, and attainment star", () => {

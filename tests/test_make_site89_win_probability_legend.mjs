@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+
+import { renderStandingWinProbabilityPlot } from "../src/products/make_site89/runtime/site-refactor/ui/charts/standing-win-probability.js";
+
+const artifact = {
+  data_sources: [{ id: "observed" }],
+  traces: [{ x: "opponent_chii", y: "p_selected_wins", group_by: "selected_chii" }],
+  provenance: {
+    selected_order_field: "selected_ordinal", x_order_field: "opponent_ordinal",
+  },
+  x_axis: { label: "Opponent rank" },
+  y_axis: { label: "Win probability", minimum: 0, maximum: 1 },
+};
+const rowsBySource = { observed: ["M1", "M2", "J1"].map((chii, index) => ({
+  selected_chii: chii, opponent_chii: chii,
+  selected_ordinal: index, opponent_ordinal: index, p_selected_wins: 0.5,
+})) };
+const handlers = {};
+const host = { on(event, callback) { handlers[event] = callback; } };
+let categoryOrder;
+globalThis.document = { getElementById: () => host };
+globalThis.window = globalThis;
+globalThis.Plotly = {
+  async react(_host, traces, _layout, config) {
+    assert.equal(config.doubleClickDelay, 500);
+    host.data = traces;
+  },
+  async restyle(_host, { visible }) {
+    host.data.forEach((trace, index) => { trace.visible = visible[index]; });
+    handlers.plotly_restyle();
+  },
+  relayout(_host, update) {
+    categoryOrder = update["xaxis.categoryarray"];
+  },
+};
+
+renderStandingWinProbabilityPlot(artifact, { division: "All" }, rowsBySource);
+await Promise.resolve();
+assert.equal(handlers.plotly_legenddoubleclick({ curveNumber: 2 }), false);
+await Promise.resolve();
+assert.deepEqual(host.data.map(trace => trace.visible), ["legendonly", "legendonly", true]);
+assert.deepEqual(categoryOrder, ["J1"]);
+
+handlers.plotly_legenddoubleclick({ curveNumber: 0 });
+await Promise.resolve();
+assert.deepEqual(host.data.map(trace => trace.visible), [true, "legendonly", "legendonly"]);
+assert.deepEqual(categoryOrder, ["M1"]);
+
+renderStandingWinProbabilityPlot(artifact, { division: "Makuuchi" }, rowsBySource);
+await Promise.resolve();
+assert.deepEqual(host.data.map(trace => trace.name), ["M1", "M2"]);
+handlers.plotly_legenddoubleclick({ curveNumber: 1 });
+await Promise.resolve();
+assert.deepEqual(host.data.map(trace => trace.visible), ["legendonly", true]);
+assert.deepEqual(categoryOrder, ["M2"]);

@@ -1,6 +1,7 @@
 // Plotly layout builders for generic artifact-driven chart renderers.
 
 import { dateLikeDisplay } from "../../utils/display.js";
+import { LEGEND_BEHAVIOR } from "./legend.js";
 import {
   axisRange,
   axisTitle,
@@ -49,6 +50,7 @@ function stackedBarLayout(artifact, rowsBySource) {
     },
     hovermode: "closest",
     legend: {
+      ...LEGEND_BEHAVIOR,
       title: { text: artifact.provenance.legend_title || "" },
       orientation: "v",
       yanchor: "top",
@@ -99,14 +101,13 @@ function groupedChartLayout(artifact, rowsBySource) {
     },
     hovermode: "closest",
     legend: {
+      ...LEGEND_BEHAVIOR,
       title: { text: artifact.provenance.legend_title || "" },
       orientation: "v",
       yanchor: "top",
       y: 1,
       xanchor: "left",
       x: 1.02,
-      itemclick: "toggle",
-      itemdoubleclick: false,
     },
     font: {
       family: "Arial, Helvetica, sans-serif",

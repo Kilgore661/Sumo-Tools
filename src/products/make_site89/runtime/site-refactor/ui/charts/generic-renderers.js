@@ -2,10 +2,11 @@
 
 import { escapeHtml } from "../../utils/html.js";
 import {
-  PLOTLY_CONFIG,
-  chartElementId,
-  chartRows,
-} from "./shared.js";
+  LEGEND_ISOLATION_CONFIG,
+  attachLegendIsolationHandler,
+  strictLegendVisibility,
+} from "./legend.js";
+import { PLOTLY_CONFIG, chartElementId, chartRows } from "./shared.js";
 import {
   categoryBarTrace,
   groupedLineTraces,
@@ -128,25 +129,8 @@ function renderGroupedLinePlot(artifact, rowsBySource, state = {}) {
     host,
     groupedLineTraces(artifact, rowsBySource, state),
     groupedChartLayout(artifact, rowsBySource),
-    PLOTLY_CONFIG
-  ).then(() => attachGroupedLineLegendHandler(host));
-}
-
-function attachGroupedLineLegendHandler(host) {
-  if (!host?.on || host.__groupedLineLegendHandlerAttached) return;
-  host.__groupedLineLegendHandlerAttached = true;
-  host.on("plotly_legenddoubleclick", event => {
-    const visibility = strictLegendVisibility(host.data || [], event.curveNumber);
-    if (visibility) Plotly.restyle(host, { visible: visibility });
-    return false;
-  });
-}
-
-function strictLegendVisibility(traces, selectedIndex) {
-  if (!Number.isInteger(selectedIndex) || selectedIndex < 0 || selectedIndex >= traces.length) {
-    return null;
-  }
-  return traces.map((_, index) => index === selectedIndex ? true : "legendonly");
+    LEGEND_ISOLATION_CONFIG
+  ).then(() => attachLegendIsolationHandler(host));
 }
 
 function groupedLineVisibility(host) {
@@ -168,8 +152,8 @@ function renderStackedBarPlot(artifact, rowsBySource) {
     host,
     stackedBarTraces(artifact, rowsBySource),
     stackedBarLayout(artifact, rowsBySource),
-    PLOTLY_CONFIG
-  );
+    LEGEND_ISOLATION_CONFIG
+  ).then(() => attachLegendIsolationHandler(host));
 }
 
 export {
@@ -182,7 +166,7 @@ export {
   renderOrderedPointPlot,
   renderGroupedLinePlot,
   groupedLineVisibility,
-  attachGroupedLineLegendHandler,
+  attachLegendIsolationHandler as attachGroupedLineLegendHandler,
   strictLegendVisibility,
   renderStackedBarPlot,
 };

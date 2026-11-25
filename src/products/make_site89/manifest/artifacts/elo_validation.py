@@ -40,9 +40,10 @@ ELO_VALIDATION_ARTIFACT = ChartArtifact(
             "All divisions", "Makuuchi", "Juryo", "Makushita", "Sandanme", "Jonidan", "Jonokuchi",
         ),
         "hover_fields": ("start", "bouts"),
+        "hover_y_decimal_places": 2,
         "hover_template": (
             "<b>%{fullData.name}</b><br>%{customdata[0]} to %{x|%Y/%m}<br>"
-            "Elo89 accuracy edge: %{y:+.2f} pp<br>Matched bouts: %{customdata[1]:,d}<extra></extra>"
+            "Elo89 accuracy edge: %{text} pp<br>Matched bouts: %{customdata[1]:,d}<extra></extra>"
         ),
     },
     notes=(

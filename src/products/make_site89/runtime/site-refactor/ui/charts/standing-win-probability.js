@@ -2,7 +2,8 @@
 
 import { compareValues } from "../tables.js";
 import { escapeHtml } from "../../utils/html.js";
-import { PLOTLY_CONFIG, axisRange, axisTitle } from "./shared.js";
+import { LEGEND_BEHAVIOR, LEGEND_ISOLATION_CONFIG, attachLegendIsolationHandler } from "./legend.js";
+import { axisRange, axisTitle } from "./shared.js";
 
 // Render the title and Plotly host for the selected rank win probability source.
 function renderStandingWinProbabilityChart(artifact, state, rowsBySource) {
@@ -34,27 +35,8 @@ function renderStandingWinProbabilityPlot(artifact, state, rowsBySource) {
     host,
     traces,
     standingWinProbabilityLayout(artifact, traces),
-    PLOTLY_CONFIG
-  ).then(() => {
-    if (!host.on) return;
-    if (host.__standingWinProbabilityHandlersAttached) return;
-    host.__standingWinProbabilityHandlersAttached = true;
-    host.on("plotly_restyle", () => {
-      syncStandingCategoryAxis(host);
-    });
-    host.on("plotly_legenddoubleclick", event => {
-      const target = host.data[event.curveNumber];
-      if (!target) return false;
-      const visibility = host.data.map((trace, index) => {
-        if (trace.meta?.division !== target.meta?.division) return false;
-        return index === event.curveNumber ? true : "legendonly";
-      });
-      Plotly.restyle(host, { visible: visibility }).then(() => {
-        syncStandingCategoryAxis(host);
-      });
-      return false;
-    });
-  });
+    LEGEND_ISOLATION_CONFIG
+  ).then(() => attachLegendIsolationHandler(host, syncStandingCategoryAxis));
 }
 
 // Build the visible/legendonly Plotly traces for the selected source and division.
@@ -82,7 +64,6 @@ function standingWinProbabilityGroups(artifact, state, rows, trace) {
   return [...groups.entries()]
     .map(([key, groupRows]) => ({
       key,
-      division: divisionForStandingChii(key),
       order: Number(groupRows[0]?.[selectedOrderField]) || 0,
       rows: groupRows.sort((left, right) =>
         compareValues(Number(left[xOrderField]) || 0, Number(right[xOrderField]) || 0)
@@ -101,7 +82,6 @@ function standingWinProbabilityTrace(artifact, state, source, group, trace, sele
     x: group.rows.map(row => row[trace.x]),
     y: group.rows.map(row => Number(row[trace.y])),
     visible: standingTraceVisible(group, selectedTraceKey),
-    meta: { division: group.division },
     customdata: group.rows.map(row => standingWinProbabilityCustomData(source, row)),
     hovertemplate: standingWinProbabilityHoverTemplate(source),
   };
@@ -215,8 +195,7 @@ function standingWinProbabilityLayout(artifact, traces) {
     hovermode: "closest",
     legend: {
       title: { text: artifact.provenance.legend_title || "" },
-      itemclick: "toggle",
-      itemdoubleclick: false,
+      ...LEGEND_BEHAVIOR,
     },
     font: {
       family: "Arial, Helvetica, sans-serif",

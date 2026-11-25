@@ -1,6 +1,7 @@
 // Career Length chart runtime view handling.
 
 import { escapeHtml } from "../../utils/html.js";
+import { LEGEND_BEHAVIOR, LEGEND_ISOLATION_CONFIG, attachLegendIsolationHandler } from "./legend.js";
 import { PLOTLY_CONFIG, axisTitle } from "./shared.js";
 
 // Render the selected Career Length view, which may be a table or Plotly host.
@@ -27,12 +28,16 @@ function renderCareerLengthPlot(artifact, state, rowsBySource) {
     host.innerHTML = "<p>Plotly is not available.</p>";
     return;
   }
+  const traces = careerLengthTraces(view, rowsBySource[state.view] || []);
+  const hasMultipleTraces = traces.length > 1;
   Plotly.react(
     host,
-    careerLengthTraces(view, rowsBySource[state.view] || []),
+    traces,
     careerLengthLayout(view),
-    PLOTLY_CONFIG
-  );
+    hasMultipleTraces ? LEGEND_ISOLATION_CONFIG : PLOTLY_CONFIG
+  ).then(() => {
+    if (hasMultipleTraces) attachLegendIsolationHandler(host);
+  });
 }
 
 // Convert a Career Length chart view into Plotly traces.
@@ -81,6 +86,7 @@ function careerLengthLayout(view) {
     },
     hovermode: "closest",
     legend: {
+      ...(view.kind === "stacked_bar" ? LEGEND_BEHAVIOR : {}),
       orientation: "v",
       yanchor: "top",
       y: 1,
