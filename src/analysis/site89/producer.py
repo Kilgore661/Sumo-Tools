@@ -8,6 +8,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 
+from src.analysis.chii_prediction.export_validation_chart import (
+    SITE_CHART_PATH,
+    export_production_chart_data,
+)
 from src.analysis.elo89 import Elo89Artifacts, produce_elo89
 from src.analysis.elo89.producer import DEFAULT_PRIOR
 from src.analysis.ages.average_age_by_division import produce_average_age_by_division
@@ -152,6 +156,9 @@ def produce_site89_bundle(
         output_root=site_root / "current-sumo/banzuke-changes",
     )
     report("Producing model diagnostics and standings...")
+    elo_validation_path = site_root / SITE_CHART_PATH
+    export_production_chart_data(ratings.bout_ledger, elo_validation_path)
+    artifacts["elo_validation"] = (elo_validation_path,)
     artifacts["typical_rating_values"] = (
         produce_typical_rating_values(
             ratings=ratings,
@@ -207,7 +214,7 @@ def produce_site89_bundle(
 
     expected = {
         "average_age_by_division", "banzuke_changes", "banzuke_division_by_era", "basho_results_browser",
-        "career_comparisons", "career_length", "division_stability", "finish_by_chii",
+        "career_comparisons", "career_length", "division_stability", "elo_validation", "finish_by_chii",
         "first_chii_appearance", "highest_rating", "longest_careers",
         "fastest_risers",
         "makuuchi_rank_by_era", "most_career_losses", "most_career_wins",
@@ -223,6 +230,7 @@ def produce_site89_bundle(
             "average_age_by_division": "src.analysis.ages.average_age_by_division",
             "basho_results_browser": "src.analysis.site89.basho_results",
             "career_comparisons": "src.analysis.site89.career_comparisons",
+            "elo_validation": "src.analysis.chii_prediction.export_validation_chart",
             "prospects": "src.analysis.site89.prospects",
             "highest_rating": "src.analysis.site89.highest_rating",
             "longest_careers": "src.analysis.site89.longest_careers",

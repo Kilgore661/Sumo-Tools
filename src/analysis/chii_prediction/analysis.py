@@ -4,10 +4,28 @@ from dataclasses import dataclass
 
 from src.analysis.prediction.bouts import select_rated_bouts
 from src.sumo_core.BasicEnums import Division, MSD
+from src.sumo_core.Chii import Chii
 from src.sumo_core.History import Date, History
 
 
 DIVISIONS = ("MAKUUCHI", "JURYO", "MAKUSHITA", "SANDANME", "JONIDAN", "JONOKUCHI")
+
+
+def winner_selections(
+    probability_a: float, chii_a: Chii | None, chii_b: Chii | None
+) -> tuple[bool | None, bool | None]:
+    """Return the Elo89 and higher-chii selections, where True means side A."""
+    elo = True if probability_a > 0.5 else False if probability_a < 0.5 else None
+    if chii_a is None or chii_b is None:
+        return elo, None
+    ordinal_a, ordinal_b = chii_a.ordinal(), chii_b.ordinal()
+    return elo, None if ordinal_a == ordinal_b else ordinal_a < ordinal_b
+
+
+def division_population(chii_a: Chii, chii_b: Chii) -> str:
+    a = Division.MAKUUCHI if isinstance(chii_a.level, MSD) else chii_a.level
+    b = Division.MAKUUCHI if isinstance(chii_b.level, MSD) else chii_b.level
+    return a.name if a == b else "CROSS_DIVISION"
 
 
 @dataclass(frozen=True)
@@ -61,9 +79,7 @@ def analyse(history: History, *, start: Date, end: Date) -> Analysis:
         if a.ordinal() == b.ordinal():
             equal += 1
             continue
-        division_a = Division.MAKUUCHI if isinstance(a.level, MSD) else a.level
-        division_b = Division.MAKUUCHI if isinstance(b.level, MSD) else b.level
-        group = division_a.name if division_a == division_b else "CROSS_DIVISION"
+        group = division_population(a, b)
         follows_chii = (a.ordinal() < b.ordinal()) == bout.a_won
         for name in ("ALL", group):
             counts[name][0] += 1

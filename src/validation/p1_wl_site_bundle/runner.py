@@ -44,6 +44,7 @@ DEPENDENCY_CLASS = {
     "banzuke_changes": "direct-prior-and-replay",
     "basho_results_browser": "replay-derived",
     "career_comparisons": "replay-derived",
+    "elo_validation": "replay-derived",
     "highest_rating": "replay-derived",
     "rating_changes": "replay-derived",
     "torikumi": "replay-derived",
@@ -63,6 +64,7 @@ ARTIFACT_IDENTITY_FIELDS = {
     # part of the rikishi's identity.  Both may legitimately change when the
     # prior changes.
     "highest_rating": ("rikishi_id",),
+    "elo_validation": ("division", "end"),
 }
 FILE_FIELDS = (
     "artifact_id", "dependency_class", "path", "format", "byte_identical",

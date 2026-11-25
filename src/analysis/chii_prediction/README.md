@@ -15,6 +15,14 @@ The predeclared ordering `Elo89 > higher chii > random choice` was confirmed
 on the matched historical record. This is a necessary retrospective
 validation, not a claim that Elo89 is the best possible model.
 
+Each normal site build regenerates the Elo Validation research chart from
+the production Elo89 replay for that build. Each point is the arithmetic
+mean of 12 per-basho gaps. To export the original frozen study separately:
+
+```powershell
+python -m src.analysis.chii_prediction.export_validation_chart files/output/analysis/chii_prediction/elo89_vs_chii_1989_01_to_2026_11/bout_comparison.csv --output files/output/analysis/chii_prediction/elo-validation.csv
+```
+
 Run from the repository root:
 
 ```powershell

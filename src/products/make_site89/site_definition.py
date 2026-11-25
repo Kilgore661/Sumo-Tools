@@ -66,6 +66,16 @@ PAGES = PageRegistry(
             status=PageStatus.PROMOTED,
             artifact=artifact("elo89_assumptions", "prose"),
         ),
+        "elo_validation": PageDefinition(
+            id="elo_validation",
+            title="Elo89 prediction vs Banzuke Favourite",
+            summary=(
+                "Difference in winner-picking accuracy between Elo89 and picking "
+                "the higher-ranked rikishi, averaged over 12 basho."
+            ),
+            status=PageStatus.PROMOTED,
+            artifact=artifact("elo_validation", "chart"),
+        ),
         "elo89_vs_chii": PageDefinition(
             id="elo89_vs_chii",
             title="Elo-89 vs Chii",

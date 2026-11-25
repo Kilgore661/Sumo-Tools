@@ -66,6 +66,7 @@ function stackedBarLayout(artifact, rowsBySource) {
 function groupedChartLayout(artifact, rowsBySource) {
   const rows = chartRows(artifact, rowsBySource);
   const trace = groupedLineTraceSpec(artifact);
+  const dateAxis = artifact.provenance.x_axis_type === "date";
   const xValues = artifact.x_axis.order_values.length
     ? artifact.x_axis.order_values.map(value => dateLikeDisplay(value))
     : [...new Set(rows.map(row => dateLikeDisplay(row[trace.x])))];
@@ -76,9 +77,9 @@ function groupedChartLayout(artifact, rowsBySource) {
     margin: { l: 76, r: 150, t: 18, b: 90 },
     xaxis: {
       title: axisTitle(artifact.x_axis.label),
-      type: "category",
-      categoryorder: "array",
-      categoryarray: xValues,
+      ...(dateAxis
+        ? { type: "date", tickformat: "%Y/%m" }
+        : { type: "category", categoryorder: "array", categoryarray: xValues }),
       tickangle: artifact.provenance.x_tickangle || 0,
       automargin: true,
       gridcolor: "rgba(127,149,192,0.18)",

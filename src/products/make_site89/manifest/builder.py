@@ -80,6 +80,10 @@ PANEL_DECLARATIONS: dict[str, PanelDeclaration] = {
         filters=(),
         artifact=a.ELO89_ASSUMPTIONS_ARTIFACT,
     ),
+    "elo_validation": PanelDeclaration(
+        filters=(),
+        artifact=a.ELO_VALIDATION_ARTIFACT,
+    ),
     "elo89_vs_chii": PanelDeclaration(
         filters=(),
         artifact=a.ELO89_VS_CHII_ARTIFACT,

@@ -312,6 +312,12 @@ RESEARCH_NAVIGATION = NavigationTree(
                     "Ratings & Models",
                     "ratings-models",
                     nav(
+                        "research_ratings",
+                        "Ratings",
+                        "ratings",
+                        nav("elo_validation", "Elo Validation", "elo-validation", page_id="elo_validation"),
+                    ),
+                    nav(
                         "elo89_assumptions",
                         "Assumptions",
                         "assumptions",

@@ -11,8 +11,9 @@ from typing import Iterable
 from scipy.stats import binomtest
 
 from src.analysis.elo89.model import Elo89Run, Forecast
-from src.sumo_core.BasicEnums import Division, MSD
 from src.sumo_core.History import Date
+
+from .analysis import division_population, winner_selections
 
 
 DEFAULT_BOOTSTRAP_REPLICATES = 10_000
@@ -249,17 +250,13 @@ def subgroup_rows(result: ComparisonResult) -> list[dict[str, object]]:
 
 def _compare_bout(row: Forecast) -> BoutComparison:
     probability = row.probability_a_wins
-    elo_selection = True if probability > 0.5 else False if probability < 0.5 else None
+    elo_selection, chii_selection = winner_selections(probability, row.chii_a, row.chii_b)
     if row.chii_a is None or row.chii_b is None:
-        chii_selection = None
         exclusion = "missing_chii"
         population = "UNKNOWN"
     else:
-        ordinal_a = row.chii_a.ordinal()
-        ordinal_b = row.chii_b.ordinal()
-        chii_selection = True if ordinal_a < ordinal_b else False if ordinal_a > ordinal_b else None
         exclusion = "equal_chii" if chii_selection is None else ""
-        population = _population(row)
+        population = division_population(row.chii_a, row.chii_b)
     if elo_selection is None:
         exclusion = "elo_tie"
     elo_correct = None if elo_selection is None else elo_selection == row.a_won
@@ -282,13 +279,6 @@ def _compare_bout(row: Forecast) -> BoutComparison:
         elo_log_loss=-(outcome * math.log(clipped) + (1.0 - outcome) * math.log(1.0 - clipped)),
         elo_brier_loss=(probability - outcome) ** 2,
     )
-
-
-def _population(row: Forecast) -> str:
-    assert row.chii_a is not None and row.chii_b is not None
-    a = Division.MAKUUCHI if isinstance(row.chii_a.level, MSD) else row.chii_a.level
-    b = Division.MAKUUCHI if isinstance(row.chii_b.level, MSD) else row.chii_b.level
-    return a.name if a == b else "CROSS_DIVISION"
 
 
 def _maturity_band(count: int) -> str:
