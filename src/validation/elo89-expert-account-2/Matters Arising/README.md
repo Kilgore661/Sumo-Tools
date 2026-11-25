@@ -14,6 +14,11 @@ find a better chii-to-first-rating mapping than the early-stopped iterative
 path used to construct P89. Any candidate must be evaluated with explicit
 regularisation and evidence outside the data used to fit it.
 
+### [P89 Rank-Pair Consistency](P89%20Rank-Pair%20Consistency/README.md)
+
+Measure how closely the installed P89 table reproduces the observed win rates
+for the rank pairs in the site's Win probability by ranks chart.
+
 ## Status convention
 
 Each matter should state whether it is a proposal, implemented experiment,
