@@ -312,12 +312,6 @@ RESEARCH_NAVIGATION = NavigationTree(
                     "Ratings & Models",
                     "ratings-models",
                     nav(
-                        "research_ratings",
-                        "Ratings",
-                        "ratings",
-                        nav("elo_validation", "Elo Validation", "elo-validation", page_id="elo_validation"),
-                    ),
-                    nav(
                         "elo89_assumptions",
                         "Assumptions",
                         "assumptions",
@@ -327,6 +321,12 @@ RESEARCH_NAVIGATION = NavigationTree(
                         "rating_and_rank",
                         "Rating and Rank",
                         "rating-and-rank",
+                        nav(
+                            "elo_validation",
+                            "Elo89 vs. Max Chii",
+                            "elo-validation",
+                            page_id="elo_validation",
+                        ),
                         nav("rating_vs_chii", "Rating vs chii", "rating-vs-chii"),
                         nav("mean_rating_by_chii", "Mean rating by chii", "mean-rating-by-chii"),
                         nav("expected_wins_by_chii", "Expected wins by chii", "expected-wins-by-chii"),

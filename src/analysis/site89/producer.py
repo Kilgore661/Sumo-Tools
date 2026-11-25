@@ -73,6 +73,7 @@ def produce_site89_bundle(
         prior_path=prior_path,
         history_source=history_source,
     )
+    report("Loading the Elo-89 rating snapshots and bout forecasts...")
     ratings = Elo89Artifacts.load(elo_root)
     current_date = dates[-1]
     current_cutoff = history[current_date].summary.last_defined()
@@ -104,7 +105,9 @@ def produce_site89_bundle(
             f"Torikumi snapshot {future.date} is stale relative to published "
             f"New Banzuke {new_banzuke.date}"
         )
+    report("Loading rikishi bios...")
     bios = load_bio_store()
+    report("Producing the Torikumi artifact...")
     artifacts = {
         # Keep these reports at artifact boundaries: some producers take long
         # enough that a silent build otherwise looks stalled.

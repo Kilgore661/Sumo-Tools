@@ -13,6 +13,10 @@ def test_live_store_workflow_produces_bundle_and_forwards_existing_flags(
     captured = {}
     forwarded = []
 
+    def produce_bundle(**kwargs):
+        captured["production"] = kwargs
+        kwargs["progress"]("Replaying Elo-89 ratings...")
+
     monkeypatch.setattr(build_site89, "get_history", lambda: full_history)
     monkeypatch.setattr(
         build_site89,
@@ -24,7 +28,7 @@ def test_live_store_workflow_produces_bundle_and_forwards_existing_flags(
     monkeypatch.setattr(
         build_site89,
         "produce_site89_bundle",
-        lambda **kwargs: captured.update(production=kwargs),
+        produce_bundle,
     )
     monkeypatch.setattr(
         build_site89,
@@ -41,8 +45,8 @@ def test_live_store_workflow_produces_bundle_and_forwards_existing_flags(
         "NEW_BANZUKE_JSON",
         tmp_path / "absent-banzuke.json",
     )
-    times = iter((100.0, 206.4))
-    monkeypatch.setattr(build_site89, "time", lambda: next(times))
+    times = iter((100.0, 101.0, 102.0, 103.0, 104.0, 205.0, 206.4))
+    monkeypatch.setattr(build_site89, "perf_counter", lambda: next(times))
 
     bundle = tmp_path / "bundle"
     output = tmp_path / "site"
@@ -63,7 +67,11 @@ def test_live_store_workflow_produces_bundle_and_forwards_existing_flags(
     assert captured["production"]["future"] is None
     assert captured["production"]["new_banzuke"] is None
     assert forwarded == argv
-    assert "Complete run after 106.4s" in capsys.readouterr().out
+    output = capsys.readouterr().out
+    assert "Selecting post-1988 History" in output
+    assert "[   4.0s] Replaying Elo-89 ratings..." in output
+    assert "Assembling the static site..." in output
+    assert "Complete run after 106.4s" in output
 
 
 def test_no_build_skips_live_store_and_bundle_production(monkeypatch) -> None:
@@ -89,20 +97,32 @@ def test_no_build_skips_live_store_and_bundle_production(monkeypatch) -> None:
     assert forwarded == ["--no-build", "--local-only"]
 
 
-def test_deployment_preflight_happens_before_live_store_work(monkeypatch) -> None:
+def test_deployment_preflight_happens_before_live_store_work_and_timing(
+    monkeypatch, capsys,
+) -> None:
     events = []
     prepared_targets = (object(),)
+    now = 0.0
+
+    def preflight(_args):
+        nonlocal now
+        events.append("preflight")
+        now += 120.0  # Waiting for credentials and authenticating.
+        return prepared_targets
+
+    def get_history():
+        nonlocal now
+        events.append("history")
+        now += 5.0
+        return object()
 
     monkeypatch.setattr(
         build_site89,
         "prepare_deployment_targets",
-        lambda args: events.append("preflight") or prepared_targets,
+        preflight,
     )
-    monkeypatch.setattr(
-        build_site89,
-        "get_history",
-        lambda: events.append("history") or object(),
-    )
+    monkeypatch.setattr(build_site89, "perf_counter", lambda: now)
+    monkeypatch.setattr(build_site89, "get_history", get_history)
     monkeypatch.setattr(build_site89, "history_from_year", lambda *_args: object())
     monkeypatch.setattr(build_site89, "produce_site89_bundle", lambda **_kwargs: None)
     monkeypatch.setattr(
@@ -117,3 +137,7 @@ def test_deployment_preflight_happens_before_live_store_work(monkeypatch) -> Non
 
     assert events[:2] == ["preflight", "history"]
     assert events[-1] == ("build", prepared_targets)
+    output = capsys.readouterr().out
+    assert output.startswith("Checking deployment targets...\n")
+    assert "[   0.0s] Loading History from the live store..." in output
+    assert "Complete run after 5.0s" in output
