@@ -1,7 +1,8 @@
 # P89 Rank-Pair Consistency
 
-**Status.** The first exploratory comparison is complete. Further
-comparisons will use the full eligible sample.
+**Status.** The exploratory support and absolute-gap distribution
+comparisons are complete. Further comparisons use the full eligible
+sample.
 
 The study asks how closely the installed P89 entrant-prior table reproduces
 historical win rates between ranks. It complements the completed comparison
@@ -12,34 +13,16 @@ comparison measures and the decisions to make before running the study.
 The expert account explains how the check fits the evidence for the entrant
 prior. [Appendix B](../../Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#proposed-rank-pair-consistency-check)
 
-## Exploratory decision on support and scope
+## Research record
 
-The January 1989 to November 2026 run compared 11,673 distinct-rank pairs
-across 494,909 bouts in the chart's displayed rank domain. The cutoff table
-contains 48 summaries covering the overall sample, six within-division
-scopes, and the cross-division scope at six minimum bout counts. The rows
-overlap because they reuse bouts across cutoffs and scopes.
+[Handoff and resumption notes](Handoff.md).
 
-Using five percentage points as a descriptive yardstick, the signed gap
-was within ±5 points in all 48 summaries. The bout-weighted mean absolute
-pair gap was at most 5 points in 32 of 48 summaries. All six cross-division
-summaries exceeded 5 points on the absolute measure, and four of the six
-were below 8 points. With all cross-division pairs included, the signed
-gap was +1.41 points and the mean absolute gap was 12.97 points.
-Cross-division pairs were comparatively sparse, averaging about eight
-bouts per pair versus about fifty within divisions. Sparse support can
-increase the absolute gap through sampling variation.
+Each completed step has its own record with the experiment, code and
+outputs, conclusions, and the next step.
 
-These results are encouraging enough to retain every eligible pair and
-scope for the next comparisons. The five-point yardstick describes the
-observed agreement, and the cutoff table shows how sensitive the summaries
-are to filtering. If further comparisons reveal discrepancies
-concentrated in sparsely observed pairs or at the edges of the displayed
-domain, check their bout counts, basho coverage, and scope before deciding
-whether to revise the inclusion rule. Explain any revision and show its
-effect alongside the full-sample result.
-
-Run record and cutoff table: `files/output/analysis/p89_rank_pair_consistency/exploratory-november-2026/`.
+1. [Exploratory support and scope](docs/01%20Exploratory%20Support%20and%20Scope.md).
+2. [Absolute gap distribution](docs/02%20Absolute%20Gap%20Distribution.md).
+   [Experiment proposal](docs/Proposal%20-%20Gap%20Distribution.md).
 
 ## Run the exploratory comparison
 
