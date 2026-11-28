@@ -81,7 +81,7 @@ function standingWinProbabilityTrace(artifact, state, source, group, trace, sele
     name: group.key,
     x: group.rows.map(row => row[trace.x]),
     y: group.rows.map(row => Number(row[trace.y])),
-    visible: standingTraceVisible(group, selectedTraceKey),
+    visible: standingTraceVisible(group, selectedTraceKey, state.rank_visibility),
     customdata: group.rows.map(row => standingWinProbabilityCustomData(source, row)),
     hovertemplate: standingWinProbabilityHoverTemplate(source),
   };
@@ -162,9 +162,11 @@ function selectedStandingTraceKey(artifact, groups) {
   return groups[0]?.key || "";
 }
 
-function standingTraceVisible(group, selectedTraceKey) {
-  if (group.key === selectedTraceKey) return true;
-  return "legendonly";
+function standingTraceVisible(group, selectedTraceKey, rankVisibility) {
+  const visible = rankVisibility
+    ? rankVisibility[group.key] === true
+    : group.key === selectedTraceKey;
+  return visible ? true : "legendonly";
 }
 
 function standingWinProbabilityLayout(artifact, traces) {

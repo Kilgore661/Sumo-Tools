@@ -531,7 +531,15 @@ async function renderStandingWinProbabilityContentPanel(panel, artifact, overrid
     '</section>'
   ].join("");
   renderStandingWinProbabilityPlot(artifact, state, rowsBySource);
-  wireFilterSection(panel, state, renderContentPanel);
+  wireFilterSection(panel, state, (targetPanel, nextState) => {
+    if (nextState.source !== state.source && nextState.division === state.division) {
+      const host = document.getElementById("standing-win-probability-chart");
+      nextState.rank_visibility = groupedLineVisibility(host);
+    } else {
+      delete nextState.rank_visibility;
+    }
+    return renderContentPanel(targetPanel, nextState);
+  });
   wireNotesPanel();
   wirePAPanelLayout();
 }
