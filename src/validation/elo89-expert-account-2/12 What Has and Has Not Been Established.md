@@ -173,7 +173,7 @@ full model uses individual bout histories to improve on rank alone.
 Exploratory work measured a bout-weighted mean absolute gap of 4.91
 percentage points across 494,909 bouts in the chart's displayed rank domain.
 The sample overlaps the P89 fitting period. Comparison with a
-sampling-variation reference remains open. See
+sampling-variation reference is deferred for this publication. See
 [Appendix B](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#rank-pair-consistency-check).
 
 ### Normalisation effects have been measured

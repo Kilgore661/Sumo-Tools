@@ -90,7 +90,7 @@ Commit `3817cdb` updates Chapter 12, Appendix B and the research guide
 with the exploratory quantification. The study covered 11,673 distinct rank pairs and 494,909
 bouts in the chart's displayed domain. It found a signed gap of +0.47
 percentage points and a bout-weighted mean absolute gap of 4.91 points.
-The sampling-variation reference and final interpretation remain open.
+The sampling-variation study is deferred for this publication.
 The sample overlaps P89's fitting history. It describes historical
 agreement on the observed schedule. Evidence about generalisation requires
 results outside that fitting history. See

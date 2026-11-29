@@ -566,16 +566,20 @@ The November exploratory comparison covered 11,673 distinct rank pairs and
 pair once, the bout-weighted signed gap (observed minus predicted for the
 higher chii) was +0.47 percentage points, and the bout-weighted mean absolute
 gap was 4.91 points. The small signed gap allows for larger discrepancies
-that cancel in the average. The next step is to compare the observed
-gap distribution with a sampling-variation reference for the same bout
-counts and P89 probabilities. Trace-level correlation also remains open.
-See the [27 November handoff](Matters%20Arising/P89%20Rank-Pair%20Consistency/Handoff.md).
+that cancel in the average. A future study could compare the observed gap
+distribution with a sampling-variation reference for the same bout counts
+and P89 probabilities. That comparison is deferred for this publication.
+Trace-level correlation remains open. See the
+[research handoff](Matters%20Arising/P89%20Rank-Pair%20Consistency/Handoff.md).
 
-Material disagreement on well-supported matchups would warrant investigating
-the table, the probability scale and the schedule. Agreement would support
-the historical consistency of P89 alongside the separate result for the
-complete model. Testing how well the fixed table generalises requires bouts
-outside the fitting history.
+If we later have reason to revisit Elo-89's predictive performance while
+retaining its current model structure, the rank-pair gaps are a place to
+start. Discrepancies on well-supported matchups could guide a closer look at
+the entrant prior, the probability scale or the observed schedule. That
+would be a focused investigation within Elo-89. A move to a model such as
+Glicko-2 would be a separate line of work. The historical comparison can
+identify where to look. Testing whether a change improves predictions
+requires evaluation on bouts outside the fitting history.
 
 ## What has and has not been established
 

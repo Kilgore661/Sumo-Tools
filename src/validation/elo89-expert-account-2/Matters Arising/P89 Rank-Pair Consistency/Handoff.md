@@ -1,9 +1,15 @@
 # P89 rank-pair consistency handoff
 
-**27 November 2026.** Steps 1 and 2 are complete. Resume with a
-sampling-variation reference for the absolute-gap distribution. The
-study compares fixed P89 probabilities with historical win rates for the
-rank pairs that actually met. The January 1989 to November 2026 sample
+**Publication decision, 29 November 2026.** The exploratory results are
+sufficient for the account. The sampling-variation study is deferred.
+Production Elo-89 already improved on the higher-chii rule and chance in
+the matched historical winner-selection comparison. That modest
+predictive gain is sufficient for the current purpose, given how hard
+individual sumo outcomes are to predict. The comparison leaves open how
+much of the P89 rank-pair discrepancy is due to sampling variation.
+
+The study compares fixed P89 probabilities with historical win rates for
+the rank pairs that actually met. The January 1989 to November 2026 sample
 overlaps P89's fitting period.
 
 ## Completed work
@@ -24,7 +30,7 @@ overlaps P89's fitting period.
    had fewer than ten bouts, although J10–J14 and J12–J14 each had more
    than 400. [Step 2 record](docs/02%20Absolute%20Gap%20Distribution.md)
 
-## Resume here
+## If the study is resumed
 
 Use Step 1's frozen `matched_pairs.csv`, including the bout count and
 P89 probability for each pair. Hold the schedule, probabilities and

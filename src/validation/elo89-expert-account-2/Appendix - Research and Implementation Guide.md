@@ -182,7 +182,7 @@ The main retained empirical comparisons are:
 | Does a fixed mean stabilise every chii? | [Per-chii drift findings](../../analysis/elo89_normalisation/docs/Per-Chii%20Drift%20Findings.md) | Descriptive historical audit |
 | How often does the stronger chii win? | [Chii findings](../../analysis/chii_prediction/docs/Findings.md) | Favourite accuracy, not a probability comparison |
 | Does production Elo-89 pick more winners than stronger chii? | [Matched chii findings](../../analysis/chii_prediction/docs/Findings.md#matched-production-elo89-comparison) | Retrospective, with the same bout denominator for both rules |
-| Do P89-implied rank-pair probabilities match observed rates? | [Appendix B](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#rank-pair-consistency-check) | Exploratory gaps measured on history overlapping the fit. The sampling-variation comparison remains open. |
+| Do P89-implied rank-pair probabilities match observed rates? | [Appendix B](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#rank-pair-consistency-check) | Exploratory gaps measured on history overlapping the fit. The sampling-variation comparison is deferred for this publication. |
 
 No comparable completed experiment in the repository establishes superiority
 over a Glicko-like uncertainty model, a dynamic Bayesian paired-comparison

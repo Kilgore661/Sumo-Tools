@@ -1,8 +1,8 @@
 # P89 Rank-Pair Consistency
 
 **Status.** The exploratory support and absolute-gap distribution
-comparisons are complete. Further comparisons use the full eligible
-sample.
+comparisons are complete. The sampling-variation study is deferred for
+this publication. Any follow-up should start from the full eligible sample.
 
 The study asks how closely the installed P89 entrant-prior table reproduces
 historical win rates between ranks. It complements the completed comparison
