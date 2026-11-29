@@ -59,8 +59,9 @@ For release records and input verification, see the
 [Research and Implementation Guide](Appendix%20-%20Research%20and%20Implementation%20Guide.md#production-and-publication-artifacts).
 
 Basho are processed in increasing date order. Within a basho, days are
-processed in increasing order. In an ordinary torikumi, same-day bouts are
-disjoint, so their relative processing order has no effect.
+processed in increasing order. Rated bouts on the same day must have disjoint
+participants, so their relative processing order has no effect. The replay
+rejects a repeated participant before applying any rating updates.
 
 There is no update merely because calendar time passes. Only the explicit
 population operations and eligible W/L results change ratings.

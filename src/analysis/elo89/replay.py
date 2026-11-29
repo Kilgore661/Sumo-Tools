@@ -47,10 +47,22 @@ def replay_elo89(
     bouts_by_date_and_day: dict[Date, dict[Day, list[RatedBout]]] = defaultdict(
         lambda: defaultdict(list)
     )
+    current_day: tuple[Date, Day] | None = None
+    seen_rikishi: set[RikId] = set()
     for bout in selection.bouts:
-        date = bout.contest.id.date
+        date, day = bout.contest.id.date, bout.contest.id.day
+        if current_day != (date, day):
+            current_day = (date, day)
+            seen_rikishi.clear()
         require_rated_bout_banzuke_membership(history=history, bout=bout)
-        bouts_by_date_and_day[date][bout.contest.id.day].append(bout)
+        for rikishi in bout.contest.id.pair:
+            if rikishi in seen_rikishi:
+                raise ValueError(
+                    "Elo-89 rikishi appears more than once in same-day rated bouts: "
+                    f"date={date}, day={day}, rikishi={rikishi}."
+                )
+            seen_rikishi.add(rikishi)
+        bouts_by_date_and_day[date][day].append(bout)
 
     dates = sorted(date for date in history if start_date <= date <= end_date)
     if not dates:

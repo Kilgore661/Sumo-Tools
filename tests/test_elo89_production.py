@@ -241,6 +241,36 @@ def test_production_replay_rejects_rated_participant_absent_from_banzuke() -> No
         )
 
 
+def test_production_replay_rejects_repeated_rikishi_on_the_same_day() -> None:
+    date = _date(1989, 1)
+    history = History(
+        {
+            date: _basho(
+                {1: "M1e", 2: "M1w", 3: "M2e"},
+                [_bout(1, Outcome.W, 2, Outcome.L), _bout(2, Outcome.W, 3, Outcome.L)],
+            )
+        }
+    )
+    prior = AdoptedPrior(
+        source_path="fixture.csv",
+        sha256="fixture",
+        rating_by_pair={"M1": 1600.0, "M2": 1580.0},
+        fallback_rating=1580.0,
+    )
+
+    def unexpected_update(_ordinal: int) -> float:
+        pytest.fail("Repeated participants must be rejected before any rating updates")
+
+    with pytest.raises(ValueError, match=r"same-day rated bouts: date=1989/01, day=1, rikishi=2"):
+        replay_elo89(
+            history=history,
+            start_date=date,
+            end_date=date,
+            prior=prior,
+            divisional_k=unexpected_update,
+        )
+
+
 def test_saved_paired_prior_includes_chii_ordinal(tmp_path) -> None:
     prior = AdoptedPrior(
         source_path="fixture.csv",
