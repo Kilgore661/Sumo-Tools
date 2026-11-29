@@ -15,6 +15,9 @@ the [Research and Implementation Guide](Appendix%20-%20Research%20and%20Implemen
 The construction of the frozen entrant prior is described separately in
 [Appendix B](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md).
 
+The [Independent Review](Independent%20Review.md) records the findings and
+proposed mitigations from the 29 November 2026 review for later integration.
+
 The preceding account remains preserved in
 [`../elo89-expert-account`](../elo89-expert-account), together with the
 Matters Arising investigations which led to this edition.
