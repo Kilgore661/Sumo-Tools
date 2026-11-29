@@ -286,6 +286,23 @@ The absence of prospective evidence does not erase the retrospective result
 or prohibit publication. It limits the strength of claims such as “validated
 probability” and leaves open how well the measured advantage will persist.
 
+## 11. Historical inputs can change within the same date range
+
+SumoDB can revise old records, and parser corrections can change which
+results or banzuke entries appear in History. The same latest basho can
+also describe several snapshots taken while that tournament was in progress.
+The off-banzuke audit illustrates the effect of a parser correction. Seven
+apparent July 2026 cases disappeared after the parser correctly represented
+a rikishi's TD banzuke entry. See the
+[off-banzuke findings](../elo89-expert-account/Matters%20Arising/Off-Banzuke%20Results/docs/Findings.md).
+
+A correction can change ratings from the affected bout onward. If the
+corrected result also enters a new prior fit, the changed first-rating table
+can affect a replay from its start. Published ratings therefore apply to
+the History snapshot and prior used for that release. Record and preserve
+both, and disclose revisions that change previously published outputs.
+See the [release procedure](Appendix%20-%20Research%20and%20Implementation%20Guide.md#history-snapshots-and-prior-refits).
+
 ## What needs disclosure or further research?
 
 ### Disclose

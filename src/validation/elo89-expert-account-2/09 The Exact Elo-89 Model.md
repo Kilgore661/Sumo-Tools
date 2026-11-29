@@ -50,8 +50,12 @@ An Elo-89 calculation requires:
 3. the paired P89 first-rating table; and
 4. the fixed \(K\) schedule.
 
-The model does not require one permanent final date: extending the record
-through a later basho means applying the same model to a longer history.
+Routine acquisition starts from the January 1958 archive epoch and seeks
+the available record. Elo-89 uses the portion from January 1989. The latest
+represented basho is derived from the replay input and may be partial.
+The inclusive prior-fitting cutoff governs which results contribute to a
+particular fitted prior. Acquisition and the rating replay can continue
+beyond that cutoff.
 The production name refers to the contract above using the accepted P89
 table and K schedule. A run that substitutes different values is a
 comparison run and should identify its inputs under a separate run label.

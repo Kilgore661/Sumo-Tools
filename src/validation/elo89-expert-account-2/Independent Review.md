@@ -67,6 +67,8 @@ hash the K configuration, and record the code revision and artifact hashes.
 Until then, qualify reproducibility on preservation of the exact external
 inputs. See the [Research and Implementation Guide](Appendix%20-%20Research%20and%20Implementation%20Guide.md#production-and-publication-artifacts)
 and the [site-build data integrity proposal](../../products/make_site89/docs/2026-10-30%20Site%20Build%20Data%20Integrity%20and%20History%20Consistency.md).
+The account now discloses this risk in [Chapter 11](11%20Critique%20of%20Elo-89.md#11-historical-inputs-can-change-within-the-same-date-range)
+and records the [snapshot and refit procedure](Appendix%20-%20Research%20and%20Implementation%20Guide.md#history-snapshots-and-prior-refits).
 
 ### Same-day bout order
 

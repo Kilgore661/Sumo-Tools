@@ -221,8 +221,36 @@ permits overrides and emits the same `model_id` for those runs. The manifest
 label alone cannot establish that a run used the production contract.
 Keep runs that substitute a different prior or K schedule under a separate
 comparison label and record the substituted inputs. Preserve the exact K
-configuration and represented
-History snapshot with the release record, together with the code revision and
-data cut-off. The current manifest records K by path and History by source
-description and date range, so those fields depend on the preserved inputs.
+configuration and code revision with the release record. The current
+manifest records K by path and History by source description and date
+range. Keep the snapshot identity in the release record alongside it.
+
+### History snapshots and prior refits
+
+The acquisition epoch is January 1958 and the Elo-89 replay epoch is
+January 1989. The latest represented basho comes from the captured data.
+Record the capture time and whether that basho is partial or complete.
+The prior-fitting cutoff is an independent, inclusive input. It governs
+the fit and leaves acquisition free to collect later results.
+
+1. Before a release, preserve the exact represented History export and
+   record its SHA-256. Use that export as the replay input. The site-data
+   builder accepts it via `--history-zip`.
+2. For each prior fit considered for promotion, record the fitting History
+   export and its SHA-256, the inclusive fitting cutoff, the code revision
+   and the fitted and paired prior identities. The fitting command also
+   accepts `--history-zip`. Record the promoted paired prior hash with
+   the release that uses it. Preserve older fits and their provenance.
+3. When refreshing data for a new release, distinguish newly added results
+   from changes to previously published History. If an upstream correction
+   or parser repair changes previously published ratings, note the affected
+   period and the reason where known. Keep the previous snapshot and prior
+   so the result can be traced or reproduced. See the
+   [source freshness policy](../../infra/docs/Source%20Data%20Freshness%20and%20Upstream%20Revisions.md).
+
+The intended cadence is to refit after each completed basho using all
+eligible post-1988 evidence through that basho. Each promoted fit has its
+own identity. The installed P89 described here remains the September 2026
+fit until a successor is promoted. Testing earlier fitting cutoffs remains
+future research.
 
