@@ -545,7 +545,7 @@ support, extreme values, stability across nearby iterations and sensitivity
 to aggregation. Such an audit would make the judgement inspectable; it would
 not convert it into independent validation.
 
-### Proposed rank-pair consistency check
+### Rank-pair consistency check
 
 For each represented matchup between two side-free chii, the website shows
 the observed win fraction and the probability obtained by putting the two
@@ -561,13 +561,15 @@ ranks while individual bout histories help Elo-89 distinguish the actual
 opponents. The [matched winner-selection comparison](../../analysis/chii_prediction/docs/Findings.md)
 supports the full model on the historical record.
 
-The two curves appear similar on visual inspection. Quantitative comparison
-remains open. An audit could measure correlation within selected-rank traces
-and report bout-weighted absolute gaps in percentage points, using each
-underlying rank pair once in pooled summaries. Correlation measures whether
-the curves move together. Absolute gaps show whether the probabilities agree
-in magnitude. Both should be read with the number of observed bouts behind
-each matchup.
+The November exploratory comparison covered 11,673 distinct rank pairs and
+494,909 bouts in the chart's displayed rank domain. Counting each unordered
+pair once, the bout-weighted signed gap (observed minus predicted for the
+higher chii) was +0.47 percentage points, and the bout-weighted mean absolute
+gap was 4.91 points. The small signed gap allows for larger discrepancies
+that cancel in the average. The next step is to compare the observed
+gap distribution with a sampling-variation reference for the same bout
+counts and P89 probabilities. Trace-level correlation also remains open.
+See the [27 November handoff](Matters%20Arising/P89%20Rank-Pair%20Consistency/Handoff.md).
 
 Material disagreement on well-supported matchups would warrant investigating
 the table, the probability scale and the schedule. Agreement would support

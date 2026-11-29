@@ -7,6 +7,11 @@ The main weaknesses are in how runs identify their model and inputs, and in
 how the account reports the status of the latest P89 research. The mitigations
 below are proposals for later integration.
 
+The account now records the production provenance check in the
+[Research and Implementation Guide](Appendix%20-%20Research%20and%20Implementation%20Guide.md#production-and-publication-artifacts)
+and the exploratory P89 results in
+[Appendix B](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#rank-pair-consistency-check).
+
 ## Changes reviewed
 
 | Date | Commits | Change |

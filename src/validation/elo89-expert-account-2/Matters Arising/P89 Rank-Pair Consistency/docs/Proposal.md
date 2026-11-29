@@ -90,7 +90,7 @@ the overlapping record is expected. A close match would support the
 historical consistency of the rank-to-rating table. Material discrepancies
 on well-supported matchups would give us specific cases to investigate.
 Performance on bouts after the fitting cutoff is a separate test.
-[Expert account of the P89 prior](../../../Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#proposed-rank-pair-consistency-check)
+[Expert account of the P89 prior](../../../Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#rank-pair-consistency-check)
 
 ## Deliverables
 

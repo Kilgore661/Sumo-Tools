@@ -149,9 +149,9 @@ is in [`accounting.py`](../../analysis/elo89_normalisation/accounting.py).
 The [chii prediction findings](../../analysis/chii_prediction/docs/Findings.md)
 record the standalone stronger-chii baseline and a later matched
 winner-selection comparison with production Elo-89. The latter compares
-categorical accuracy on the same bouts. The proposed
-[P89 rank-pair consistency check](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#proposed-rank-pair-consistency-check)
-would compare probabilities and observed win fractions.
+categorical accuracy on the same bouts. The separate
+[P89 rank-pair consistency check](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#rank-pair-consistency-check)
+has measured exploratory gaps between probabilities and observed win fractions.
 
 The measurement and interpretation issues are developed more broadly in
 [Chii and the Measurement of Strength](../../analysis/docs/2026%2009%2026%20Chii%20and%20the%20Measurement%20of%20Strength.md).
@@ -182,7 +182,7 @@ The main retained empirical comparisons are:
 | Does a fixed mean stabilise every chii? | [Per-chii drift findings](../../analysis/elo89_normalisation/docs/Per-Chii%20Drift%20Findings.md) | Descriptive historical audit |
 | How often does the stronger chii win? | [Chii findings](../../analysis/chii_prediction/docs/Findings.md) | Favourite accuracy, not a probability comparison |
 | Does production Elo-89 pick more winners than stronger chii? | [Matched chii findings](../../analysis/chii_prediction/docs/Findings.md#matched-production-elo89-comparison) | Retrospective, with the same bout denominator for both rules |
-| Do P89-implied rank-pair probabilities match observed rates? | [Appendix B](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#proposed-rank-pair-consistency-check) | Visual comparison available. Quantitative check remains open. |
+| Do P89-implied rank-pair probabilities match observed rates? | [Appendix B](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#rank-pair-consistency-check) | Exploratory gaps measured on history overlapping the fit. The sampling-variation comparison remains open. |
 
 No comparable completed experiment in the repository establishes superiority
 over a Glicko-like uncertainty model, a dynamic Bayesian paired-comparison
@@ -212,4 +212,17 @@ release include:
 Generated files are intentionally outside source control. A published release
 must therefore preserve or distribute the relevant bundle rather than rely on
 the repository alone to recreate a past data snapshot.
+
+Before publishing a run as production Elo-89, check the manifest's prior
+source hash against the accepted P89 hash in
+[Appendix B](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#status)
+and verify the K configuration against the accepted schedule. The producer
+permits overrides and emits the same `model_id` for those runs. The manifest
+label alone cannot establish that a run used the production contract.
+Keep runs that substitute a different prior or K schedule under a separate
+comparison label and record the substituted inputs. Preserve the exact K
+configuration and represented
+History snapshot with the release record, together with the code revision and
+data cut-off. The current manifest records K by path and History by source
+description and date range, so those fields depend on the preserved inputs.
 

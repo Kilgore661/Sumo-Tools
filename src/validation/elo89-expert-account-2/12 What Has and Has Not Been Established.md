@@ -169,11 +169,12 @@ There is a complementary check on the initialisation table itself. The
 website's Win Probability by Ranks chart compares historical win rates for
 scheduled rank pairs with the probabilities implied by the two fixed P89
 values. P89 can capture outcome information associated with rank while the
-full model uses individual bout histories to improve on rank alone. The
-curves appear similar on visual inspection. Their agreement has yet to be
-quantified. If it holds up, the two checks would support the coherence of the
-approach at the level of both the entrant prior and the complete rating
-model. See [Appendix B](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#proposed-rank-pair-consistency-check).
+full model uses individual bout histories to improve on rank alone.
+Exploratory work measured a bout-weighted mean absolute gap of 4.91
+percentage points across 494,909 bouts in the chart's displayed rank domain.
+The sample overlaps the P89 fitting period. Comparison with a
+sampling-variation reference remains open. See
+[Appendix B](Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#rank-pair-consistency-check).
 
 ### Normalisation effects have been measured
 
@@ -283,8 +284,9 @@ The project has not established that:
 - a fixed population mean makes equal ratings fully comparable across eras;
 - the lowest ranks are as reliably estimated as mature upper-division
   populations;
-- probabilities derived from fixed P89 values reproduce observed rank-pair
-  win rates to a measured degree across the represented schedule;
+- the observed gaps between fixed P89 probabilities and rank-pair win
+  rates are consistent with sampling variation under the proposed reference,
+  or that the degree of agreement generalises beyond the fitting period;
 - Elo-89 beats a fitted probabilistic chii model, an uncertainty-aware model,
   a dynamic paired-comparison model or every other reasonable family; or
 - retrospective superiority will persist prospectively.

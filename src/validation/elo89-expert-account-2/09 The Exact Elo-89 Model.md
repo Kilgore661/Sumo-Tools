@@ -51,9 +51,12 @@ An Elo-89 calculation requires:
 4. the fixed \(K\) schedule.
 
 The model does not require one permanent final date: extending the record
-through a later basho means applying the same model to a longer history. A
-reproducible release must therefore record its data cut-off as well as the
-model name.
+through a later basho means applying the same model to a longer history.
+The production name refers to the contract above using the accepted P89
+table and K schedule. A run that substitutes different values is a
+comparison run and should identify its inputs under a separate run label.
+For release records and input verification, see the
+[Research and Implementation Guide](Appendix%20-%20Research%20and%20Implementation%20Guide.md#production-and-publication-artifacts).
 
 Basho are processed in increasing date order. Within a basho, days are
 processed in increasing order. In an ordinary torikumi, same-day bouts are
