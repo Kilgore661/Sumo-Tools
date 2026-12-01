@@ -19,13 +19,13 @@
 
 
 .nav-content {
+  align-content: start;
   border-left: 1px solid rgba(255, 255, 255, 0.5);
   padding-inline-start: 5px;
   box-sizing: border-box;
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
   min-height: 0;
-  overflow: hidden;
+  overflow-y: auto;
   padding-inline-end: 1.5rem;
   width: 340px;
 }
@@ -37,9 +37,6 @@
 .nav-tree-panels {
   display: grid;
   gap: 0.75rem;
-  grid-template-rows: auto minmax(0, 1fr);
-  min-height: 0;
-  overflow: hidden;
 }
 
 .nav-tree-panel {
@@ -68,21 +65,6 @@
 
 .nav-tree-panel-collapsed > .nav-list {
   display: none;
-}
-
-.public-nav-tree-panel > .nav-list {
-  overflow: visible;
-}
-
-.research-nav-tree-panel {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.research-nav-tree-panel > .nav-list {
-  min-height: 0;
-  overflow-y: auto;
 }
 
 .nav-list {
