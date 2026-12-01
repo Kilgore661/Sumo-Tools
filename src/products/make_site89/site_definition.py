@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from .models import ArtifactRef, PageDefinition, PageRegistry, PageStatus, SiteDefinition
 from .navigation import PUBLIC_NAVIGATION, RESEARCH_NAVIGATION
+from .technical_account import ACCOUNT_PAGES
 
 
 def artifact(id: str, kind: str, *, producer: str | None = None) -> ArtifactRef:
@@ -59,6 +60,16 @@ PAGES = PageRegistry(
             status=PageStatus.PROMOTED,
             artifact=artifact("elo89_explanation", "prose"),
         ),
+        **{
+            section.page_id: PageDefinition(
+                id=section.page_id,
+                title=section.heading,
+                summary="",
+                status=PageStatus.PROMOTED,
+                artifact=artifact(section.page_id, "prose"),
+            )
+            for section in ACCOUNT_PAGES
+        },
         "elo89_assumptions": PageDefinition(
             id="elo89_assumptions",
             title="Assumptions",

@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
 
+from .account_prose import render_account_prose
 from .bundle import copy_site_data_bundle, load_site_data_bundle
 from .models import BuildOutput
 from .publication_model import build_publication_plan
@@ -51,6 +52,7 @@ def build_site(
     if cache_mode not in {"dev", "prod"}:
         raise ValueError(f"Unsupported cache mode: {cache_mode!r}")
     bundle = load_site_data_bundle(data_bundle)
+    account_prose = render_account_prose(REPO_ROOT)
     resolved_cache_bust_token = (
         cache_bust_token
         if cache_bust_token is not None
@@ -91,6 +93,10 @@ def build_site(
     )
     copy_static_assets(output_root=output_root)
     copy_prose(output_root=output_root)
+    for relative_path, html in account_prose.items():
+        path = output_root / relative_path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(html, encoding="utf-8")
     copy_runtime_css(output_root=output_root)
     copy_runtime_modules(
         output_root=output_root,

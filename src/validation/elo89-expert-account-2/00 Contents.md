@@ -16,14 +16,10 @@ points to the relevant work in the repository.
 
 ## Status
 
-This is the current **top copy** of the expert-facing account. It incorporates
-the accepted Elo-89 contract and is undergoing its final substantive and
-publication review. Supporting research and implementation references are
-collected in the appendix.
-
-Once its definitions, argument, evidence and criticism are satisfactory,
-relevant portions can be adapted for interested and casual readers and
-integrated into the site.
+This is the maintained account of the accepted Elo-89 contract. The site
+build renders these chapters and appendices into the Technical Account.
+Supporting research and implementation references are collected in the
+appendix.
 
 ## Intended outcome
 

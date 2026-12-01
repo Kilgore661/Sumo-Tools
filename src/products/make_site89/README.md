@@ -70,6 +70,12 @@ site's selected History.
 
 ## Commands
 
+Install the site build's Markdown rendering dependencies:
+
+```powershell
+python -m pip install -r src/products/make_site89/requirements.txt
+```
+
 The normal live-store-first build is:
 
 ```powershell
@@ -96,6 +102,16 @@ Deploy an existing static tree without rebuilding it:
 
 The generated site must be viewed through HTTP. Opening `index.html` through
 `file://` prevents its fetch-based JSON and CSV pages from loading.
+
+## Technical Account
+
+Edit the [Expert Account Markdown](../../validation/elo89-expert-account-2/00%20Contents.md)
+to change the site's Technical Account. The build renders it into HTML
+fragments under `prose/technical-account`, which the existing UI Model
+publishes as prose pages. It resolves links between account pages locally
+and points supporting repository references to GitHub. Generated local-only
+research artifacts are identified in the text without a public link.
+The short Elo-89 Ratings overview is a separate site artifact.
 
 ## Documentation
 

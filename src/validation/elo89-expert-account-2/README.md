@@ -1,7 +1,8 @@
 # Elo-89 Expert Account
 
-This directory is the current **top copy** of the expert account of the
-Elo-89 model. It is undergoing its final substantive and publication review.
+This directory is the authoritative Markdown source for the Elo-89 Expert
+Account. The site build renders the contents, chapters and appendices into
+the Technical Account. Make editorial changes here.
 
 The account is written for readers familiar with rating theory. It explains
 the current model, the reasons for its principal choices, the evidence
@@ -25,4 +26,3 @@ Matters Arising investigations which led to this edition.
 The P89 values are persisted at
 [`equelo_prior_aggregation/results/priors.csv`](../../analysis/equelo_prior_aggregation/results/priors.csv)
 and documented in the [P89 production README](../../analysis/elo89/prior/README.md).
-Website integration remains separate from the account itself.

@@ -7,6 +7,7 @@ this copy; it should not import the old package because make_site is temporary.
 from __future__ import annotations
 
 from .models import NavigationTree
+from .technical_account import ACCOUNT_SECTIONS
 
 
 GOATS_HREF = "index.html?page=career_comparisons&skill=rating&x=date&log=true&rikishi=1123%2C1354%2C2%2C3"
@@ -155,14 +156,16 @@ PUBLIC_NAVIGATION = NavigationTree(
                 "elo89_ratings",
                 "Elo-89 Ratings",
                 "elo89-ratings",
+                nav(
+                    "elo89_technical_account",
+                    "Technical Account",
+                    "technical-account",
+                    *(nav(section.page_id, section.label, section.slug, page_id=section.page_id)
+                      for section in ACCOUNT_SECTIONS),
+                    page_id="elo89_technical_account",
+                ),
                 nav("why_ratings", "Why ratings?", "why-ratings", page_id="why_ratings"),
                 nav("elo_explanation", "Elo Ratings", "elo-explanation", page_id="elo_explanation"),
-                nav(
-                    "elo89_explanation",
-                    "Elo-89 Ratings",
-                    "elo89-explanation",
-                    page_id="elo89_explanation",
-                ),
                 nav("assumptions_caveats", "Assumptions and caveats", "assumptions-caveats"),
                 nav(
                     "typical_rating_values",
@@ -176,6 +179,7 @@ PUBLIC_NAVIGATION = NavigationTree(
                     "elo89-vs-chii",
                     page_id="elo89_vs_chii",
                 ),
+                page_id="elo89_explanation",
             )
     ),
 )

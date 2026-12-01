@@ -376,6 +376,17 @@ async function renderProseContentPanel(panel, artifact) {
   await typesetMathJax(contentPanel);
   wireNotesPanel();
   wirePAPanelLayout();
+  const fragment = window.location.hash.slice(1);
+  if (fragment) {
+    let headingId;
+    try {
+      headingId = decodeURIComponent(fragment);
+    } catch {
+      return;
+    }
+    const target = document.getElementById(headingId);
+    if (target && contentPanel.contains(target)) target.scrollIntoView();
+  }
 }
 
 async function typesetMathJax(root) {

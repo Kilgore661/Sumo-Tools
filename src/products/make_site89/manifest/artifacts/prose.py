@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from ...artifact_model import ProseArtifact
+from ...technical_account import ACCOUNT_PAGES
 
 
 WHAT_THIS_SITE_IS_ARTIFACT = ProseArtifact(
@@ -35,6 +36,17 @@ ELO89_EXPLANATION_ARTIFACT = ProseArtifact(
     kind="prose",
     renderer="prose",
     path="prose/Elo-89 Ratings.html",
+)
+
+ELO89_ACCOUNT_SECTION_ARTIFACTS = tuple(
+    ProseArtifact(
+        id=section.page_id,
+        heading=section.heading,
+        kind="prose",
+        renderer="prose",
+        path=section.output_path,
+    )
+    for section in ACCOUNT_PAGES
 )
 
 ELO89_ASSUMPTIONS_ARTIFACT = ProseArtifact(
