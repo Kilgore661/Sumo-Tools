@@ -150,6 +150,7 @@ project later adopts a systematic multi-epoch production design.
 | ---------------------------------------- | ------------------------------------------------------------------ |
 | `docs/LLM Guide.md`                      | Collaboration rules, environment notes and project style for LLMs. |
 | `docs/Open Issues.md`                    | After-the-fact bucket for significant unrecorded project-wide TBDs. |
+| [Research TBD](docs/Research%20TBD.md) | Project-wide list of research ideas worth returning to. |
 | `docs/Mae-zumo (Mz) Data Semantics and Audit.md` | Warning and required audit for `Mz`, banzuke membership and result coverage. |
 | `docs/Project Map.md`                    | Public-site product map and candidate pages.                       |
 | `docs/What is an Equelo Rating.md`       | Foundational explanation, assumptions and validation of Equelo.    |
