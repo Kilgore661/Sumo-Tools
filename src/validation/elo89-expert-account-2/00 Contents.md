@@ -1,8 +1,8 @@
-# Elo-89 Ratings: Expert Account
+# Elo-89 Ratings: Technical Account
 
 ## About this account
 
-This account is written for readers familiar with rating theory. It explains
+This account  explains
 what Elo-89 is, how it works, why its principal choices were made, what
 evidence supports them and where the model may fail or mislead.
 
