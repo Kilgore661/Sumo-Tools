@@ -4,6 +4,11 @@
 post-1988 site. It validates and presents a coherent bundle of site-facing data
 produced from the History beginning at `1989/01` and the Elo-89 rating model.
 
+## Viewing scope
+
+The website is designed for desktop browsers. It is not designed to be viewed
+on a phone.
+
 ## Why this package exists
 
 The preceding `make_site2` system belongs to the earlier 1958+/Equelo phase of
