@@ -543,7 +543,7 @@ async function renderStandingWinProbabilityContentPanel(panel, artifact, overrid
   ].join("");
   renderStandingWinProbabilityPlot(artifact, state, rowsBySource);
   wireFilterSection(panel, state, (targetPanel, nextState) => {
-    if (nextState.source !== state.source && nextState.division === state.division) {
+    if (nextState.division === state.division) {
       const host = document.getElementById("standing-win-probability-chart");
       nextState.rank_visibility = groupedLineVisibility(host);
     } else {
