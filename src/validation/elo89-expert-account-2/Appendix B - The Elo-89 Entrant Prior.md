@@ -11,13 +11,10 @@ The following work remains explicitly **TBD**:
 
 - reproduce here the audited configurations, evaluation populations and exact
   scores underlying the general informed-versus-flat initialisation claim;
-- integrate the full-map Plotly chart into the published HTML and generate its
-  embedded data during the documentation build from the persisted P89 table,
-  rather than from a manually copied snapshot; and
 - align the detailed entrant-prior matter arising with the broader sensitivity,
   selection and support-sensitive uncertainty programme stated here.
 
-These are evidence-presentation, publication and future-research matters. They
+These are evidence-presentation and future-research matters. They
 do not alter the identity of the installed P89 artifact or prevent this
 appendix from stating the limits of what has already been established.
 
@@ -407,14 +404,13 @@ remain visible where the fitted construction produces them.
 
 ## Full-map chart
 
-The retained
-[Plotly full-map prototype](assets/p89-chart-prototype.html) displays all 484
+The [P89 ratings by chii chart](assets/p89-chart-prototype.html) displays all 484
 paired values, with marker size representing support and open diamonds marking
-cells with support below 50. It provides an overview plus separate upper-rank,
-Makushita, Sandanme, Jonidan and Jonokuchi panels. The prototype embeds a
-snapshot of the installed table. Generating that snapshot from the persisted
-P89 input during the final HTML build remains TBD, as recorded in the status
-section.
+cells with support below 50. In the site chart, double-click a division in the
+legend to isolate it. The Makuuchi trace includes Y, O, S, K and M positions,
+each with its own fitted rating.
+The site build reads the persisted P89 ratings and uses the recorded support
+counts from the prototype when they describe the same fitted map.
 
 ## The Makuuchi--Juryo boundary
 

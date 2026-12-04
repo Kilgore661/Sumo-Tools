@@ -36,6 +36,7 @@ ELO_VALIDATION_ARTIFACT = ChartArtifact(
         "nticks": 12,
         "legend_title": "Division",
         "default_visible": ("Makuuchi",),
+        "group_colours": {"All divisions": "#d7e0ef"},
         "group_order": (
             "All divisions", "Makuuchi", "Juryo", "Makushita", "Sandanme", "Jonidan", "Jonokuchi",
         ),

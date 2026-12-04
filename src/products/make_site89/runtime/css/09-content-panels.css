@@ -65,6 +65,21 @@
   opacity: 1;
 }
 
+.p89-chart {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 clamp(0.25rem, 2vw, 1rem) 1rem;
+  width: 100%;
+}
+
+.p89-chart > .plotly-chart {
+  flex: 1 0 320px;
+  height: auto;
+}
+
 .notes-panel {
   align-self: center;
   background: rgba(255, 255, 255, 0.08);

@@ -88,6 +88,7 @@ PANEL_DECLARATIONS: dict[str, PanelDeclaration] = {
         filters=(),
         artifact=a.ELO_VALIDATION_ARTIFACT,
     ),
+    a.P89_CHART_ARTIFACT.id: PanelDeclaration(filters=(), artifact=a.P89_CHART_ARTIFACT),
     "elo89_vs_chii": PanelDeclaration(
         filters=(),
         artifact=a.ELO89_VS_CHII_ARTIFACT,

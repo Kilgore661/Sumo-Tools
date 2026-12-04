@@ -2,6 +2,7 @@
 
 import { escapeHtml } from "../../utils/html.js";
 import { dateLikeDisplay, dateLikeDisplayFromParts } from "../../utils/display.js";
+import { DIVISION_COLOURS, divisionForChii } from "./division-colours.js";
 import { chartRows } from "./shared.js";
 
 function stackedBarRows(artifact, rowsBySource) {
@@ -41,8 +42,9 @@ function stackedBarTraces(artifact, rowsBySource) {
       y: groupRows.map(row => Number(row[trace.y])),
       hovertemplate: `${escapeHtml(trace.group_by)}=%{fullData.name}<br>${escapeHtml(trace.x)}=%{x}<br>${escapeHtml(trace.y)}=%{y}<extra></extra>`,
     };
-    if (colours[group]) {
-      plotlyTrace.marker = { color: colours[group] };
+    const colour = trace.group_by === "division" ? DIVISION_COLOURS[group] || colours[group] : colours[group];
+    if (colour) {
+      plotlyTrace.marker = { color: colour };
     }
     return plotlyTrace;
   });
@@ -69,6 +71,10 @@ function groupedLineTraces(artifact, rowsBySource, state = {}) {
         (artifact.provenance.hover_fields || []).map(field => row[field])
       ),
     };
+    if (trace.group_by === "division") {
+      const colour = DIVISION_COLOURS[group] || artifact.provenance.group_colours?.[group];
+      if (colour) plotlyTrace.line = { color: colour };
+    }
     if (Number.isInteger(hoverDecimalPlaces)) {
       plotlyTrace.text = plotlyTrace.y.map(value => value?.toFixed(hoverDecimalPlaces) ?? "");
     }
@@ -123,6 +129,9 @@ function orderedPointTrace(artifact, rowsBySource) {
     mode: "markers",
     x: rows.map(row => row[trace.x]),
     y: rows.map(row => Number(row[trace.y])),
+    ...(trace.x === "chii" && {
+      marker: { color: rows.map(row => DIVISION_COLOURS[divisionForChii(row[trace.x])]) },
+    }),
     customdata: rows.map(row => [
       row[artifact.provenance.order_field],
       dateFields.length === 2 ? dateLikeDisplayFromParts(row[dateFields[0]], row[dateFields[1]]) : "",
@@ -144,6 +153,9 @@ function categoryBarTrace(artifact, rowsBySource) {
     name: trace.label,
     x: categories,
     y: categories.map(category => Number(rowByCategory.get(category)?.[trace.y] || 0)),
+    ...(trace.x === "rank_group" && {
+      marker: { color: categories.map(category => DIVISION_COLOURS[divisionForChii(category)]) },
+    }),
     hovertemplate: `${escapeHtml(trace.x)}=%{x}<br>${escapeHtml(trace.y)}=%{y}<extra></extra>`,
   };
 }

@@ -2,6 +2,7 @@
 
 import { divisionId, filterValueLabel } from "../filters.js";
 import { escapeHtml } from "../../utils/html.js";
+import { DIVISION_COLOURS } from "./division-colours.js";
 import { PLOTLY_CONFIG, axisTitle } from "./shared.js";
 
 // Render the static HTML host for the selected Finish by Chii chart.
@@ -39,7 +40,7 @@ function renderFinishByChiiPlot(artifact, state, rowsBySource) {
     x: rows.map(row => Number(row.threshold)),
     y: rows.map(row => 100 * (Number(row[probabilityField]) || 0)),
     marker: {
-      color: "rgba(143, 181, 255, 0.88)",
+      color: DIVISION_COLOURS[rows[0]?.division],
       line: {
         color: "rgba(220, 232, 255, 0.95)",
         width: 1,

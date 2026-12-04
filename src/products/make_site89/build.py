@@ -12,6 +12,7 @@ from urllib.parse import urlencode
 from .account_prose import render_account_prose
 from .bundle import copy_site_data_bundle, load_site_data_bundle
 from .models import BuildOutput
+from .p89_chart import P89_CHART_PATH, render_p89_chart_data
 from .publication_model import build_publication_plan
 from .render import render_site_shell
 from .site_definition import SITE
@@ -53,6 +54,7 @@ def build_site(
         raise ValueError(f"Unsupported cache mode: {cache_mode!r}")
     bundle = load_site_data_bundle(data_bundle)
     account_prose = render_account_prose(REPO_ROOT)
+    p89_chart_data = render_p89_chart_data(REPO_ROOT)
     resolved_cache_bust_token = (
         cache_bust_token
         if cache_bust_token is not None
@@ -68,6 +70,9 @@ def build_site(
     (output_root / "runtime").mkdir(parents=True, exist_ok=True)
 
     copy_site_data_bundle(bundle, output_root)
+    p89_chart_path = output_root / P89_CHART_PATH
+    p89_chart_path.parent.mkdir(parents=True, exist_ok=True)
+    p89_chart_path.write_text(p89_chart_data, encoding="utf-8")
     plan = build_publication_plan(SITE)
     (output_root / "index.html").write_text(
         render_site_shell(

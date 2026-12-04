@@ -7,6 +7,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
+from .p89_chart import P89_CHART_ID, P89_PROTOTYPE
 from .technical_account import ACCOUNT_CONTENTS, ACCOUNT_PAGES, ACCOUNT_SOURCE
 
 
@@ -14,6 +15,7 @@ REPOSITORY_FILES = "https://github.com/Kilgore661/Sumo-Tools/blob/dev/"
 ACCOUNT_PAGE_IDS = {
     str(ACCOUNT_SOURCE / page.source): page.page_id for page in ACCOUNT_PAGES
 }
+ACCOUNT_PUBLICATION_LINKS = {**ACCOUNT_PAGE_IDS, str(P89_PROTOTYPE): P89_CHART_ID}
 
 
 def render_account_prose(repo_root: Path) -> dict[str, str]:
@@ -96,7 +98,7 @@ def _link_target(href: str, source_path: str) -> str | None:
         return None
     if path.startswith("../"):
         raise ValueError(f"Expert Account reference leaves the repository: {href}")
-    page_id = ACCOUNT_PAGE_IDS.get(path)
+    page_id = ACCOUNT_PUBLICATION_LINKS.get(path)
     if page_id is not None:
         return urlunsplit(("", "", "index.html", f"page={page_id}", url.fragment))
     return urlunsplit(("", "", REPOSITORY_FILES + quote(path), url.query, url.fragment))

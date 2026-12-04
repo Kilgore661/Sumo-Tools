@@ -7,6 +7,7 @@ this copy; it should not import the old package because make_site is temporary.
 from __future__ import annotations
 
 from .models import NavigationTree
+from .p89_chart import P89_CHART_ID, P89_CHART_TITLE
 from .technical_account import ACCOUNT_SECTIONS
 
 
@@ -325,6 +326,12 @@ RESEARCH_NAVIGATION = NavigationTree(
                         "rating_and_rank",
                         "Rating and Rank",
                         "rating-and-rank",
+                        nav(
+                            P89_CHART_ID,
+                            P89_CHART_TITLE,
+                            "p89-ratings-by-chii",
+                            page_id=P89_CHART_ID,
+                        ),
                         nav(
                             "elo_validation",
                             "Elo89 vs. Max Chii",

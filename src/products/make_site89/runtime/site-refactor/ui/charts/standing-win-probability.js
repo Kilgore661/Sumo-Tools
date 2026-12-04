@@ -2,6 +2,7 @@
 
 import { compareValues } from "../tables.js";
 import { escapeHtml } from "../../utils/html.js";
+import { DIVISION_COLOURS, divisionForChii as divisionForStandingChii } from "./division-colours.js";
 import { LEGEND_BEHAVIOR, LEGEND_ISOLATION_CONFIG, attachLegendIsolationHandler } from "./legend.js";
 import { axisRange, axisTitle } from "./shared.js";
 
@@ -75,10 +76,13 @@ function standingWinProbabilityGroups(artifact, state, rows, trace) {
 function standingWinProbabilityTrace(artifact, state, source, group, trace, selectedTraceKey) {
   const errorFields = trace.error_y || [];
   const showErrorBars = Boolean(state.error_bars) && errorFields.length === 2;
+  const colour = DIVISION_COLOURS[divisionForStandingChii(group.key)];
   const plotlyTrace = {
     type: "scatter",
     mode: "lines+markers",
     name: group.key,
+    line: { color: colour },
+    marker: { color: colour },
     x: group.rows.map(row => row[trace.x]),
     y: group.rows.map(row => Number(row[trace.y])),
     visible: standingTraceVisible(group, selectedTraceKey, state.rank_visibility),
@@ -226,17 +230,6 @@ function displayStandingChii(artifact, chii) {
   }
   if (String(chii).startsWith("K")) return sanyaku.includes(chii);
   return true;
-}
-
-function divisionForStandingChii(chii) {
-  const value = String(chii || "");
-  if (value.startsWith("Ms")) return "Makushita";
-  if (value.startsWith("Sd")) return "Sandanme";
-  if (value.startsWith("Jd")) return "Jonidan";
-  if (value.startsWith("Jk")) return "Jonokuchi";
-  if (["Y", "O", "S", "K", "M"].some(prefix => value.startsWith(prefix))) return "Makuuchi";
-  if (value.startsWith("J")) return "Juryo";
-  return "Other";
 }
 
 // Derive the x-axis category order from currently visible Plotly traces.

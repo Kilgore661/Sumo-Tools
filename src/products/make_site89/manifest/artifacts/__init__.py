@@ -30,6 +30,7 @@ from .ratings import (
 
 from .rating_changes import RATING_CHANGES_ARTIFACT
 from .elo_validation import ELO_VALIDATION_ARTIFACT
+from .p89_chart import P89_CHART_ARTIFACT
 from .torikumi import TORIKUMI_ARTIFACT
 from .bio import RIKISHI_BIO_DATA_ARTIFACT
 from .ages import AVERAGE_AGE_BY_DIVISION_ARTIFACT, PROSPECTS_ARTIFACT

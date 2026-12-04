@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from .models import ArtifactRef, PageDefinition, PageRegistry, PageStatus, SiteDefinition
 from .navigation import PUBLIC_NAVIGATION, RESEARCH_NAVIGATION
+from .p89_chart import P89_CHART_ID, P89_CHART_TITLE
 from .technical_account import ACCOUNT_PAGES
 
 
@@ -93,6 +94,13 @@ PAGES = PageRegistry(
             summary="",
             status=PageStatus.PROMOTED,
             artifact=artifact("elo89_vs_chii", "prose"),
+        ),
+        P89_CHART_ID: PageDefinition(
+            id=P89_CHART_ID,
+            title=P89_CHART_TITLE,
+            summary="The accepted Elo-89 entrant prior across all paired banzuke positions.",
+            status=PageStatus.PROMOTED,
+            artifact=artifact(P89_CHART_ID, "chart"),
         ),
         "banzuke_changes": PageDefinition(
             id="banzuke_changes",

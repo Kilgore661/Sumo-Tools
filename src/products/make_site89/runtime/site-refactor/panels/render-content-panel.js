@@ -5,6 +5,7 @@ import { getRuntimeManifest } from "../core/manifest-store.js";
 import { readFilterUrlState, writePanelUrl } from "../core/url-state.js";
 import { fetchCsv, fetchJson, fetchText } from "../data/http.js";
 import { groupedLineVisibility, renderCareerComparisonsChart, renderCareerComparisonsControls, renderCareerLengthArtifact, renderCareerLengthPlot, renderCategoryBarChart, renderCategoryBarPlot, renderFinishByChiiChart, renderFinishByChiiPlot, renderGroupedLineChart, renderGroupedLinePlot, renderOrderedPointChart, renderOrderedPointPlot, renderProspectsChart, renderProspectsControls, renderStackedBarChart, renderStackedBarPlot, renderStandingWinProbabilityChart, renderStandingWinProbabilityPlot, resolveCareerLengthView, resolveFilterValue, resolveSelectedDataSourceId, wireCareerComparisonsControls, wireProspectsControls } from "../ui/charts.js";
+import { drawP89Chart, renderP89Chart } from "../ui/charts/p89-chart.js";
 import { buildBashoResultsPresentationModel, renderBashoResultsPresentationTable, wireBashoResultsPresentationSorting } from "../ui/basho-results-table.js";
 import { buildRatingChangesPresentationModel, renderRatingChangesPresentationTable, selectedRatingChangesEntry, wireRatingChangesPresentationSorting } from "../ui/rating-changes-table.js";
 import { filterValueLabel, monthLabel, renderFilterSection, resolveBanzukeChangesDivision, resolveBashoCalendarState, resolveFilterState, resolveSelectedDataValue, resolveSelectedDivision, resolveSelectedFilterValueFromSource, resolveStandingsDivision, resolveStandingsWindow, selectedIndexEntry, selectedStandingsSource, wireFilterSection } from "../ui/filters.js";
@@ -427,6 +428,10 @@ async function renderStandingsContentPanel(panel, artifact, overrideState = null
 }
 // Dispatch chart panels to the chart-family renderer selected by artifact metadata.
 async function renderChartContentPanel(panel, artifact, overrideState = null) {
+  if (artifact.renderer === "p89_chart") {
+    await renderP89ContentPanel(panel, artifact);
+    return;
+  }
   if (artifact.renderer === "stacked_bar_chart") {
     await renderStackedBarChartContentPanel(panel, artifact);
     return;
@@ -465,6 +470,20 @@ async function renderChartContentPanel(panel, artifact, overrideState = null) {
   }
   throw new Error(`Unsupported artifact renderer: ${artifact.renderer}`);
 }
+
+async function renderP89ContentPanel(panel, artifact) {
+  const data = await fetchJson(artifact.data_sources[0].path);
+  contentPanel.innerHTML = [
+    '<section class="content-panel">',
+    `<h2 id="content-title">${escapeHtml(panel.heading.title)}</h2>`,
+    renderContentSummary(panel.heading.summary),
+    '<div class="content-body content-body-no-filters"><section class="pa-panel"><div class="pa-slot">',
+    renderP89Chart(data),
+    '</div></section></div></section>',
+  ].join("");
+  await drawP89Chart(contentPanel.querySelector("[data-p89-overview]"), artifact, data);
+}
+
 async function renderProspectsContentPanel(panel, artifact) {
   const data = await fetchJson(artifact.data_sources[0].path);
   const axis = new URLSearchParams(window.location.search).get("x") === "date" ? "date" : "age";
