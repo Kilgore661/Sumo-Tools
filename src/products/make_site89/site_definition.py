@@ -56,7 +56,7 @@ PAGES = PageRegistry(
         ),
         "elo89_explanation": PageDefinition(
             id="elo89_explanation",
-            title="Elo-89 Ratings",
+            title="The Elo-89 Model",
             summary="",
             status=PageStatus.PROMOTED,
             artifact=artifact("elo89_explanation", "prose"),

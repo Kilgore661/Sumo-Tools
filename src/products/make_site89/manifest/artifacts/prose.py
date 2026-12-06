@@ -32,7 +32,7 @@ ELO_EXPLANATION_ARTIFACT = ProseArtifact(
 
 ELO89_EXPLANATION_ARTIFACT = ProseArtifact(
     id="elo89_explanation",
-    heading="Elo-89 Ratings",
+    heading="The Elo-89 Model",
     kind="prose",
     renderer="prose",
     path="prose/Elo-89 Ratings.html",

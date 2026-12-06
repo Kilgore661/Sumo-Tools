@@ -162,7 +162,7 @@ PUBLIC_NAVIGATION = NavigationTree(
                 ),
             nav(
                 "elo89_ratings",
-                "Elo-89 Ratings",
+                "The Elo-89 Model",
                 "elo89-ratings",
                 nav(
                     "elo89_technical_account",
