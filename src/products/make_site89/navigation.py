@@ -45,6 +45,13 @@ PUBLIC_NAVIGATION = NavigationTree(
                         "site_orientation",
                         "What this site is",
                         "what-this-site-is",
+                        nav(
+                            "elo89_vs_chii",
+                            "Elo-89 vs Chii",
+                            "elo89-vs-chii",
+                            page_id="elo89_vs_chii",
+                        ),
+                        nav("why_ratings", "Why ratings?", "why-ratings", page_id="why_ratings"),
                         page_id="what_this_site_is",
                     ),
                     nav(
@@ -165,7 +172,6 @@ PUBLIC_NAVIGATION = NavigationTree(
                       for section in ACCOUNT_SECTIONS),
                     page_id="elo89_technical_account",
                 ),
-                nav("why_ratings", "Why ratings?", "why-ratings", page_id="why_ratings"),
                 nav("elo_explanation", "Elo Ratings", "elo-explanation", page_id="elo_explanation"),
                 nav("assumptions_caveats", "Assumptions and caveats", "assumptions-caveats"),
                 nav(
@@ -173,12 +179,6 @@ PUBLIC_NAVIGATION = NavigationTree(
                     "Typical Elo-89 ratings",
                     "typical-rating-values",
                     page_id="typical_rating_values",
-                ),
-                nav(
-                    "elo89_vs_chii",
-                    "Elo-89 vs Chii",
-                    "elo89-vs-chii",
-                    page_id="elo89_vs_chii",
                 ),
                 page_id="elo89_explanation",
             )
