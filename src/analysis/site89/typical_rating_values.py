@@ -5,11 +5,34 @@ from __future__ import annotations
 from pathlib import Path
 
 from src.analysis.elo89.api import Elo89Artifacts
+from src.analysis.elo_model_selection.model import rank_pair
+from src.sumo_core.Chii import Chii
 
 from .common import write_csv
 
 
+INTRODUCTORY_RANKS = ("Y1e", "O1e", "S1e", "K1e", "M1e", "J1e", "Ms1e", "Sd1e", "Jd1e", "Jk1e")
+
+
+def _check_introductory_ratings(prior: dict[str, float]) -> None:
+    landmarks = []
+    for rank in INTRODUCTORY_RANKS:
+        pair = rank_pair(Chii.from_str(rank))
+        if pair not in prior:
+            raise ValueError(f"Elo-89 P89 prior has no public landmark for {rank} (key {pair})")
+        landmarks.append((rank, prior[pair]))
+
+    for (higher_rank, higher_rating), (lower_rank, lower_rating) in zip(landmarks, landmarks[1:]):
+        if not higher_rating > lower_rating:
+            raise ValueError(
+                "Elo-89 P89 introductory ratings must be strictly descending: "
+                f"{higher_rank} ({higher_rating}) must be greater than "
+                f"{lower_rank} ({lower_rating})"
+            )
+
+
 def produce_typical_rating_values(*, ratings: Elo89Artifacts, output_root: Path) -> Path:
+    _check_introductory_ratings(ratings.prior)
     groups = (
         ("Sanyaku", ((label, f"{label}1") for label in ("Y", "O", "S", "K"))),
         ("Maegashira", ((f"M{number}", f"M{number}") for number in range(1, 18))),

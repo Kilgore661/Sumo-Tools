@@ -12,7 +12,7 @@ from urllib.parse import urlencode
 from .account_prose import render_account_prose
 from .bundle import copy_site_data_bundle, load_site_data_bundle
 from .models import BuildOutput
-from .p89_chart import P89_CHART_PATH, render_p89_chart_data
+from .p89_chart import P89_CHART_PATH, load_p89_rows, render_p89_chart_data
 from .publication_model import build_publication_plan
 from .render import render_site_shell
 from .site_definition import SITE
@@ -25,6 +25,7 @@ DEFAULT_OUTPUT_ROOT = REPO_ROOT / "files" / "output" / "make_site89"
 RUNTIME_CSS_SOURCE_ROOT = PACKAGE_ROOT / "runtime" / "css"
 RUNTIME_MODULE_SOURCE_ROOT = PACKAGE_ROOT / "runtime" / "site-refactor"
 PROSE_SOURCE_ROOT = PACKAGE_ROOT / "prose"
+ELO89_VS_CHII_PAGE = "Elo-89 vs Chii.html"
 INPUT_ASSET_ROOT = REPO_ROOT / "files" / "input"
 OUTPUT_ASSET_ROOT_NAME = "assets"
 STATIC_ASSETS = {
@@ -54,7 +55,9 @@ def build_site(
         raise ValueError(f"Unsupported cache mode: {cache_mode!r}")
     bundle = load_site_data_bundle(data_bundle)
     account_prose = render_account_prose(REPO_ROOT)
-    p89_chart_data = render_p89_chart_data(REPO_ROOT)
+    p89_rows = load_p89_rows(REPO_ROOT)
+    p89_chart_data = render_p89_chart_data(REPO_ROOT, p89_rows)
+    elo89_vs_chii = render_elo89_vs_chii(p89_rows)
     resolved_cache_bust_token = (
         cache_bust_token
         if cache_bust_token is not None
@@ -98,6 +101,7 @@ def build_site(
     )
     copy_static_assets(output_root=output_root)
     copy_prose(output_root=output_root)
+    (output_root / "prose" / ELO89_VS_CHII_PAGE).write_text(elo89_vs_chii, encoding="utf-8")
     for relative_path, html in account_prose.items():
         path = output_root / relative_path
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -127,6 +131,31 @@ def copy_static_assets(*, output_root: Path) -> None:
 def copy_prose(*, output_root: Path) -> None:
     if PROSE_SOURCE_ROOT.is_dir():
         shutil.copytree(PROSE_SOURCE_ROOT, output_root / "prose")
+
+
+def render_elo89_vs_chii(p89_rows: list[dict]) -> str:
+    source = (PROSE_SOURCE_ROOT / ELO89_VS_CHII_PAGE).read_text(encoding="utf-8")
+    marker = "<!-- P89 RATING ROWS -->"
+    if source.count(marker) != 1:
+        raise ValueError(f"Expected one {marker} in {ELO89_VS_CHII_PAGE}")
+
+    rating_by_rank = {row["rank"]: row["rating"] for row in p89_rows}
+    ranks = ("Y1", "O1", "S1", "K1", "M1", "J1", "Ms1", "Sd1", "Jd1", "Jk1")
+    rows = []
+    previous = None
+    for rank in ranks:
+        if rank not in rating_by_rank:
+            raise ValueError(f"Elo-89 P89 prior has no public landmark for {rank}")
+        rating = rating_by_rank[rank]
+        if previous is not None and not previous[1] > rating:
+            raise ValueError(
+                "Elo-89 P89 introductory ratings must be strictly descending: "
+                f"{previous[0]} ({previous[1]}) must be greater than {rank} ({rating})"
+            )
+        previous = (rank, rating)
+        label = rank.removesuffix("1")
+        rows.append(f'    <tr><th scope="row">{label}</th><td>{round(rating)}</td></tr>')
+    return source.replace(marker, "\n".join(rows))
 
 
 def copy_runtime_css(*, output_root: Path) -> None:

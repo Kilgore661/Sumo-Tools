@@ -1,9 +1,11 @@
 import ast
+import csv
 import json
 from pathlib import Path
 
 from src.products.make_site89.bundle import REQUIRED_ARTIFACT_IDS, REQUIRED_FILES, STANDINGS_WINDOWS
 from src.products.make_site89.build import build_site
+from src.products.make_site89.p89_chart import ACCEPTED_PRIOR_PATH
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,6 +81,21 @@ def test_build_uses_only_produced_bundle(tmp_path: Path) -> None:
     assert (output.root / "sumo-history" / "basho-results" / "data" / "basho_results_index.json").is_file()
     assert (output.root / "prose" / "YokYDJ.html").is_file()
     assert (output.root / "prose" / "Ozeki32.html").is_file()
+    prose = (output.root / "prose" / "Elo-89 vs Chii.html").read_text(encoding="utf-8")
+    with (ROOT / ACCEPTED_PRIOR_PATH).open(encoding="utf-8", newline="") as source:
+        ratings = {row["rank_pair"]: float(row["rating"]) for row in csv.DictReader(source)}
+    table_rows = [
+        f'<tr><th scope="row">{label}</th><td>{round(ratings[key])}</td></tr>'
+        for label, key in (
+            ("Y", "Y1"), ("O", "O1"), ("S", "S1"), ("K", "K1"), ("M", "M1"),
+            ("J", "J1"), ("Ms", "Ms1"), ("Sd", "Sd1"), ("Jd", "Jd1"), ("Jk", "Jk1"),
+        )
+    ]
+    assert "\n    ".join(table_rows) in prose
+    assert '<th scope="col">Elo-89</th>' in prose
+    assert "plotly-chart" not in prose
+    assert "<!-- P89 RATING ROWS -->" not in prose
+    assert 'href="index.html?page=elo89_p89_prior"' in prose
 
 
 def test_package_does_not_import_analysis_history_or_make_site2() -> None:

@@ -15,3 +15,23 @@
 .prose a:focus {
   text-decoration: underline;
 }
+
+.prose .elo89-chii-table {
+  width: auto;
+  table-layout: auto;
+  margin: 1em auto;
+  border-collapse: collapse;
+}
+
+.prose .elo89-chii-table th,
+.prose .elo89-chii-table td {
+  padding: 0.2em 0.75em;
+}
+
+.prose .elo89-chii-table th:first-child {
+  text-align: left;
+}
+
+.prose .elo89-chii-table td {
+  text-align: right;
+}

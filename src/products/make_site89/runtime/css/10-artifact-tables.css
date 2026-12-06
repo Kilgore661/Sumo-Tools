@@ -163,11 +163,13 @@
   z-index: 1;
 }
 
-.artifact-table tbody tr:nth-child(odd) {
+.artifact-table tbody tr:nth-child(odd),
+.elo89-chii-table tbody tr:nth-child(odd) {
   background: var(--artifact-row-odd-bg);
 }
 
-.artifact-table tbody tr:nth-child(even) {
+.artifact-table tbody tr:nth-child(even),
+.elo89-chii-table tbody tr:nth-child(even) {
   background: var(--artifact-row-even-bg);
 }
 
