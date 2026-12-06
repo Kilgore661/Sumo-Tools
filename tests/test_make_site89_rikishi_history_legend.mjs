@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { LEGEND_ISOLATION_CONFIG } from "../src/products/make_site89/runtime/site-refactor/ui/charts/legend.js";
 
 import { renderCareerComparisonsPlot } from "../src/products/make_site89/runtime/site-refactor/ui/charts/career-comparisons/plot.js";
 import { careerComparisonsState } from "../src/products/make_site89/runtime/site-refactor/ui/charts/career-comparisons/state.js";
@@ -39,7 +40,7 @@ for (const skill of ["rating", "chii", "both"]) {
   careerComparisonsState.hiddenRikishiIds = [];
   renderCareerComparisonsPlot(artifact, state, data);
   await Promise.resolve();
-  assert.equal(plotConfig.doubleClickDelay, 500);
+  assert.equal(plotConfig.doubleClickDelay, LEGEND_ISOLATION_CONFIG.doubleClickDelay);
   assert.equal(host.data.length, skill === "both" ? 4 : 2);
   assert.equal(handlers.get("plotly_legenddoubleclick")({ curveNumber: 1 }), false);
   assert.deepEqual(host.data.map(trace => trace.visible),

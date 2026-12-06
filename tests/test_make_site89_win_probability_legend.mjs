@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { LEGEND_ISOLATION_CONFIG } from "../src/products/make_site89/runtime/site-refactor/ui/charts/legend.js";
 
 import { groupedLineVisibility } from "../src/products/make_site89/runtime/site-refactor/ui/charts/generic.js";
 import { renderStandingWinProbabilityPlot } from "../src/products/make_site89/runtime/site-refactor/ui/charts/standing-win-probability.js";
@@ -28,7 +29,7 @@ globalThis.document = { getElementById: () => host };
 globalThis.window = globalThis;
 globalThis.Plotly = {
   async react(_host, traces, layout, config) {
-    assert.equal(config.doubleClickDelay, 500);
+    assert.equal(config.doubleClickDelay, LEGEND_ISOLATION_CONFIG.doubleClickDelay);
     host.data = traces;
     categoryOrder = layout.xaxis.categoryarray;
   },

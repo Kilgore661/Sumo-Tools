@@ -1,6 +1,7 @@
 // Legend interaction policy for the site's multi-trace Plotly charts.
 import { PLOTLY_CONFIG } from "./shared.js";
 
+// Plotly also waits this long before committing a single legend click.
 const LEGEND_ISOLATION_CONFIG = { ...PLOTLY_CONFIG, doubleClickDelay: 500 };
 const LEGEND_BEHAVIOR = { itemclick: "toggle", itemdoubleclick: false, groupclick: "togglegroup" };
 const attachedPlots = new WeakSet();

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { LEGEND_ISOLATION_CONFIG } from "../src/products/make_site89/runtime/site-refactor/ui/charts/legend.js";
 
 import { renderStackedBarPlot } from "../src/products/make_site89/runtime/site-refactor/ui/charts/generic.js";
 
@@ -9,7 +10,7 @@ globalThis.window = globalThis;
 globalThis.Plotly = {
   async react(plot, traces, layout, config) {
     plot.data = traces;
-    assert.equal(config.doubleClickDelay, 500);
+    assert.equal(config.doubleClickDelay, LEGEND_ISOLATION_CONFIG.doubleClickDelay);
     assert.equal(layout.legend.itemclick, "toggle");
     assert.equal(layout.legend.itemdoubleclick, false);
   },

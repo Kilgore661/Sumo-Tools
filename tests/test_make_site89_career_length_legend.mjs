@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { LEGEND_ISOLATION_CONFIG } from "../src/products/make_site89/runtime/site-refactor/ui/charts/legend.js";
 
 import { renderCareerLengthPlot } from "../src/products/make_site89/runtime/site-refactor/ui/charts/career-length.js";
 
@@ -33,7 +34,7 @@ const handlers = new Map();
 host = { on: (event, callback) => handlers.set(event, callback) };
 renderCareerLengthPlot(artifact, { view: "distribution" }, rows);
 await Promise.resolve();
-assert.equal(plotConfig.doubleClickDelay, 500);
+assert.equal(plotConfig.doubleClickDelay, LEGEND_ISOLATION_CONFIG.doubleClickDelay);
 assert.equal(legend.itemclick, "toggle");
 assert.equal(legend.itemdoubleclick, false);
 assert.deepEqual(host.data.map(trace => trace.name), ["Retired", "Active"]);

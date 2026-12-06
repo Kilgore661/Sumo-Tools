@@ -10,12 +10,14 @@ another chart module.
 
 - `shared.js`: common Plotly config, chart element IDs, row selection and axis
   helpers.
+- `legend.js`: shared Plotly legend event handlers and click timing. Charts
+  can supply a callback to synchronise their controls after visibility changes.
 - `generic.js`: artifact-driven stacked bar, grouped line, ordered bar and
   category bar chart renderers.
 - `finish-by-chii.js`: Finish by Chii title, row selection and Plotly bar chart.
 - `career-length.js`: Career Length table/chart view handling.
 - `standing-win-probability.js`: Standing Win Probability traces, layout,
-  source handling and Plotly legend behaviour.
+  source handling and visible-rank axis updates.
 - `career-comparisons.js`: Career Comparisons selector, URL state, chii/Elo-89
   trace construction and dual-axis Both view.
 
