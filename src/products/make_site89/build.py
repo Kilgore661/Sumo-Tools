@@ -153,7 +153,7 @@ def render_elo89_vs_chii(p89_rows: list[dict]) -> str:
                 f"{previous[0]} ({previous[1]}) must be greater than {rank} ({rating})"
             )
         previous = (rank, rating)
-        label = rank.removesuffix("1")
+        label = rank.removesuffix("1") if rank in {"Y1", "O1", "S1", "K1"} else rank
         rows.append(f'    <tr><th scope="row">{label}</th><td>{round(rating)}</td></tr>')
     return source.replace(marker, "\n".join(rows))
 

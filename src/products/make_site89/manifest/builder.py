@@ -56,6 +56,10 @@ PANEL_DECLARATIONS: dict[str, PanelDeclaration] = {
         filters=(),
         artifact=a.WHAT_THIS_SITE_IS_ARTIFACT,
     ),
+    "research": PanelDeclaration(
+        filters=(),
+        artifact=a.RESEARCH_ARTIFACT,
+    ),
     "promotion_yokozuna": PanelDeclaration(
         filters=(),
         artifact=a.PROMOTION_YOKOZUNA_ARTIFACT,

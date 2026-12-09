@@ -45,13 +45,14 @@ PUBLIC_NAVIGATION = NavigationTree(
                         "site_orientation",
                         "What this site is",
                         "what-this-site-is",
+                        nav("why_ratings", "Why ratings?", "why-ratings", page_id="why_ratings"),
                         nav(
                             "elo89_vs_chii",
                             "Elo-89 vs Chii",
                             "elo89-vs-chii",
                             page_id="elo89_vs_chii",
                         ),
-                        nav("why_ratings", "Why ratings?", "why-ratings", page_id="why_ratings"),
+                        nav("elo_explanation", "Elo Ratings", "elo-explanation", page_id="elo_explanation"),
                         page_id="what_this_site_is",
                     ),
                     nav(
@@ -172,7 +173,6 @@ PUBLIC_NAVIGATION = NavigationTree(
                       for section in ACCOUNT_SECTIONS),
                     page_id="elo89_technical_account",
                 ),
-                nav("elo_explanation", "Elo Ratings", "elo-explanation", page_id="elo_explanation"),
                 nav("assumptions_caveats", "Assumptions and caveats", "assumptions-caveats"),
                 nav(
                     "typical_rating_values",
@@ -190,6 +190,7 @@ RESEARCH_NAVIGATION = NavigationTree(
     label="Research Root",
     slug="",
     children=(
+        nav("research", "Research overview", "research", page_id="research"),
         nav(
                     "current_sumo",
                     "Current Sumo",

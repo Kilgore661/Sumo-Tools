@@ -35,3 +35,8 @@
 .prose .elo89-chii-table td {
   text-align: right;
 }
+
+.prose .elo-win-probability-chart {
+  height: 340px;
+  margin-bottom: 1em;
+}

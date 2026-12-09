@@ -6,6 +6,7 @@ import { readFilterUrlState, writePanelUrl } from "../core/url-state.js";
 import { fetchCsv, fetchJson, fetchText } from "../data/http.js";
 import { groupedLineVisibility, renderCareerComparisonsChart, renderCareerComparisonsControls, renderCareerLengthArtifact, renderCareerLengthPlot, renderCategoryBarChart, renderCategoryBarPlot, renderFinishByChiiChart, renderFinishByChiiPlot, renderGroupedLineChart, renderGroupedLinePlot, renderOrderedPointChart, renderOrderedPointPlot, renderProspectsChart, renderProspectsControls, renderStackedBarChart, renderStackedBarPlot, renderStandingWinProbabilityChart, renderStandingWinProbabilityPlot, resolveCareerLengthView, resolveFilterValue, resolveSelectedDataSourceId, wireCareerComparisonsControls, wireProspectsControls } from "../ui/charts.js";
 import { drawP89Chart, renderP89Chart } from "../ui/charts/p89-chart.js";
+import { drawEloWinProbabilityChart } from "../ui/charts/elo-win-probability.js";
 import { buildBashoResultsPresentationModel, renderBashoResultsPresentationTable, wireBashoResultsPresentationSorting } from "../ui/basho-results-table.js";
 import { buildRatingChangesPresentationModel, renderRatingChangesPresentationTable, selectedRatingChangesEntry, wireRatingChangesPresentationSorting } from "../ui/rating-changes-table.js";
 import { filterValueLabel, monthLabel, renderFilterSection, resolveBanzukeChangesDivision, resolveBashoCalendarState, resolveFilterState, resolveSelectedDataValue, resolveSelectedDivision, resolveSelectedFilterValueFromSource, resolveStandingsDivision, resolveStandingsWindow, selectedIndexEntry, selectedStandingsSource, wireFilterSection } from "../ui/filters.js";
@@ -377,6 +378,10 @@ async function renderProseContentPanel(panel, artifact) {
   await typesetMathJax(contentPanel);
   wireNotesPanel();
   wirePAPanelLayout();
+  const eloProbabilityChart = contentPanel.querySelector("[data-elo-win-probability-chart]");
+  if (eloProbabilityChart && window.Plotly) {
+    await drawEloWinProbabilityChart(eloProbabilityChart);
+  }
   const fragment = window.location.hash.slice(1);
   if (fragment) {
     let headingId;

@@ -1,6 +1,6 @@
 <h3>What is an Elo Rating?</h3>
 
-  <p>An Elo rating is a numerical measure of performance. It was originally developed for chess, but the underlying idea is more general. It can be applied to any activity in which competitors meet one another in pairs and the result of each contest can be recorded as a win or a loss.</p>
+  <p>An Elo rating is a numerical measure of performance. It was originally developed for chess, but the underlying idea is more general. It can be applied to any activity in which competitors meet one another in pairs and the result of each contest can be recorded as a win, loss or - very rarely in sumo - a draw.</p>
 
   <p>Grand Sumo is a natural place to consider such a system. Rikishi do not all face the same opponents, and a simple count of wins does not tell the whole story. A win over a yokozuna is not the same kind of evidence as a win over a struggling maegashira. A rating system should take account of the strength of the opponent.</p>
 
@@ -14,7 +14,16 @@
   p_{r,s} = {1 \over 1 + 10^{(E_s - E_r)/q}}.
   $$
 
-  <p>Here $q$ is a parameter controlling how sensitive the probability is to rating differences. If the two rikishi have the same rating, then $E_s-E_r=0$, so $p_{r,s}=0.5$. If $r$ has a higher rating than $s$, then $p_{r,s}$ is greater than 0.5. If $r$'s rating is much higher, then $p_{r,s}$ is close to 1, though never exactly 1.</p>
+  <p>Here $q$ is a parameter controlling how sensitive the probability is to rating differences. For historical reasons $q$ is often chosen to be 400. This leads to Elo win probability rising from about 9 percent at a
+  400-point disadvantage to 50 percent at equal ratings and about 91 percent at
+  a 400-point advantage.</p>
+
+  <div class="plotly-chart elo-win-probability-chart" data-elo-win-probability-chart
+       role="img" aria-label="Elo win-probability curve at q = 400"></div>
+
+  <p>Returning to the analysis, if the two rikishi have the same rating, then $E_s-E_r=0$, so $p_{r,s}=0.5$. If $r$ has a higher rating than $s$, then $p_{r,s}$ is greater than 0.5. If $r$'s rating is much higher, then $p_{r,s}$ is close to 1, though never exactly 1.</p>
+
+  <p>Notice that $p_{r,s}+p_{s,r}=1$, as we might hope when one rikishi wins and the other loses. If a draw is counted, each rikishi scores half a point, so the actual scores still add to 1.</p>
 
   <p>After a bout, the rating update is based on the difference between the actual result and the expected result. Let</p>
 
@@ -40,28 +49,35 @@
 
   <p>So each bout is zero-sum. One rikishi gains exactly the points that the other rikishi loses.</p>
 
-  <p>For example, suppose A has rating 2042 and B has rating 1865, with $q=400$ and $k=35$. A's estimated probability of beating B is</p>
+  <p>For example, take the ratings from the <a href="index.html?page=elo89_vs_chii">Elo-89 vs Chii</a> table. A yokozuna (Y) is rated 2527 and a maegashira at M1 is rated 2303. With $q=400$ and $k=35$, the yokozuna's estimated win probability is</p>
 
   $$
-  p_{\text{A},\text{B}}
+  p_{\text{Y},\text{M1}}
   =
-  {1 \over 1 + 10^{(1865-2042)/400}}
-  \approx 0.735.
+  {1 \over 1 + 10^{(2303-2527)/400}}
+  \approx 0.784.
   $$
 
-  <p>If A wins, his gain (and B's loss) is</p>
+  <p>If the yokozuna wins, he gains as many points as the maegashira loses:</p>
 
   $$
-  35(1 - 0.735) \approx 9.3.
+  35(1 - 0.784) \approx 7.6.
   $$
 
-  <p>If A loses, his rating change (and B's opposite change) is</p>
+  <p>If the yokozuna loses, his rating change is</p>
 
   $$
-  35(0 - 0.735) \approx -25.7.
+  35(0 - 0.784) \approx -27.4.
   $$
 
-  <p>The same bout therefore has very different rating consequences depending on whether the result confirms or contradicts the ratings.</p>
+  <p>The maegashira gains those 27.4 points. An upset moves both ratings much more than the expected result does.</p>
+
+  <p>The estimate is consistent with the observed win rate for Y1 against M1 in
+  <a href="index.html?page=win_probability_by_standing&amp;source=observed&amp;division=Makuuchi">Win Probability by Ranks</a>.
+  From January 1989 through November 2026, Y1 won 450 of 560 bouts against M1
+  (80.4%), counting only fought bouts with a winner and combining East and West
+  at each rank. The worked example uses the typical Y rating, which pools all
+  yokozuna slots.</p>
 
   <p>There are several features of this system worth emphasising.</p>
 

@@ -26,6 +26,13 @@ PAGES = PageRegistry(
             status=PageStatus.PROMOTED,
             artifact=artifact("what_this_site_is", "prose"),
         ),
+        "research": PageDefinition(
+            id="research",
+            title="Research",
+            summary="",
+            status=PageStatus.PROMOTED,
+            artifact=artifact("research", "prose"),
+        ),
         "promotion_yokozuna": PageDefinition(
             id="promotion_yokozuna",
             title="Yokozuna promotion",

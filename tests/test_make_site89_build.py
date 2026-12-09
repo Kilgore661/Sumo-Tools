@@ -87,15 +87,15 @@ def test_build_uses_only_produced_bundle(tmp_path: Path) -> None:
     table_rows = [
         f'<tr><th scope="row">{label}</th><td>{round(ratings[key])}</td></tr>'
         for label, key in (
-            ("Y", "Y1"), ("O", "O1"), ("S", "S1"), ("K", "K1"), ("M", "M1"),
-            ("J", "J1"), ("Ms", "Ms1"), ("Sd", "Sd1"), ("Jd", "Jd1"), ("Jk", "Jk1"),
+            ("Y", "Y1"), ("O", "O1"), ("S", "S1"), ("K", "K1"), ("M1", "M1"),
+            ("J1", "J1"), ("Ms1", "Ms1"), ("Sd1", "Sd1"), ("Jd1", "Jd1"), ("Jk1", "Jk1"),
         )
     ]
     assert "\n    ".join(table_rows) in prose
     assert '<th scope="col">Elo-89</th>' in prose
     assert "plotly-chart" not in prose
     assert "<!-- P89 RATING ROWS -->" not in prose
-    assert 'href="index.html?page=elo89_p89_prior"' in prose
+    assert 'href="index.html?page=elo89_p89_prior#the-makuuchi--juryo-boundary"' in prose
 
 
 def test_package_does_not_import_analysis_history_or_make_site2() -> None:

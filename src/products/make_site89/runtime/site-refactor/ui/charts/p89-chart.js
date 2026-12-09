@@ -13,7 +13,7 @@ function renderP89Chart(data) {
   return [
     '<div class="p89-chart">',
     `<p>${data.rows.length} paired chii in banzuke order. ${supportText}</p>`,
-    '<p>Double-click a division in the legend to isolate it. Click a division once to toggle it.</p>',
+    '<p>Double-click a division in the legend to isolate it. Click a division once to toggle it. Use the Plotly controls to zoom into a particular region.</p>',
     '<div class="plotly-chart" data-p89-overview aria-label="P89 ratings for all paired chii"></div>',
     '</div>',
   ].join("");

@@ -14,6 +14,14 @@ WHAT_THIS_SITE_IS_ARTIFACT = ProseArtifact(
     path="prose/What this site is.html",
 )
 
+RESEARCH_ARTIFACT = ProseArtifact(
+    id="research",
+    heading="Research",
+    kind="prose",
+    renderer="prose",
+    path="prose/Research.html",
+)
+
 WHY_RATINGS_ARTIFACT = ProseArtifact(
     id="why_ratings",
     heading="Why ratings?",
