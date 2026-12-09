@@ -109,8 +109,8 @@ def _section_navigation(index: int) -> str:
     if index > 1:
         previous = ACCOUNT_PAGES[index - 1]
         links.append(f'<a href="index.html?page={previous.page_id}">Previous: {escape(previous.heading)}</a>')
-    links.append(f'<a href="index.html?page={ACCOUNT_CONTENTS.page_id}">Back to the contents</a>')
+    links.append(f'<a href="index.html?page={ACCOUNT_CONTENTS.page_id}#chapters">Back to the contents</a>')
     if index + 1 < len(ACCOUNT_PAGES):
         following = ACCOUNT_PAGES[index + 1]
         links.append(f'<a href="index.html?page={following.page_id}">Next: {escape(following.heading)}</a>')
-    return '<nav aria-label="Technical Account reading order"><p>' + " · ".join(links) + "</p></nav>\n"
+    return '<nav aria-label="The Elo-89 Model reading order"><p>' + " · ".join(links) + "</p></nav>\n"

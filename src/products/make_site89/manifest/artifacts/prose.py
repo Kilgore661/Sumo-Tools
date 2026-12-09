@@ -38,14 +38,6 @@ ELO_EXPLANATION_ARTIFACT = ProseArtifact(
     path="prose/Elo Ratings.html",
 )
 
-ELO89_EXPLANATION_ARTIFACT = ProseArtifact(
-    id="elo89_explanation",
-    heading="The Elo-89 Model",
-    kind="prose",
-    renderer="prose",
-    path="prose/Elo-89 Ratings.html",
-)
-
 ELO89_ACCOUNT_SECTION_ARTIFACTS = tuple(
     ProseArtifact(
         id=section.page_id,

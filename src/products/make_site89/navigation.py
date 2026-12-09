@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from .models import NavigationTree
 from .p89_chart import P89_CHART_ID, P89_CHART_TITLE
-from .technical_account import ACCOUNT_SECTIONS
+from .technical_account import ACCOUNT_CONTENTS, ACCOUNT_SECTIONS
 
 
 GOATS_HREF = "index.html?page=career_comparisons&skill=rating&x=date&log=true&rikishi=1123%2C1354%2C2%2C3"
@@ -163,16 +163,10 @@ PUBLIC_NAVIGATION = NavigationTree(
                 ),
             nav(
                 "elo89_ratings",
-                "The Elo-89 Model",
+                ACCOUNT_CONTENTS.label,
                 "elo89-ratings",
-                nav(
-                    "elo89_technical_account",
-                    "Technical Account",
-                    "technical-account",
-                    *(nav(section.page_id, section.label, section.slug, page_id=section.page_id)
-                      for section in ACCOUNT_SECTIONS),
-                    page_id="elo89_technical_account",
-                ),
+                *(nav(section.page_id, section.label, section.slug, page_id=section.page_id)
+                  for section in ACCOUNT_SECTIONS),
                 nav("assumptions_caveats", "Assumptions and caveats", "assumptions-caveats"),
                 nav(
                     "typical_rating_values",
@@ -180,7 +174,7 @@ PUBLIC_NAVIGATION = NavigationTree(
                     "typical-rating-values",
                     page_id="typical_rating_values",
                 ),
-                page_id="elo89_explanation",
+                page_id=ACCOUNT_CONTENTS.page_id,
             )
     ),
 )

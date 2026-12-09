@@ -1,8 +1,26 @@
-# Elo-89 Ratings: Technical Account
+# The Elo-89 Model
+
+Elo-89 is the site's rating model for sumo bouts from January 1989 onward.
+It estimates how likely one rikishi is to beat another based on their rating
+gap. A 200-point advantage gives the higher-rated rikishi about a 76% chance
+of winning under the model.
+
+The calculation uses banzuke rank to assign a first rating from the
+entrant table, P89. A rikishi who returns to the banzuke resumes from his
+stored rating. Each eligible bout updates both ratings according to how
+surprising the result was. The calculation also applies a common adjustment
+to active ratings at the start and end of each basho. These adjustments
+preserve rating gaps at the time they are applied and can contribute to the
+rating changes shown on the site.
+
+In a matched historical comparison, Elo-89 picked more winners than the
+rule of choosing the higher-ranked rikishi. The comparison includes bouts
+from the period used to fit P89, and there is substantial uncertainty about
+any individual bout.
 
 ## About this account
 
-This account  explains
+This account explains
 what Elo-89 is, how it works, why its principal choices were made, what
 evidence supports them and where the model may fail or mislead.
 
@@ -16,10 +34,8 @@ points to the relevant work in the repository.
 
 ## Status
 
-This is the maintained account of the accepted Elo-89 contract. The site
-build renders these chapters and appendices into the Technical Account.
-Supporting research and implementation references are collected in the
-appendix.
+This is the maintained account of the accepted Elo-89 contract. The research
+and implementation guide collects the supporting references.
 
 ## Intended outcome
 

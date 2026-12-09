@@ -1,8 +1,8 @@
 # Elo-89 Expert Account
 
 This directory is the authoritative Markdown source for the Elo-89 Expert
-Account. The site build renders the contents, chapters and appendices into
-the Technical Account. Make editorial changes here.
+Account. The site build publishes the overview, contents, chapters and
+appendices under **The Elo-89 Model**. Make editorial changes here.
 
 The account is written for readers familiar with rating theory. It explains
 the current model, the reasons for its principal choices, the evidence

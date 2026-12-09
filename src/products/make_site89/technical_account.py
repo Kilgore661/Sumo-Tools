@@ -1,4 +1,4 @@
-"""Page identities shared by the Technical Account's publication declarations."""
+"""Page identities for The Elo-89 Model and its chapters."""
 
 from dataclasses import dataclass
 from pathlib import PurePosixPath
@@ -23,7 +23,7 @@ class AccountSection:
 
 ACCOUNT_SOURCE = PurePosixPath("src/validation/elo89-expert-account-2")
 ACCOUNT_CONTENTS = AccountSection(
-    "elo89_technical_account", "Elo-89 Ratings", "contents", "00 Contents.md"
+    "elo89_explanation", "The Elo-89 Model", "contents", "00 Contents.md"
 )
 
 

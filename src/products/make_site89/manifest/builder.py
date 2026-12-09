@@ -76,10 +76,6 @@ PANEL_DECLARATIONS: dict[str, PanelDeclaration] = {
         filters=(),
         artifact=a.ELO_EXPLANATION_ARTIFACT,
     ),
-    "elo89_explanation": PanelDeclaration(
-        filters=(),
-        artifact=a.ELO89_EXPLANATION_ARTIFACT,
-    ),
     **{
         artifact.id: PanelDeclaration(filters=(), artifact=artifact)
         for artifact in a.ELO89_ACCOUNT_SECTION_ARTIFACTS

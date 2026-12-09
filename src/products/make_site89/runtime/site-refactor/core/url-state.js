@@ -88,7 +88,9 @@ function embeddedPageParams(params) {
 
 function cleanPageParam(params) {
   const page = params.get(PAGE_PARAM) || "";
-  return page.split("?")[0];
+  const pageId = page.split("?")[0];
+  // Keep links to the former contents page working after the merge.
+  return pageId === "elo89_technical_account" ? "elo89_explanation" : pageId;
 }
 
 function normalizeEmbeddedPageParams() {

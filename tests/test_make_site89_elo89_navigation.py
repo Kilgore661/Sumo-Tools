@@ -21,28 +21,32 @@ def generated_prose() -> dict[str, str]:
     return render_account_prose(REPO_ROOT)
 
 
-def test_elo89_overview_and_technical_account_are_linked_prose_pages() -> None:
+def test_elo89_model_merges_overview_and_contents(generated_prose) -> None:
     plan = build_publication_plan(SITE)
     shell = build_public_site_shell(plan)
     overview = next(
         item for item in shell.navigation_bar.navigation_tree
         if item.id == "elo89_ratings"
     )
-    technical = next(child for child in overview.children if child.label == "Technical Account")
-
+    assert overview.label == "The Elo-89 Model"
     assert overview.href == "index.html?page=elo89_explanation"
-    assert technical.href == "index.html?page=elo89_technical_account"
-    assert overview.included and technical.included
-    assert all(child.page_id != overview.page_id for child in overview.children)
+    assert overview.included
+    assert [child.page_id for child in overview.children if child.included][:len(ACCOUNT_SECTIONS)] == [
+        section.page_id for section in ACCOUNT_SECTIONS
+    ]
 
     manifest = build_runtime_manifest(plan)
-    for item in (overview, technical):
-        artifact = manifest["artifacts"][item.page_id]
-        assert artifact["renderer"] == "prose"
-        assert f'data-page-id="{item.page_id}"' in render_site_shell(shell)
+    artifact = manifest["artifacts"][overview.page_id]
+    assert artifact["renderer"] == "prose"
+    assert artifact["heading"] == "The Elo-89 Model"
+    assert "elo89_technical_account" not in manifest["artifacts"]
+    assert f'data-page-id="{overview.page_id}"' in render_site_shell(shell)
 
-    overview_html = (PROSE_SOURCE_ROOT / "Elo-89 Ratings.html").read_text(encoding="utf-8")
-    assert f'<a href="{technical.href}">See Technical Summary</a>' in overview_html
+    overview_html = generated_prose[artifact["path"]]
+    assert overview_html.index("A 200-point advantage") < overview_html.index('id="chapters"')
+    assert "Technical Summary" not in overview_html
+    for name in ("What this site is.html", "Elo Ratings.html"):
+        assert f'href="{overview.href}"' in (PROSE_SOURCE_ROOT / name).read_text(encoding="utf-8")
 
 
 class PageLinks(HTMLParser):
@@ -68,14 +72,15 @@ def test_generated_account_has_resolvable_contents_and_cross_links(generated_pro
     plan = build_publication_plan(SITE)
     shell = build_public_site_shell(plan)
     overview = next(item for item in shell.navigation_bar.navigation_tree if item.id == "elo89_ratings")
-    technical = next(item for item in overview.children if item.id == "elo89_technical_account")
     manifest = build_runtime_manifest(plan)
     panels = {panel["page_id"]: panel for panel in manifest["ui"]["content_panels"]}
     artifacts = manifest["artifacts"]
-    section_ids = [item.page_id for item in technical.children]
+    chapter_ids = {page.page_id for page in ACCOUNT_SECTIONS}
+    chapters = [item for item in overview.children if item.page_id in chapter_ids]
+    section_ids = [item.page_id for item in chapters]
 
     assert section_ids == [page.page_id for page in ACCOUNT_SECTIONS]
-    assert all(item.included for item in technical.children)
+    assert all(item.included for item in chapters)
 
     contents = generated_prose[ACCOUNT_CONTENTS.output_path]
     contents_links = PageLinks()
@@ -91,7 +96,7 @@ def test_generated_account_has_resolvable_contents_and_cross_links(generated_pro
         links.feed(generated_prose[artifact["path"]])
         links_by_page[page_id] = links
         if page_id in section_ids:
-            assert (ACCOUNT_CONTENTS.page_id, "") in links.targets
+            assert (ACCOUNT_CONTENTS.page_id, "chapters") in links.targets
 
     for links in links_by_page.values():
         for page, fragment in links.targets:
