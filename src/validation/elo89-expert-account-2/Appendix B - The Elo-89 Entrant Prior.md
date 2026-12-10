@@ -338,6 +338,19 @@ relationship produced by an indefensible aggregation rule. The phrase
 “looked about right” should therefore be retained as an honest description of
 the modelling judgement, not rewritten after the event as a formal test.
 
+A lower-ranked rikishi can have a higher Elo-89 rating on the same banzuke.
+How striking that seems depends in part on the chii involved. A reversal
+between Jk23e and Jk23w may attract little attention, while one between M3e
+and M14e may prompt a closer look at the two rikishi's records.
+
+A reversal in the entrant prior raises a question about the estimated values
+assigned to the ranks themselves. For example, a fitted M14 value above M3
+would warrant scrutiny because both positions belong to the same numbered
+rank class. How much scrutiny it warrants depends on the size of the rating
+gap, the support behind both estimates and whether the reversal persists
+under reasonable changes to the fit. Broad agreement with rank order is a
+plausibility check. The fitting procedure allows local reversals.
+
 ## Stage two: constructing the consumer table
 
 The literal fit is more detailed than the table consumed by Elo-89. The

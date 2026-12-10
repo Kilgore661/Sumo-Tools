@@ -20,5 +20,4 @@ Use the Makuuchi–Juryo reversal to test the transition. The public comparison 
 
 ## Material for later use
 
-- **Steps in the Curve** is a note-to-self for possible later use. It suggests that promotion and demotion constraints, together with sparse bouts across a division boundary, may help explain persistent differences between rank and rating. Treat it as a hypothesis to consider when developing the account. [Steps in the Curve](../../docs/Steps%20in%20the%20Curve.txt)
 - **Pairwise win-probability heatmaps** are planned for future inclusion on the site. The standalone producer already generates chii-ordered and rating-ordered views from saved Elo-89 ratings. Each cell shows the modelled chance that the row rikishi beats the column rikishi. The site bundle and navigation still need to be wired up. Placement and timing remain open. [Heatmap producer](../../../analysis/probability/pairwise_matrix/README.md)
