@@ -11,7 +11,7 @@ function renderDivisionalComparison(data) {
     `<option value="${escapeHtml(surface.id)}">${escapeHtml(surface.label)}</option>`
   )).join("");
   return `<section class="divisional-surface">
-    <p>Each square shows the chance that the row rikishi beats the column rikishi. Green favours the row rikishi, red favours the column rikishi, and the neutral diagonal marks 50–50. Hover over a square for the probability and rating gap.</p>
+    <p>Each square shows the chance that the rikishi on the left beats the rikishi on the top. Green favours the left rikishi, red favours the top rikishi. A rikishi never fights himself, but logically the odds of him “winning” are 50%. Hover over a square for the probability and rating gap.</p>
     <div class="divisional-surface-controls">
       <span><label for="divisional-surface-choice">Surface</label>
         <select id="divisional-surface-choice" data-surface>${options}</select></span>
@@ -20,10 +20,7 @@ function renderDivisionalComparison(data) {
           <option value="rating">Elo-89 rating</option>
           <option value="chii">Chii (banzuke)</option>
         </select></span>
-      <span class="divisional-surface-contours">
-        <label><input type="checkbox" data-contours> Show contours (10 percentage points)</label>
-        <label><input type="checkbox" data-contour-labels disabled> Label contours</label>
-      </span>
+      <label><input type="checkbox" data-contours> Show contours (10 percentage points)</label>
     </div>
     <p data-surface-note></p>
     <div class="divisional-surface-scroll">
@@ -36,7 +33,6 @@ async function wireDivisionalComparison(root, data) {
   const surfaceInput = root.querySelector("[data-surface]");
   const orderInput = root.querySelector("[data-order]");
   const contoursInput = root.querySelector("[data-contours]");
-  const labelsInput = root.querySelector("[data-contour-labels]");
   const note = root.querySelector("[data-surface-note]");
   const host = root.querySelector("[data-surface-chart]");
 
@@ -44,25 +40,21 @@ async function wireDivisionalComparison(root, data) {
     const surface = data.surfaces.find(item => item.id === surfaceInput.value);
     if (resetOrder) orderInput.value = surface.default_order;
     orderInput.disabled = surface.id === "nominal";
-    labelsInput.disabled = !contoursInput.checked;
     const [first, second] = surface.rating_order.slice(1, 3).map(i => surface.rikishi[i]);
     note.textContent = surface.id === "may-1990"
       ? `Scan down the green side in rating order. The ${Math.round(first.rating - second.rating)}-point drop from ${first.shikona} to ${second.shikona} marks the end of the dark band at the top. The broad pale block farther down shows a much more closely rated part of the division.`
       : surfaceNotes[surface.id]
       || "Use the order control to compare the same ratings against the order of the banzuke.";
-    return drawSurface(host, data.colorscale, surface, orderInput.value, {
-      showContours: contoursInput.checked, showLabels: labelsInput.checked,
-    });
+    return drawSurface(host, data.colorscale, surface, orderInput.value, contoursInput.checked);
   }
 
   surfaceInput.addEventListener("change", () => draw(true));
   orderInput.addEventListener("change", () => draw());
   contoursInput.addEventListener("change", () => draw());
-  labelsInput.addEventListener("change", () => draw());
   await draw(true);
 }
 
-function drawSurface(host, colorscale, surface, order, { showContours, showLabels }) {
+function drawSurface(host, colorscale, surface, order, showContours) {
   const indices = surface.rikishi.map((_, i) => i);
   const positions = order === "rating" ? surface.rating_order : indices;
   const rows = positions.map(i => surface.rikishi[i]);
@@ -91,7 +83,7 @@ function drawSurface(host, colorscale, surface, order, { showContours, showLabel
         type: "contour", x: indices, y: indices, z, autocontour: false,
         contours: {
           start, end, size: 0.1, coloring: "none",
-          showlabels: showLabels, labelformat: ".0%", labelfont: { size: 10, color: "#14221f" },
+          showlabels: true, labelformat: ".0%", labelfont: { size: 10, color: "#14221f" },
         },
         line: { color: "rgba(20, 34, 31, 0.82)", width: 1, smoothing: 0 },
         hoverinfo: "skip", showscale: false, showlegend: false,

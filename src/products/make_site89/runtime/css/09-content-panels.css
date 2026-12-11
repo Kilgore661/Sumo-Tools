@@ -103,12 +103,6 @@
   padding: 0.2rem 0.35rem;
 }
 
-.divisional-surface-contours {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.8rem;
-}
-
 .divisional-surface-scroll {
   overflow-x: auto;
 }
