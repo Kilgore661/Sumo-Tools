@@ -14,12 +14,19 @@ and any detailed proposals. Project-wide liabilities are tracked in
   bouts and measure performance on later results.
   [Expert Account, alternatives](../src/validation/elo89-expert-account-2/13%20Other%20Choices%20Are%20Possible.md#uncertainty-and-additional-state)
 - **TBD — Rikishi-based iteration.** Fit starting ratings for individual
-  rikishi from the bout record, with no chii-to-rating map in the fitting
-  loop. Then use the resulting ratings to study what chii says about
+  rikishi from the bout record, following Élő’s idea of estimating values
+  for individual players. With more than 9,000 rikishi and limited evidence
+  for some of them, ask whether this is a sound basis for first ratings.
+  Then use the resulting ratings to study what chii says about
   performance as a separate exercise. This would let us ask how much
   agreement with the banzuke survives when chii has not supplied the
   starting estimates.
   [Expert Account, Section 9](../src/validation/elo89-expert-account-2/09%20The%20Exact%20Elo-89%20Model.md#a-parallel-in-chess)
+- **TBD — Provisional ratings.** Investigate whether Elo-89 should treat a
+  rikishi’s rating as provisional while it rests on relatively few bouts,
+  following Élő’s approach. Consider when it should become established and
+  how bouts involving a provisional rikishi should affect both ratings.
+  [Élő on provisional ratings](https://uscf1-nyc1.aodhosting.com/CL-AND-CR-ALL/CL-ALL/1961/1961_06.pdf#page=9)
 - **TBD — Earlier P89 fitting cutoffs.** Once the current model exploration
   is complete, fit P89 through progressively earlier basho and evaluate
   each frozen table on later bouts. Ask how far back the cutoff can move
