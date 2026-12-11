@@ -3,7 +3,7 @@ import csv
 import json
 from pathlib import Path
 
-from src.products.make_site89.bundle import REQUIRED_ARTIFACT_IDS, REQUIRED_FILES, STANDINGS_WINDOWS
+from src.products.make_site89.bundle import REQUIRED_ARTIFACT_IDS, REQUIRED_FILES, STANDINGS_WINDOWS, SURFACE_PATH
 from src.products.make_site89.build import build_site
 from src.products.make_site89.p89_chart import ACCEPTED_PRIOR_PATH
 
@@ -78,6 +78,12 @@ def test_build_uses_only_produced_bundle(tmp_path: Path) -> None:
     assert output.entrypoint.is_file()
     assert (output.root / "runtime" / "site-manifest.json").is_file()
     assert (output.root / "runtime" / "site-data-bundle.json").is_file()
+    manifest = json.loads((output.root / "runtime" / "site-manifest.json").read_text(encoding="utf-8"))
+    surface = manifest["artifacts"]["divisional_comparison_surface"]
+    assert surface["data_sources"][0]["path"] == SURFACE_PATH
+    assert (output.root / SURFACE_PATH).is_file()
+    research_nav = manifest["ui"]["navigation_bar"]["research_navigation_tree"]
+    assert any(item["href"] == "index.html?page=divisional_comparison_surface" for item in research_nav)
     assert (output.root / "sumo-history" / "basho-results" / "data" / "basho_results_index.json").is_file()
     assert (output.root / "prose" / "YokYDJ.html").is_file()
     assert (output.root / "prose" / "Ozeki32.html").is_file()

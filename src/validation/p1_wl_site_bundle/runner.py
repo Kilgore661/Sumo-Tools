@@ -44,6 +44,7 @@ DEPENDENCY_CLASS = {
     "banzuke_changes": "direct-prior-and-replay",
     "basho_results_browser": "replay-derived",
     "career_comparisons": "replay-derived",
+    "divisional_comparison_surface": "replay-derived",
     "elo_validation": "replay-derived",
     "highest_rating": "replay-derived",
     "rating_changes": "replay-derived",

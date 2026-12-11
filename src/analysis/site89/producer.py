@@ -27,6 +27,12 @@ from src.sumo_core.History import History
 from .banzuke_changes import produce_banzuke_changes
 from .basho_results import produce_basho_results
 from .career_comparisons import produce_career_comparisons
+from .divisional_comparison import (
+    SURFACE_ARTIFACT_ID,
+    SURFACE_PATH,
+    SURFACE_PRODUCER,
+    produce_divisional_comparison,
+)
 from .highest_rating import produce_highest_rating
 from .model_independent import produce_model_independent
 from .prospects import produce_prospects_site_data
@@ -173,6 +179,14 @@ def produce_site89_bundle(
         ratings=ratings,
         output_root=site_root / "ratings-models/observed-vs-modelled/win-probability-by-standing/data",
     )
+    artifacts[SURFACE_ARTIFACT_ID] = (
+        produce_divisional_comparison(
+            history=history,
+            day_end_ratings=ratings.day_end_ratings,
+            q=float(ratings.manifest["q"]),
+            output_path=site_root / SURFACE_PATH,
+        ),
+    )
     artifacts["standings_by_wins"] = produce_standings(
         history=history,
         output_root=site_root / "current-sumo/standings-by-wins/data",
@@ -217,7 +231,7 @@ def produce_site89_bundle(
 
     expected = {
         "average_age_by_division", "banzuke_changes", "banzuke_division_by_era", "basho_results_browser",
-        "career_comparisons", "career_length", "division_stability", "elo_validation", "finish_by_chii",
+        "career_comparisons", "career_length", "division_stability", SURFACE_ARTIFACT_ID, "elo_validation", "finish_by_chii",
         "first_chii_appearance", "highest_rating", "longest_careers",
         "fastest_risers",
         "makuuchi_rank_by_era", "most_career_losses", "most_career_wins",
@@ -233,6 +247,7 @@ def produce_site89_bundle(
             "average_age_by_division": "src.analysis.ages.average_age_by_division",
             "basho_results_browser": "src.analysis.site89.basho_results",
             "career_comparisons": "src.analysis.site89.career_comparisons",
+            SURFACE_ARTIFACT_ID: SURFACE_PRODUCER,
             "elo_validation": "src.analysis.chii_prediction.export_validation_chart",
             "prospects": "src.analysis.site89.prospects",
             "highest_rating": "src.analysis.site89.highest_rating",

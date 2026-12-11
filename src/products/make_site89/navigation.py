@@ -186,6 +186,10 @@ RESEARCH_NAVIGATION = NavigationTree(
     children=(
         nav("research", "Research overview", "research", page_id="research"),
         nav(
+            "divisional_comparison_surface", "Divisional Comparison Surface",
+            "divisional-comparison-surface", page_id="divisional_comparison_surface",
+        ),
+        nav(
                     "current_sumo",
                     "Current Sumo",
                     "current-sumo",

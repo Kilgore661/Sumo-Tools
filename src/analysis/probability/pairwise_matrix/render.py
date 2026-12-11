@@ -13,6 +13,14 @@ LEFT_MARGIN = 154
 TOP_MARGIN = 154
 RIGHT_MARGIN = 18
 BOTTOM_MARGIN = 18
+LOSS_COLOR = "#c93f45"
+EVEN_COLOR = "#e5e7eb"
+WIN_COLOR = "#23865b"
+
+
+def color_strength(probability: float) -> float:
+    """Fraction of win or loss colour to blend into the neutral colour."""
+    return min(1.0, abs(probability - 0.5) * 2.0) * 0.9
 
 
 def write_pairwise_html(
@@ -45,9 +53,9 @@ def write_pairwise_html(
   --muted-text: light-dark(#646970, #a1a1aa);
   --tooltip: light-dark(#ffffff, #27272a);
   --tooltip-border: light-dark(#d4d4d8, #52525b);
-  --loss: light-dark(#c93f45, #ff6b72);
-  --even: light-dark(#e5e7eb, #3f3f46);
-  --win: light-dark(#23865b, #4ac58c);
+  --loss: light-dark({LOSS_COLOR}, #ff6b72);
+  --even: light-dark({EVEN_COLOR}, #3f3f46);
+  --win: light-dark({WIN_COLOR}, #4ac58c);
 }}
 * {{ box-sizing: border-box; }}
 body {{
@@ -166,7 +174,7 @@ def _cells(rows, q: float) -> str:
     for row_index, row in enumerate(rows):
         for column_index, column in enumerate(rows):
             probability = win_probability(row.rating, column.rating, q=q)
-            strength = min(1.0, abs(probability - 0.5) * 2.0) * 90.0
+            strength = color_strength(probability) * 100.0
             kind = "loss" if probability < 0.5 else "win" if probability > 0.5 else "even"
             difference = row.rating - column.rating
             aria = html.escape(

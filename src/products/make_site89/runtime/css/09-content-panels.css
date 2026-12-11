@@ -80,6 +80,45 @@
   height: auto;
 }
 
+.divisional-surface {
+  box-sizing: border-box;
+  padding: 0 clamp(0.5rem, 2vw, 1rem) 1rem;
+  max-width: 50rem;
+  width: 100%;
+}
+
+.divisional-surface-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+
+.divisional-surface-controls select {
+  background: var(--artifact-row-odd-bg);
+  border: 1px solid var(--artifact-muted-fg);
+  border-radius: 0.25rem;
+  color: var(--page-fg);
+  font: inherit;
+  padding: 0.2rem 0.35rem;
+}
+
+.divisional-surface-contours {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.8rem;
+}
+
+.divisional-surface-scroll {
+  overflow-x: auto;
+}
+
+.divisional-surface-chart {
+  aspect-ratio: 1;
+  height: auto;
+  min-width: 570px;
+}
+
 .notes-panel {
   align-self: center;
   background: rgba(255, 255, 255, 0.08);

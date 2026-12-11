@@ -8,25 +8,23 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
+DayEndRatings = dict[str, dict[str, dict[str, float]]]
+
+
 @dataclass(frozen=True, kw_only=True)
 class Elo89Artifacts:
     root: Path
     manifest: dict[str, object]
     prior: dict[str, float]
     basho_start_ratings: dict[str, dict[str, float]]
-    day_end_ratings: dict[str, dict[str, dict[str, float]]]
+    day_end_ratings: DayEndRatings
     basho_end_ratings: dict[str, dict[str, float]]
     bout_ledger: tuple[dict[str, str], ...]
 
     @classmethod
     def load(cls, root: Path) -> "Elo89Artifacts":
         root = Path(root)
-        manifest = _json(root / "manifest.json")
-        if manifest.get("model_id") != "elo-89":
-            raise ValueError(f"Not an Elo-89 artifact set: {root}")
-        files = manifest.get("files")
-        if not isinstance(files, dict):
-            raise ValueError("Elo-89 manifest has no files object")
+        manifest, files = _load_manifest(root)
         with (root / _file(files, "prior")).open(
             newline="", encoding="utf-8"
         ) as stream:
@@ -57,6 +55,24 @@ class Elo89Artifacts:
     def day_end_rating(self, date, day, rikishi) -> float | None:
         date_values = self.day_end_ratings.get(str(date), {})
         return _lookup(date_values, int(day), rikishi)
+
+
+def load_day_end_ratings(
+    root: Path,
+) -> tuple[dict[str, object], DayEndRatings]:
+    """Read the manifest and daily snapshots without loading the bout ledger."""
+    manifest, files = _load_manifest(root)
+    return manifest, _json(root / _file(files, "day_end_ratings"))
+
+
+def _load_manifest(root: Path) -> tuple[dict, dict]:
+    manifest = _json(root / "manifest.json")
+    if manifest.get("model_id") != "elo-89":
+        raise ValueError(f"Not an Elo-89 artifact set: {root}")
+    files = manifest.get("files")
+    if not isinstance(files, dict):
+        raise ValueError("Elo-89 manifest has no files object")
+    return manifest, files
 
 
 def _json(path: Path):

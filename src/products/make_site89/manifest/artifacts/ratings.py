@@ -11,7 +11,19 @@ from ...artifact_model import (
     TableColumn,
     TableSection,
 )
+from ...bundle import SURFACE_PATH
 from ...perf_chart.config import RATING_LOG_BASE, TOP_CHART_PROP
+
+
+DIVISIONAL_COMPARISON_ARTIFACT = ChartArtifact(
+    id="divisional_comparison_surface", heading="Divisional Comparison Surface", kind="chart",
+    renderer="divisional_comparison_surface",
+    data_binding=DataBinding(kind="json", sources=("surfaces",)),
+    data_sources=(DataSource(
+        id="surfaces", label="Makuuchi bout probabilities", path=SURFACE_PATH,
+        media_type="application/json",
+    ),),
+)
 
 
 FINISH_BY_CHII_ARTIFACT = ChartArtifact(

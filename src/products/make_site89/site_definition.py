@@ -33,6 +33,13 @@ PAGES = PageRegistry(
             status=PageStatus.PROMOTED,
             artifact=artifact("research", "prose"),
         ),
+        "divisional_comparison_surface": PageDefinition(
+            id="divisional_comparison_surface",
+            title="Divisional Comparison Surface",
+            summary="Elo-89 bout probabilities across makuuchi",
+            status=PageStatus.PROMOTED,
+            artifact=artifact("divisional_comparison_surface", "chart"),
+        ),
         "promotion_yokozuna": PageDefinition(
             id="promotion_yokozuna",
             title="Yokozuna promotion",

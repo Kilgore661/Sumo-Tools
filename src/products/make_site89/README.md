@@ -99,6 +99,20 @@ Assemble an already-produced bundle without rerunning production:
 python -m src.products.make_site89 --build-only
 ```
 
+Refresh just Divisional Comparison Surface in the existing site-data bundle:
+
+```powershell
+python -m src.analysis.site89.refresh_divisional_comparison
+```
+
+This uses the bundle's saved daily Elo-89 ratings and its History date range.
+It uses the archive recorded in the manifest or tries the live store, with
+the canonical History zip for the bundle's end year as a fallback. Use
+`--history-zip PATH` to select the archived History explicitly, or
+`--data-bundle PATH` to refresh a different bundle. The command updates the
+surface JSON and its manifest entry as needed. It does not replay the ratings,
+assemble the site, or deploy it.
+
 Deploy an existing static tree without rebuilding it:
 
 ```powershell

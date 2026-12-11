@@ -7,6 +7,7 @@ import { fetchCsv, fetchJson, fetchText } from "../data/http.js";
 import { groupedLineVisibility, renderCareerComparisonsChart, renderCareerComparisonsControls, renderCareerLengthArtifact, renderCareerLengthPlot, renderCategoryBarChart, renderCategoryBarPlot, renderFinishByChiiChart, renderFinishByChiiPlot, renderGroupedLineChart, renderGroupedLinePlot, renderOrderedPointChart, renderOrderedPointPlot, renderProspectsChart, renderProspectsControls, renderStackedBarChart, renderStackedBarPlot, renderStandingWinProbabilityChart, renderStandingWinProbabilityPlot, resolveCareerLengthView, resolveFilterValue, resolveSelectedDataSourceId, wireCareerComparisonsControls, wireProspectsControls } from "../ui/charts.js";
 import { drawP89Chart, renderP89Chart } from "../ui/charts/p89-chart.js";
 import { drawEloWinProbabilityChart } from "../ui/charts/elo-win-probability.js";
+import { renderDivisionalComparison, wireDivisionalComparison } from "../ui/charts/divisional-comparison.js";
 import { buildBashoResultsPresentationModel, renderBashoResultsPresentationTable, wireBashoResultsPresentationSorting } from "../ui/basho-results-table.js";
 import { buildRatingChangesPresentationModel, renderRatingChangesPresentationTable, selectedRatingChangesEntry, wireRatingChangesPresentationSorting } from "../ui/rating-changes-table.js";
 import { filterValueLabel, monthLabel, renderFilterSection, resolveBanzukeChangesDivision, resolveBashoCalendarState, resolveFilterState, resolveSelectedDataValue, resolveSelectedDivision, resolveSelectedFilterValueFromSource, resolveStandingsDivision, resolveStandingsWindow, selectedIndexEntry, selectedStandingsSource, wireFilterSection } from "../ui/filters.js";
@@ -433,6 +434,10 @@ async function renderStandingsContentPanel(panel, artifact, overrideState = null
 }
 // Dispatch chart panels to the chart-family renderer selected by artifact metadata.
 async function renderChartContentPanel(panel, artifact, overrideState = null) {
+  if (artifact.renderer === "divisional_comparison_surface") {
+    await renderDivisionalComparisonContentPanel(panel, artifact);
+    return;
+  }
   if (artifact.renderer === "p89_chart") {
     await renderP89ContentPanel(panel, artifact);
     return;
@@ -474,6 +479,20 @@ async function renderChartContentPanel(panel, artifact, overrideState = null) {
     return;
   }
   throw new Error(`Unsupported artifact renderer: ${artifact.renderer}`);
+}
+
+async function renderDivisionalComparisonContentPanel(panel, artifact) {
+  const data = await fetchJson(artifact.data_sources[0].path);
+  writePanelUrl(panel.page_id, [], {}, { replace: true });
+  contentPanel.innerHTML = [
+    '<section class="content-panel">',
+    `<h2 id="content-title">${escapeHtml(panel.heading.title)}</h2>`,
+    renderContentSummary(panel.heading.summary),
+    '<div class="content-body content-body-no-filters"><section class="pa-panel"><div class="pa-slot">',
+    renderDivisionalComparison(data),
+    '</div></section></div></section>',
+  ].join("");
+  await wireDivisionalComparison(contentPanel, data);
 }
 
 async function renderP89ContentPanel(panel, artifact) {

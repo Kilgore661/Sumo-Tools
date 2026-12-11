@@ -13,6 +13,7 @@ MODEL_ID = "elo-89"
 STANDINGS_WINDOWS = (1, 2, 3, 4, 5, 6, 12, 18, 24, 36, 60)
 MANIFEST_FILE_NAME = "manifest.json"
 SITE_FILES_DIRECTORY = "site"
+SURFACE_PATH = "research/divisional-comparison-surface/data/surfaces.json"
 
 REQUIRED_ARTIFACT_IDS = frozenset(
     {
@@ -24,6 +25,7 @@ REQUIRED_ARTIFACT_IDS = frozenset(
         "career_comparisons",
         "career_length",
         "division_stability",
+        "divisional_comparison_surface",
         "elo_validation",
         "finish_by_chii",
         "first_chii_appearance",
@@ -53,6 +55,7 @@ REQUIRED_FILES = {
     "career_comparisons": ("rikishi/career-comparisons/data/trajectory_master.json",),
     "career_length": tuple(f"sumo-history/career-lifecycle/career-length/data/{name}.csv" for name in ("distribution", "pmf", "cdf", "survival")),
     "division_stability": ("banzuke-rank/division-stability/data/persistence.csv",),
+    "divisional_comparison_surface": (SURFACE_PATH,),
     "elo_validation": ("ratings-models/ratings/elo-validation/data/elo-validation.csv",),
     "finish_by_chii": tuple(f"performance/finish-by-chii/data/{name}_thresholds.csv" for name in ("top", "bottom")),
     "first_chii_appearance": ("banzuke-rank/rank-history/first-chii-appearance/data/appearances.csv",),
