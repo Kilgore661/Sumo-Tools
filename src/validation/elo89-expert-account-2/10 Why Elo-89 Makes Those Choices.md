@@ -132,6 +132,18 @@ show retrospective usefulness and internal coherence, not unseen-data
 validation. Low-support chii also remain less securely estimated than common
 ones.
 
+### Historical note on first ratings
+
+The USCF already had a rating list when it adopted Élő’s system and could carry
+those ratings forward. For a newcomer, Élő described calculating a first rating
+from the player’s score and the ratings of their opponents, then treating it as
+provisional while more results came in. Sumo gives us the chii before the first
+bout is processed. There is a parallel in how we estimated the values. Élő used
+successive approximations to estimate ratings for individual chessplayers. We
+used repeated passes through the sumo record to estimate values by chii.
+[Élő on first ratings](https://uscf1-nyc1.aodhosting.com/CL-AND-CR-ALL/CL-ALL/1961/1961_06.pdf#page=9) ·
+[Élő on successive approximations](https://gwern.net/doc/statistics/order/comparison/1978-elo-theratingofchessplayerspastandpresent.pdf#page=60)
+
 ## Why hold P89 fixed?
 
 P89 was fitted using eligible results through the September 2026 basho
@@ -168,6 +180,30 @@ The policy is an administered anchor, not a theorem that average sumo ability
 is constant. It makes longitudinal ratings interpretable conditional on the
 declared population model; it does not independently prove absolute
 cross-era equivalence.
+
+### Historical note on deflation
+
+Élő was particularly concerned about deflation. An improving player could gain
+points from established players and eventually leave with more points than they
+brought in. The USCF’s 1960 plan included an annual participation bonus to
+offset losses from the pool. In sumo, we also considered a mechanism that could
+work in the other direction, as short-stay rikishi lose points and leave some
+of their starting allocation behind. The common adjustment in Elo-89 can move
+the active average in either direction.
+[Élő’s 1960 report](https://uscf1-nyc1.aodhosting.com/CL-AND-CR-ALL/CL-ALL/1960/1960_05_2.pdf#page=2) ·
+[Élő on the rating pool](https://gwern.net/doc/statistics/order/comparison/1978-elo-theratingofchessplayerspastandpresent.pdf#page=63)
+
+I give Élő’s judgement considerable weight. He knew the system and its players
+far better than I do. From today’s perspective, the evidence he presents here
+for long-term deflation looks surprisingly thin. At the 1973 and 1974 U.S.
+Opens, juniors gained points on average in both rating bands, with the largest
+gains below 1700. Adults below 1700 also gained points, while adults above 1700
+lost them. With today’s computing power, we could ask whether those patterns
+recurred across many more tournaments and examine who entered and left the
+pool. Our own sumo experiments leave a related question open. We can follow
+where points go, and we are still some way from knowing how far those flows
+change what a rating means across eras.
+[Élő’s U.S. Open analysis](https://gwern.net/doc/statistics/order/comparison/1978-elo-theratingofchessplayerspastandpresent.pdf#page=68)
 
 ## Why shift both before and after a basho?
 

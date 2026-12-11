@@ -43,7 +43,17 @@ def test_elo89_model_merges_overview_and_contents(generated_prose) -> None:
     assert f'data-page-id="{overview.page_id}"' in render_site_shell(shell)
 
     overview_html = generated_prose[artifact["path"]]
-    assert overview_html.index("A 200-point advantage") < overview_html.index('id="chapters"')
+    assert overview_html.index("initialisation lag") < overview_html.index('id="chapters"')
+    headings = ("first-ratings", "rating-drift", "changes-in-performance", "chapters", "appendix",
+                "about-this-account", "status", "intended-outcome", "narrative-spine")
+    positions = [overview_html.index(f'id="{heading}"') for heading in headings]
+    assert positions == sorted(positions)
+    choices = generated_prose["prose/technical-account/model-choices.html"]
+    for section, note in (("why-use-p89", "historical-note-on-first-ratings"),
+                          ("why-preserve-the-whole-population-mean", "historical-note-on-deflation")):
+        assert f'href="index.html?page=elo89_model_choices#{section}"' in overview_html
+        assert f'id="{note}"' not in overview_html
+        assert choices.index(f'id="{section}"') < choices.index(f'id="{note}"')
     assert "Technical Summary" not in overview_html
     for name in ("What this site is.html", "Elo Ratings.html"):
         assert f'href="{overview.href}"' in (PROSE_SOURCE_ROOT / name).read_text(encoding="utf-8")
@@ -84,7 +94,8 @@ def test_generated_account_has_resolvable_contents_and_cross_links(generated_pro
 
     contents = generated_prose[ACCOUNT_CONTENTS.output_path]
     contents_links = PageLinks()
-    contents_links.feed(contents.split('<h3 id="chapters">', 1)[1])
+    chapters_and_appendix = contents.split('<h3 id="chapters">', 1)[1].split('<h3 id="about-this-account">', 1)[0]
+    contents_links.feed(chapters_and_appendix)
     assert [page for page, _ in contents_links.targets] == section_ids
 
     links_by_page = {}

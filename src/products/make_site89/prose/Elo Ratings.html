@@ -1,6 +1,6 @@
 <h3>What is an Elo Rating?</h3>
 
-  <p>An Elo rating is a numerical measure of performance. It was originally developed for chess, but the underlying idea is more general. It can be applied to any activity in which competitors meet one another in pairs and the result of each contest can be recorded as a win, loss or - very rarely in sumo - a draw.</p>
+  <p>An <em>Elo rating</em> is a numerical measure of performance. It was originally developed for chess, but the underlying idea is more general. It can be applied to any activity in which competitors meet one another in pairs and the result of each contest can be recorded as a win, loss or - very rarely in sumo - a draw.</p>
 
   <p>Grand Sumo is a natural place to consider such a system. Rikishi do not all face the same opponents, and a simple count of wins does not tell the whole story. A win over a yokozuna is not the same kind of evidence as a win over a struggling maegashira. A rating system should take account of the strength of the opponent.</p>
 
@@ -87,17 +87,17 @@
 
   <p>Second, ratings are comparative. A rating does not measure ability in isolation. It measures performance relative to the other competitors in the same rating pool. The number itself is not the point; the differences between numbers are.</p>
 
-  <p>Third, each bout is zero-sum. A bout redistributes rating points between the two rikishi. It does not create rating points merely because a bout has taken place.</p>
+  <p>Third, each bout is zero-sum. A bout redistributes rating points between the two rikishi. It does not create (or destroy) rating points merely because a bout has taken place. We sometimes describe this as ‘rating mass is conserved’.</p>
 
   <p>These properties make Elo attractive. Sumo is full of unequal schedules, changing opposition, promotions, demotions, injuries and absences. A method that evaluates each result in light of the opponent's rating has obvious appeal.</p>
 
   <p>However, applying ordinary Elo to historical sumo also raises problems.</p>
 
-  <p>The first problem is the starting point. Elo calculations usually begin by giving every competitor the same initial rating $b$, such as $b=1500$. This is simple, but unrealistic. A yokozuna, an ozeki, a mid-maegashira, and a new juryo rikishi are not equally strong merely because the rating calculation has just begun. The system will move them apart over time, but early ratings are partly distorted by the arbitrary common start.</p>
+  <p>The first problem is choosing starting ratings. The simplest choice is to give everyone the same number, say 1500. A yokozuna and a jonokuchi would then start level, and it would take bouts to pull their ratings apart.</p>
 
-  <p>The second problem is missing history. A rikishi who appears in the sekitori results did not come from nowhere. He reached juryo by fighting in the lower divisions. If those lower-division bout records are missing, ordinary Elo has no way to use that history directly. This is a serious issue for historical sumo, because complete lower-division results are only available from 1989, whereas sekitori results and banzuke records go back much further.</p>
+  <p>Earlier results could help us choose starting ratings, but how much we can learn depends on what was recorded. A rikishi appearing in the juryo results has already fought his way through the lower divisions. Before January 1989, much of that bout record is missing, even though sekitori results and banzuke records go back much further.</p>
 
-  <p>The third problem is population change. Individual bouts are zero-sum, but the active population is not fixed. New rikishi enter and existing rikishi retire. If new rikishi are assigned rating points when they enter, and retired rikishi remove some other number of points when they leave, the total number of rating points in the active system can drift. This matters because a drift in the rating scale makes comparisons across time less reliable.</p>
+  <p>The second problem is population change. Individual bouts are zero-sum, but the active population is not fixed. New rikishi are assigned rating points when they enter, and retired rikishi remove points when they leave, so the total number of rating points in the active system will in general drift. This matters because a drift in the rating scale makes comparisons across time less reliable.</p>
 
   <p>Finally, Elo ratings describe results; they do not explain them. They do not know whether a rikishi was injured, whether he had a favourable style match-up, whether the bout was unusually important, or whether he was returning from absence. Those things may matter, but they are not directly part of the calculation.</p>
 
@@ -106,22 +106,20 @@
   Readers who want to see exactly how the site’s model works and how it differs
   from ordinary Elo can continue to <a href="index.html?page=elo89_explanation">The Elo-89 Model</a>.</p>
 <hr>
-<b>Historical Note</b>
-<p>
-The Elo rating system  was invented by <a
-href="https://en.chessbase.com/post/arpad-emre-elo-100th-anniversary">Professor Árpád Élő in
-1959</a> at the request of <a href="https://new.uschess.org/">USCF</a> to provide an
-objective numerical rating
-for chess players.
-Élő's system took some time to become accepted
-but has been used as the primary
-way of ranking players by USCF since 1960 and by <a href="https://www.fide.com/">FIDE</a> since 1970.
-<p>
-I have not been able to find Élő's orginal work, but I understand he makes the claim or suggestion that provided:
-<ul>
-    <li>the pool of competitors remains constant and</li>
-    <li>the skill of the competitors remains constant,</li>
-</ul>
-then the ratings will converge to a measure of competitor's skill. Neither of these is true in chess or sumo, but the system was deemed to work well enough to be adopted.
+<h3>Historical Note</h3>
 
-The purpose of this note is, for completeness, to observe that I understand that this idea has been formally stated and proved in <a href="https://arxiv.org/abs/2410.09180">Cortez and Tossounian[2024]</a>.
+<p>Professor Árpád Élő developed his rating system for chess, and the United States Chess
+Federation adopted it in 1960. The idea was that repeated results against known
+opponents could give us a progressively better estimate of a player’s relative
+strength. Élő describes the calculation and the practical decisions involved
+in running it in <a href="https://gwern.net/doc/statistics/order/comparison/1978-elo-theratingofchessplayerspastandpresent.pdf"><em>The Rating of Chessplayers, Past and Present</em></a>.</p>
+
+<p>A much later study by <a href="https://arxiv.org/abs/2410.09180">Cortez and
+Tossounian</a> gives a mathematical version of that intuition. In their idealised
+competition, the players and their underlying skill levels stay the same and
+the pairings are random. With a fixed update size, individual ratings continue
+to fluctuate, but the distribution of those ratings settles. Smaller updates
+make that distribution concentrate more closely around the model’s skill
+values. In chess and sumo, people come and go, and their ability changes over a
+career. How much of the rating we see today reflects current performance, and
+how much reflects the way the rating was built up?</p>
