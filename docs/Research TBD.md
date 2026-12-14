@@ -38,3 +38,13 @@ and any detailed proposals. Project-wide liabilities are tracked in
   counts and P89 probabilities, then examine discrepancies that persist
   among well-supported pairs. This work is deferred for publication.
   [Research handoff](../src/validation/elo89-expert-account-2/Matters%20Arising/P89%20Rank-Pair%20Consistency/Handoff.md#if-the-study-is-resumed)
+- **TBD — Chii/Elo-89 career-shape comparison.** Create a research artifact
+  which shows chii and Elo-89 traces together for the same rikishi and ask
+  whether their shapes tell broadly similar career stories. This is an
+  informal plausibility check: broad agreement would show that Elo-89 is not
+  obviously infeasible, but would not formally validate the rating system.
+  Reuse the Career Comparisons machinery with `Both` hard-wired, allow multiple
+  rikishi, and advise readers to select only one or two so the paired traces
+  remain legible. Keep this out of the ordinary Career Comparisons skill
+  options and treat it as research rather than a first-class public
+  deliverable. [Related artifact and UI issue](Open%20Issues.md#career-comparison-explanation-goat-discussion-and-both-validation)

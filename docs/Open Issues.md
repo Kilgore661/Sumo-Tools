@@ -223,3 +223,41 @@ currently installed analysis. Required work therefore includes:
   provenance; and
 - adding build-time checks that expose stale or non-reproducible documentary
   claims.
+
+### Career-comparison explanation, GOAT discussion and `Both` validation
+
+Three different prospective artifacts have emerged from the current Career
+Comparisons page. They answer different questions and must not be collapsed
+into one artifact merely because they can reuse the same chart machinery:
+
+1. A **GOAT discussion** should explore the many defensible meanings of
+   "greatest" and show how criteria such as peak performance, dominance,
+   longevity, speed of progression or cumulative performance can support
+   different judgements. Career-comparison charts may provide evidence for
+   that discussion, but the artifact is about the substantive GOAT question.
+2. A **guide to reading career-comparison-like charts** should explain the
+   chart for any rikishi: what each y-axis measure means, what chii compression
+   changes, what a reader should expect to see, and which comparisons or
+   inferences are and are not warranted. This is general chart literacy, not a
+   GOAT argument.
+3. A **chii/Elo-89 `Both` comparison** should be a separate research artifact.
+   It should place the two traces together as an informal check on whether
+   their shapes tell broadly similar career stories. That is evidence that
+   Elo-89 is not obviously infeasible, not a formal validation of the model.
+   The page may permit any number of rikishi while advising readers to use one
+   or two so that the comparison remains intelligible. The research question
+   is also recorded in [Research TBD](Research%20TBD.md).
+
+The concrete UI consequence is that `Both` does not belong among the ordinary
+Career Comparisons options and should be removed from that artifact. The
+purpose-built research artifact can reuse Career Comparisons with `Both`
+hard-wired rather than exposing it as a general skill choice. Existing
+`skill=both` URLs, smoke tests and documentation will need an explicit removal
+or compatibility decision when this is implemented.
+
+The presentation form of the first two artifacts remains open. The current UI
+policy favours self-explanatory charts, but both a substantive GOAT discussion
+and a general reading guide require prose to remain available while the chart
+is being inspected or changed. A new `Video presentation` artifact type is one
+possible way to combine guided commentary with a chart, but this is currently
+blue-sky design work rather than an agreed requirement.
