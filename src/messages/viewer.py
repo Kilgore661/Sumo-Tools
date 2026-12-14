@@ -12,7 +12,7 @@ from pathlib import Path
 if __package__ in (None, ""):  # Direct invocation by the Windows launcher.
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from src.products.make_site89.url_rules import RULES_PATH, site_link
+from src.messages.url_rules import RULES_PATH, site_link
 
 
 INBOX = Path(r"A:\local\sumo89-contact-trial")
@@ -60,7 +60,6 @@ def render(inbox):
         rules = json.loads(RULES_FILE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         rules = None
-        errors.append("<p>Site URL rules unavailable. Rebuild make_site89 to enable links.</p>")
     for path in sorted(inbox.iterdir()):
         if path.suffix != ".json":
             continue

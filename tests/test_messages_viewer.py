@@ -1,7 +1,7 @@
 import json
 
 from src.messages.viewer import render, render_url
-from src.products.make_site89.url_rules import HOSTS, PATHS
+from src.messages.url_rules import HOSTS, PATHS
 
 
 def test_site_links():

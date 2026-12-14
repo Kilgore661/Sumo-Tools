@@ -95,14 +95,13 @@ function selectPage(
     handleBadUrl();
     return;
   }
-  const origin = pageId === "contact" && pushDefaultView ? contactOrigin() : null;
   markActivePage(pageId);
   if (pushDefaultView) {
     writeCanonicalViewUrl(pageId, filters, defaultFilterState(filters), { replace: false });
   } else if (canonicalizeUnfilteredView && !filters.length) {
     writeCanonicalViewUrl(pageId, [], {}, { replace: true });
   }
-  renderContentPanel(panel, null, origin).catch(error => {
+  renderContentPanel(panel).catch(error => {
     if (error.message === "Bad URL") {
       handleBadUrl();
       return;
@@ -110,22 +109,12 @@ function selectPage(
     contentPanel.innerHTML = `<p>${escapeHtml(error.message)}</p>`;
   });
 }
-function contactOrigin() {
-  const url = new URL(window.location.href);
-  const pageId = url.searchParams.get(PAGE_PARAM);
-  if (!pageId || pageId === "contact") return null;
-  const panel = getRuntimeManifest().ui.content_panels.find(item => item.page_id === pageId);
-  if (!panel) return null;
-  const keys = publicViewKeys(panel);
-  for (const key of [...url.searchParams.keys()]) {
-    if (!keys.has(key)) url.searchParams.delete(key);
-  }
-  return { title: panel.heading.title, url: url.href };
-}
-function publicViewKeys(panel) {
+function urlKeysAreAllowed(panel) {
+  const params = new URLSearchParams(window.location.search);
   const filters = panelFilters(panel);
   const allowed = new Set([
     PAGE_PARAM,
+    ...PASSTHROUGH_PARAMS,
     ...(panel.public_url_keys || []),
     ...filters.map(filter => filter.url_key || filter.id),
   ]);
@@ -133,12 +122,7 @@ function publicViewKeys(panel) {
     allowed.add("basho");
     allowed.add("basho_date");
   }
-  return allowed;
-}
-function urlKeysAreAllowed(panel) {
-  const allowed = publicViewKeys(panel);
-  return [...new URLSearchParams(window.location.search).keys()]
-    .every(key => allowed.has(key) || PASSTHROUGH_PARAMS.includes(key));
+  return [...params.keys()].every(key => allowed.has(key));
 }
 function hasFilter(filters, filterId) {
   return filters.some(filter => filter.id === filterId);

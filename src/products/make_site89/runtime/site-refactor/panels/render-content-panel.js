@@ -1,7 +1,6 @@
 // ContentPanel orchestration by published artifact kind.
 
 import { contentPanel } from "../core/dom.js";
-import { wireContact } from "../ui/contact.js";
 import { getRuntimeManifest } from "../core/manifest-store.js";
 import { readFilterUrlState, writePanelUrl } from "../core/url-state.js";
 import { fetchCsv, fetchJson, fetchText } from "../data/http.js";
@@ -23,7 +22,7 @@ import { banzukeScanColumns, renderBanzukeChangesTable, renderGenericTable, rend
 import { escapeHtml } from "../utils/html.js";
 
 // Dispatch a manifest-declared ContentPanel to the renderer for its PA kind.
-async function renderContentPanel(panel, overrideState = null, contactOrigin = null) {
+async function renderContentPanel(panel, overrideState = null) {
   hideHelpPopover();
   const artifactId = panel.contents.pa_panel.pa.artifact_id;
   const declaredArtifact = getRuntimeManifest().artifacts[artifactId];
@@ -62,7 +61,7 @@ async function renderContentPanel(panel, overrideState = null, contactOrigin = n
     return;
   }
   if (artifact.kind === "prose") {
-    await renderProseContentPanel(panel, artifact, contactOrigin);
+    await renderProseContentPanel(panel, artifact);
     return;
   }
   throw new Error(`Unsupported artifact kind: ${artifact.kind}`);
@@ -359,7 +358,7 @@ async function renderFastestRisersContentPanel(panel, artifact, overrideState = 
   wireNotesPanel();
   wirePAPanelLayout();
 }
-async function renderProseContentPanel(panel, artifact, contactOrigin = null) {
+async function renderProseContentPanel(panel, artifact) {
   const html = await fetchText(artifact.path);
   writePanelUrl(panel.page_id, [], {}, { replace: true });
 
@@ -377,7 +376,6 @@ async function renderProseContentPanel(panel, artifact, contactOrigin = null) {
     '</div>',
     '</section>'
   ].join("");
-  if (panel.page_id === "contact") wireContact(contentPanel.querySelector(".contact-form"), contactOrigin);
   await typesetMathJax(contentPanel);
   wireNotesPanel();
   wirePAPanelLayout();

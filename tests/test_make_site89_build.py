@@ -3,12 +3,9 @@ import csv
 import json
 from pathlib import Path
 
-import pytest
-
 from src.products.make_site89.bundle import REQUIRED_ARTIFACT_IDS, REQUIRED_FILES, STANDINGS_WINDOWS, SURFACE_PATH
 from src.products.make_site89.build import build_site
 from src.products.make_site89.p89_chart import ACCEPTED_PRIOR_PATH
-from src.products.make_site89.url_rules import RULES_PATH, valid_query
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,8 +16,6 @@ def write_bundle(root: Path) -> Path:
     artifacts = []
     for artifact_id in sorted(REQUIRED_ARTIFACT_IDS):
         relatives = list(REQUIRED_FILES[artifact_id])
-        if artifact_id == "torikumi":
-            relatives.append("current-sumo/torikumi/data/by-basho/2026-01.csv")
         if artifact_id == "basho_results_browser":
             relatives.append("sumo-history/basho-results/data/by-basho/1989-01.csv")
         if artifact_id == "rating_changes":
@@ -35,17 +30,10 @@ def write_bundle(root: Path) -> Path:
             path.parent.mkdir(parents=True, exist_ok=True)
             if relative.endswith("basho_results_index.json"):
                 content = json.dumps({"entries": [{"payload_path": "data/by-basho/1989-01.csv"}]})
-            elif relative.endswith("_thresholds.csv"):
-                content = "division,chii\nMakuuchi,Y1e\nJuryo,J1e\n"
-            elif relative.endswith("trajectory_master.json"):
-                content = json.dumps({"points_by_rikishi": {k: [] for k in ("1123", "1354", "2", "3")}})
             elif relative.endswith("rating_changes_index.json"):
                 content = json.dumps({"entries": [{"payload_path": "data/1989-03 1-change.csv"}]})
             elif relative.endswith("torikumi_index.json"):
-                content = json.dumps({"default_basho": "2026/01", "entries": [
-                    {"basho": "2026/01", "days": [{"day": "1"}],
-                     "payload_path": "data/by-basho/2026-01.csv"}
-                ]})
+                content = json.dumps({"entries": []})
             elif relative.endswith("standings-by-wins/data/site_config.json"):
                 content = json.dumps({"anchor_token": "1989_01", "supported_num_basho": list(STANDINGS_WINDOWS)})
             elif relative.endswith("fastest-risers/data/rankings.json"):
@@ -80,14 +68,6 @@ def write_bundle(root: Path) -> Path:
     return root
 
 
-def test_build_rejects_unknown_rikishi_in_published_link(tmp_path):
-    bundle = write_bundle(tmp_path / "bundle")
-    trajectory = bundle / "site/rikishi/career-comparisons/data/trajectory_master.json"
-    trajectory.write_text('{"points_by_rikishi": {}}', encoding="utf-8")
-    with pytest.raises(ValueError, match=r"index.html:\d+: invalid site URL .*rikishi"):
-        build_site(data_bundle=bundle, output_root=tmp_path / "output")
-
-
 def test_build_uses_only_produced_bundle(tmp_path: Path) -> None:
     output = build_site(
         data_bundle=write_bundle(tmp_path / "bundle"),
@@ -96,16 +76,6 @@ def test_build_uses_only_produced_bundle(tmp_path: Path) -> None:
     )
 
     assert output.entrypoint.is_file()
-    rules = json.loads((output.root / RULES_PATH).read_text(encoding="utf-8"))
-    for query in ("page=career_comparisons&skill=rating&rikishi=2%2C3",
-                  "page=torikumi&year=2026&month=1&day=1", "page=torikumi&basho=202601"):
-        assert valid_query(query, rules), query
-    for query in ("page=contact&x=date", "page=career_comparisons&skill=oops",
-                  "page=career_comparisons&log=maybe", "page=career_comparisons&rikishi=999",
-                  "page=torikumi&year=2026", "page=torikumi&month=02&year=2026",
-                  "page=torikumi&day=2", "page=fastest_risers&start=Ms&finish=Jd",
-                  "page=finish_by_chii&division=juryo&chii=Y1e"):
-        assert not valid_query(query, rules), query
     assert (output.root / "runtime" / "site-manifest.json").is_file()
     assert (output.root / "runtime" / "site-data-bundle.json").is_file()
     manifest = json.loads((output.root / "runtime" / "site-manifest.json").read_text(encoding="utf-8"))
@@ -117,11 +87,6 @@ def test_build_uses_only_produced_bundle(tmp_path: Path) -> None:
     assert (output.root / "sumo-history" / "basho-results" / "data" / "basho_results_index.json").is_file()
     assert (output.root / "prose" / "YokYDJ.html").is_file()
     assert (output.root / "prose" / "Ozeki32.html").is_file()
-    contact = manifest["artifacts"]["contact"]
-    form = (output.root / contact["path"]).read_text(encoding="utf-8")
-    assert 'name="message"' in form
-    assert 'type="submit" disabled' in form
-    assert 'data-page-id="contact"' in output.entrypoint.read_text(encoding="utf-8")
     prose = (output.root / "prose" / "Elo-89 vs Chii.html").read_text(encoding="utf-8")
     with (ROOT / ACCEPTED_PRIOR_PATH).open(encoding="utf-8", newline="") as source:
         ratings = {row["rank_pair"]: float(row["rating"]) for row in csv.DictReader(source)}

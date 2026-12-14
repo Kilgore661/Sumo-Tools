@@ -1,15 +1,89 @@
-<form class="contact-form" method="dialog" aria-labelledby="content-title">
-  <p>Comments, suggestions and corrections are welcome. Only your message is required.
-    Include your email address if you would like a reply.</p>
-  <p class="contact-preview"><strong>Preview only.</strong> Messages cannot be sent yet.</p>
-  <div class="contact-details">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Contact | The Sumo ’89 Lab</title>
+  <link rel="stylesheet" href="../runtime/css/01-tokens.css">
+  <style>
+    body { margin: 0; font: 16px/1.5 Arial, Helvetica, sans-serif; color: var(--page-fg); background: var(--page-bg); }
+    main { max-width: 40rem; margin: 0 auto; padding: 1.5rem; background: var(--content-bg); }
+    h1 { font-size: 20px; border-bottom: 1px solid #8394ad; padding-bottom: .6rem; }
+    a { color: #addcff; }
+    label { display: block; margin: 1rem 0; }
+    input:not([type=hidden]), textarea, button {
+      display: block; font: inherit; margin-top: .25rem; padding: .45rem .65rem;
+      border: 1px solid #92a7bb; border-radius: 4px; box-sizing: border-box;
+    }
+    input, textarea { color: inherit; background: var(--page-bg); width: 100%; }
+    textarea { resize: vertical; }
+    button { background: #c9def8; color: #071733; cursor: pointer; }
+    button:disabled { opacity: .7; cursor: wait; }
+    :focus-visible { outline: 2px solid #ffda95; outline-offset: 2px; }
+    #privacy { color: #c9def8; font-size: .95rem; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="../index.html?page=what_this_site_is">← The Sumo ’89 Lab</a>
+  <h1>Contact</h1>
+  <p>Comments, corrections and suggestions are welcome. Only your message is required.
+    Please include an email address if you’d like a reply.</p>
+  <p id="privacy"><strong>N.B.</strong> This form uses <a href="https://formspree.io/" target="_blank" rel="noopener noreferrer">Formspree</a>,
+    an independent service, to receive and store your submission and forward it to me by email.
+    Please leave out sensitive or confidential information.</p>
+  <form action="https://formspree.io/f/xrpkpnyp" method="post" aria-describedby="privacy">
+    <input type="hidden" name="subject" value="[Sumo-Tools] Website feedback">
     <label>Name <input name="name" autocomplete="name"></label>
     <label>Email address <input type="email" name="email" autocomplete="email"></label>
-  </div>
-  <label>Subject <input name="subject"></label>
-  <label>Relevant page URL <input type="url" name="url" autocomplete="off"></label>
-  <label>Message (required) <textarea name="message" rows="7" required></textarea></label>
-  <p hidden data-contact-origin>The title and link of the page you came from will accompany
-    your message. You can comment on any topic.</p>
-  <button type="submit" disabled>Send message</button>
-</form>
+    <label>Subject <input name="topic"></label>
+    <label>Relevant page URL <input type="url" name="url" autocomplete="off"></label>
+    <label>Message (required) <textarea name="message" rows="6" required></textarea></label>
+    <button disabled>Send message</button>
+    <noscript>Enable JavaScript to send your message.</noscript>
+    <p role="status"></p>
+  </form>
+</main>
+<script>
+  const form = document.querySelector("form");
+  const button = form.querySelector("button");
+  const notice = form.querySelector("[role=status]");
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const data = new FormData(form);
+    if (!data.get("message").trim()) {
+      notice.textContent = "Please enter a message.";
+      form.elements.message.focus();
+      return;
+    }
+    const topic = data.get("topic").trim();
+    if (topic) data.set("subject", "[Sumo-Tools] " + topic);
+    data.delete("topic");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    button.disabled = true;
+    notice.textContent = "Sending…";
+    const fields = form.querySelectorAll("input, textarea");
+    fields.forEach(field => field.readOnly = true);
+    try {
+      const response = await fetch(form.action, {
+        method: "POST", body: data, headers: { Accept: "application/json" },
+        signal: controller.signal, referrerPolicy: "no-referrer",
+      });
+      if (!response.ok || response.redirected) throw new Error();
+      form.reset();
+      notice.textContent = "Thank you. Formspree has received your message.";
+    } catch {
+      notice.textContent = "Sorry, I couldn’t confirm receipt. Your text is still here. Please try again later.";
+    } finally {
+      clearTimeout(timeout);
+      fields.forEach(field => field.readOnly = false);
+      button.disabled = false;
+    }
+  });
+  button.disabled = false;
+</script>
+</body>
+</html>

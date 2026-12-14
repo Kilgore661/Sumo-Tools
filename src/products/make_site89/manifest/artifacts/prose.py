@@ -14,14 +14,6 @@ WHAT_THIS_SITE_IS_ARTIFACT = ProseArtifact(
     path="prose/What this site is.html",
 )
 
-CONTACT_ARTIFACT = ProseArtifact(
-    id="contact",
-    heading="Contact",
-    kind="prose",
-    renderer="prose",
-    path="prose/Contact.html",
-)
-
 RESEARCH_ARTIFACT = ProseArtifact(
     id="research",
     heading="Research",

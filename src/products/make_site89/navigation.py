@@ -53,7 +53,6 @@ PUBLIC_NAVIGATION = NavigationTree(
                             page_id="elo89_vs_chii",
                         ),
                         nav("elo_explanation", "Elo Ratings", "elo-explanation", page_id="elo_explanation"),
-                        nav("contact", "Contact", "contact", page_id="contact"),
                         page_id="what_this_site_is",
                     ),
                     nav(
