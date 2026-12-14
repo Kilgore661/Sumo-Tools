@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hosting and domains</title>
+  <style>
+    body { font: 1rem/1.55 system-ui, sans-serif; margin: 2rem auto; max-width: 80rem; padding: 0 1rem; }
+    .table-scroll { overflow-x: auto; }
+    table { border-collapse: collapse; min-width: 48rem; width: 100%; }
+    th, td { border: 1px solid #b6bcc4; padding: 0.7rem; text-align: left; vertical-align: top; }
+    thead { background: #eef2f7; }
+    code { overflow-wrap: anywhere; }
+    li + li { margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+<main>
+<h1>Hosting and domains</h1>
+
+<p>Inventory from December 2026. A registrar manages the domain registration and renewal. DNS directs visitors to the service that answers for the domain. The web host runs the site.</p>
+
+<h2>Site inventory</h2>
+
+<div class="table-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Site</th>
+        <th scope="col">Domain registration and DNS</th>
+        <th scope="col">Web hosting</th>
+        <th scope="col">Local files</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><a href="http://www.661.org.uk/sumo-tools89/">The Sumo ’89 Lab</a></th>
+        <td><code>661.org.uk</code> is registered through <strong>123 Reg</strong>. Its nameservers are <code>ns65.domaincontrol.com</code> and <code>ns66.domaincontrol.com</code>. The <code>www</code> record points to A2.</td>
+        <td><a href="http://www.661.org.uk/sumo-tools89/">Sumo ’89</a>. <strong>Hosting.com</strong>, formerly <strong>A2 Hosting</strong>, at <code>68.66.241.105</code>. Published folder <code>/var/www/html/sumo-tools89</code>.</td>
+        <td><a href="http://192.168.0.146/sumo-tools89/">Local Sumo ’89 site</a> (<code>192.168.0.146</code>). Project <code>X:\Sumo-Tools</code>, with deployment settings in <a href="../distro/make_site89_targets.json">make_site89_targets.json</a>. Local web copy <code>A:\local\html\sumo-tools89</code>.</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="http://www.661.org.uk/cgi-bin/index.py">Original Sumo stats site</a></th>
+        <td>Shares <code>661.org.uk</code> with Sumo ’89.</td>
+        <td><a href="http://www.661.org.uk/cgi-bin/index.py">Original Sumo stats</a>. Same <strong>A2 / Hosting.com</strong> server at <code>68.66.241.105</code>. The legacy CGI URL returned HTTP 500 when checked.</td>
+        <td><a href="http://192.168.0.146/cgi-bin/index.py">Local original Sumo stats site</a> (<code>192.168.0.146</code>). Project <code>H:\Code\sumo\Elo\v. 9</code>. The CGI source is <code>files\input\python\index.py</code>.</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://kilgore661.org.uk/"><code>kilgore661.org.uk</code> test site</a></th>
+        <td><strong>Cloudflare</strong> is the registrar and DNS provider, and handles public HTTPS. Its proxied A record targets <code>194.164.28.203</code>. The bare domain works. <code>www</code> has no DNS record.</td>
+        <td><a href="https://kilgore661.org.uk/">kilgore661.org.uk</a>. Your <strong>IONOS VPS Linux XS</strong> at <code>194.164.28.203</code>. A direct HTTP request to IONOS for this hostname returned the same test page as the public HTTPS link.</td>
+        <td><code>H:\code\nz</code>. The WinSCP session named <code>IONOS</code> opens the matching remote folder under <code>/var/www/http</code>.</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="http://www.storiesforkeeps.com/agent/about.html">Jay’s Stories for Keeps</a></th>
+        <td><code>storiesforkeeps.com</code> is in <strong>Jay’s GoDaddy account</strong>. Your <code>Kilgore661</code> login can open it via <a href="https://account.godaddy.com/access">GoDaddy Delegate Access</a> → <strong>Accounts I can access</strong> → <strong>Access Now</strong>. IONOS lists it as an external domain with user-defined DNS and shows <code>194.164.28.203</code> as the target.</td>
+        <td><a href="http://www.storiesforkeeps.com/agent/about.html">Stories for Keeps landing page</a> at <code>/agent/about.html</code>. The HTTP link returned 200. The <a href="https://www.storiesforkeeps.com/agent/about.html">HTTPS link</a> has an expired certificate. Hosted on the same <strong>IONOS VPS Linux XS</strong>, in a separate folder under <code>/var/www/http</code>. The exact folder name still needs recording.</td>
+        <td>Local project folder unknown. The remote files are visible via WinSCP.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The IONOS VPS Linux XS contract is <code>100947116</code>. If the IONOS Cloud Panel shows <strong>Precondition failed</strong>, disconnect the VPN and retry. That restored access in this session.</p>
+<p>There is also a separate <strong>IONOS Cloud Server</strong> contract. I don’t know what it’s for.</p>
+
+<h2>To-do list</h2>
+
+<ul>
+  <li><strong>Make Sumo ’89 work with and without <code>www</code>.</strong> Walk through setting up HTTPS on <code>www.661.org.uk</code> and redirecting the bare <code>661.org.uk</code> to it while preserving paths and query strings. The bare <code>/sumo-tools89/</code> URL returned 404 and HTTPS failed on <code>www</code> when checked. The <code>www</code> HTTP link works.</li>
+  <li><strong>Restore HTTPS for Jay’s landing page.</strong> Renew the expired certificate and verify that the page opens over HTTPS. Record the exact remote folder and any local copy.</li>
+  <li><strong>Diagnose the original Sumo CGI error.</strong> Check the Apache error log on A2 for the request to <code>/cgi-bin/index.py</code>. The server IP is <code>68.66.241.105</code>.</li>
+  <li><strong>Review renewals and charges.</strong> Record what each provider bills for and when it renews. Include any email services in the review.</li>
+</ul>
+
+<p>The <code>kilgore661.org.uk</code> test site already works at the bare address. Adding <code>www</code> is optional. The proposed new IONOS site is deferred.</p>
+</main>
+</body>
+</html>
