@@ -1,0 +1,15 @@
+<form class="contact-form" method="dialog" aria-labelledby="content-title">
+  <p>Comments, suggestions and corrections are welcome. Only your message is required.
+    Include your email address if you would like a reply.</p>
+  <p class="contact-preview"><strong>Preview only.</strong> Messages cannot be sent yet.</p>
+  <div class="contact-details">
+    <label>Name <input name="name" autocomplete="name"></label>
+    <label>Email address <input type="email" name="email" autocomplete="email"></label>
+  </div>
+  <label>Subject <input name="subject"></label>
+  <label>Relevant page URL <input type="url" name="url" autocomplete="off"></label>
+  <label>Message (required) <textarea name="message" rows="7" required></textarea></label>
+  <p hidden data-contact-origin>The title and link of the page you came from will accompany
+    your message. You can comment on any topic.</p>
+  <button type="submit" disabled>Send message</button>
+</form>

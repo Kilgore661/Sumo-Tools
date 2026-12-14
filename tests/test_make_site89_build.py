@@ -87,6 +87,11 @@ def test_build_uses_only_produced_bundle(tmp_path: Path) -> None:
     assert (output.root / "sumo-history" / "basho-results" / "data" / "basho_results_index.json").is_file()
     assert (output.root / "prose" / "YokYDJ.html").is_file()
     assert (output.root / "prose" / "Ozeki32.html").is_file()
+    contact = manifest["artifacts"]["contact"]
+    form = (output.root / contact["path"]).read_text(encoding="utf-8")
+    assert 'name="message"' in form
+    assert 'type="submit" disabled' in form
+    assert 'data-page-id="contact"' in output.entrypoint.read_text(encoding="utf-8")
     prose = (output.root / "prose" / "Elo-89 vs Chii.html").read_text(encoding="utf-8")
     with (ROOT / ACCEPTED_PRIOR_PATH).open(encoding="utf-8", newline="") as source:
         ratings = {row["rank_pair"]: float(row["rating"]) for row in csv.DictReader(source)}

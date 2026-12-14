@@ -22,7 +22,7 @@ import { banzukeScanColumns, renderBanzukeChangesTable, renderGenericTable, rend
 import { escapeHtml } from "../utils/html.js";
 
 // Dispatch a manifest-declared ContentPanel to the renderer for its PA kind.
-async function renderContentPanel(panel, overrideState = null) {
+async function renderContentPanel(panel, overrideState = null, contactOrigin = null) {
   hideHelpPopover();
   const artifactId = panel.contents.pa_panel.pa.artifact_id;
   const declaredArtifact = getRuntimeManifest().artifacts[artifactId];
@@ -61,7 +61,7 @@ async function renderContentPanel(panel, overrideState = null) {
     return;
   }
   if (artifact.kind === "prose") {
-    await renderProseContentPanel(panel, artifact);
+    await renderProseContentPanel(panel, artifact, contactOrigin);
     return;
   }
   throw new Error(`Unsupported artifact kind: ${artifact.kind}`);
@@ -358,7 +358,7 @@ async function renderFastestRisersContentPanel(panel, artifact, overrideState = 
   wireNotesPanel();
   wirePAPanelLayout();
 }
-async function renderProseContentPanel(panel, artifact) {
+async function renderProseContentPanel(panel, artifact, contactOrigin = null) {
   const html = await fetchText(artifact.path);
   writePanelUrl(panel.page_id, [], {}, { replace: true });
 
@@ -376,6 +376,17 @@ async function renderProseContentPanel(panel, artifact) {
     '</div>',
     '</section>'
   ].join("");
+  if (contactOrigin) {
+    const form = contentPanel.querySelector(".contact-form");
+    form.querySelector("[data-contact-origin]").hidden = false;
+    for (const [key, value] of Object.entries(contactOrigin)) {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = `origin_${key}`;
+      input.value = value;
+      form.append(input);
+    }
+  }
   await typesetMathJax(contentPanel);
   wireNotesPanel();
   wirePAPanelLayout();
