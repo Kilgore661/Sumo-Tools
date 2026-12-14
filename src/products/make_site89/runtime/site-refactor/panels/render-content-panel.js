@@ -1,6 +1,7 @@
 // ContentPanel orchestration by published artifact kind.
 
 import { contentPanel } from "../core/dom.js";
+import { wireContact } from "../ui/contact.js";
 import { getRuntimeManifest } from "../core/manifest-store.js";
 import { readFilterUrlState, writePanelUrl } from "../core/url-state.js";
 import { fetchCsv, fetchJson, fetchText } from "../data/http.js";
@@ -376,17 +377,7 @@ async function renderProseContentPanel(panel, artifact, contactOrigin = null) {
     '</div>',
     '</section>'
   ].join("");
-  if (contactOrigin) {
-    const form = contentPanel.querySelector(".contact-form");
-    form.querySelector("[data-contact-origin]").hidden = false;
-    for (const [key, value] of Object.entries(contactOrigin)) {
-      const input = document.createElement("input");
-      input.type = "hidden";
-      input.name = `origin_${key}`;
-      input.value = value;
-      form.append(input);
-    }
-  }
+  if (panel.page_id === "contact") wireContact(contentPanel.querySelector(".contact-form"), contactOrigin);
   await typesetMathJax(contentPanel);
   wireNotesPanel();
   wirePAPanelLayout();

@@ -2,6 +2,9 @@
 
 **Draft for review · 14 December 2026**
 
+The [local CGI trial](../README.md) uses HTTP with test data and a separate
+JSON file for each message. It supersedes the shared file design below.
+
 ## Purpose
 
 Let visitors send comments, corrections and questions without publishing

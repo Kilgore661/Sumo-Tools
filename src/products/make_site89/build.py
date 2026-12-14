@@ -17,6 +17,7 @@ from .publication_model import build_publication_plan
 from .render import render_site_shell
 from .site_definition import SITE
 from .site_manifest import build_public_site_shell, build_runtime_manifest
+from .url_rules import publish_url_rules
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
@@ -112,6 +113,7 @@ def build_site(
         cache_mode=cache_mode,
         cache_bust_token=resolved_cache_bust_token,
     )
+    publish_url_rules(runtime_manifest, output_root)
     return BuildOutput(
         root=output_root,
         entrypoint=output_root / "index.html",
