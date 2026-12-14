@@ -64,6 +64,14 @@
 <p>The IONOS VPS Linux XS contract is <code>100947116</code>. If the IONOS Cloud Panel shows <strong>Precondition failed</strong>, disconnect the VPN and retry. That restored access in this session.</p>
 <p>There is also a separate <strong>IONOS Cloud Server</strong> contract. I don’t know what it’s for.</p>
 
+<h2>14 December 2026 — Sumo ’89 remote site restored</h2>
+
+<p>The remote directory <code>/var/www/html/sumo-tools89</code> was missing. A browser could still show the menu while pages failed to load. Apache logged 404s as early as 13 December, before the Contact work began. The cause remains unknown.</p>
+
+<p>If this recurs, check the directory and <code>/var/log/httpd/access_log</code>. Running <code>py -m src.products.make_site89</code> from the project root restored the site without Apache changes. The <code>--local-only</code> option skips the remote server.</p>
+
+<p>Both sites appeared to work after deployment. The <em>Contact me</em> link at the foot of <em>What this site is</em> opened the contact form on both the local and remote sites.</p>
+
 <h2>To-do list</h2>
 
 <ul>
