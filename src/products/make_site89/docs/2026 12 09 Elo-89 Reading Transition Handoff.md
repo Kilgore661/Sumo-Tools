@@ -18,6 +18,21 @@ Organise the menu around readers’ questions. **The Elo-89 Model** can explain 
 
 Use the Makuuchi–Juryo reversal to test the transition. The public comparison already says that J1 has a higher fitted P89 rating than some Maegashira ranks. Can a reader see what is surprising, why it might happen, and what remains uncertain before going to Appendix B? Keep individual rank–rating reversals distinct from reversals between fitted rank values. Both can help show why the banzuke and Elo-89 tell different stories. [P89 and the Makuuchi–Juryo boundary](../../../validation/elo89-expert-account-2/Appendix%20B%20-%20The%20Elo-89%20Entrant%20Prior.md#the-makuuchi--juryo-boundary)
 
+A later discussion developed that example into a candidate reader question: if
+the entrant values look counterintuitive, is the same feature still visible in
+individual ratings after decades of replayed results? The November 2026
+snapshot, the interpretation of rating differences, the missing persistence
+research and a possible reader-led Q&A layer are preserved in a separate
+holding note. Do not treat the November snapshot as proof that the entrant
+ordering persists, and do not return to the older narrative of minimising an
+"M12 problem." [Candidate Q&A and documentation proposal](2026%2012%2015%20High%20Juryo%20and%20Low%20Maegashira%20-%20Candidate%20Q%26A.md)
+
 ## Material for later use
 
 - **Pairwise win-probability heatmaps** are planned for future inclusion on the site. The standalone producer already generates chii-ordered and rating-ordered views from saved Elo-89 ratings. Each cell shows the modelled chance that the row rikishi beats the column rikishi. The site bundle and navigation still need to be wired up. Placement and timing remain open. [Heatmap producer](../../../analysis/probability/pairwise_matrix/README.md)
+- **Questions and investigations** could provide a reader-led route alongside
+  the Technical Account. Entries would state a reasonable question, give the
+  current answer or open status, and link to the relevant model definition,
+  research artifact and lab notes without becoming a competing authority. Its
+  name, menu position, source format, status scheme and first entry remain TBD.
+  [Working proposal](2026%2012%2015%20High%20Juryo%20and%20Low%20Maegashira%20-%20Candidate%20Q%26A.md#proposed-questions-and-investigations-layer)
