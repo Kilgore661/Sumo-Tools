@@ -261,3 +261,12 @@ and a general reading guide require prose to remain available while the chart
 is being inspected or changed. A new `Video presentation` artifact type is one
 possible way to combine guided commentary with a chart, but this is currently
 blue-sky design work rather than an agreed requirement.
+
+Another option is to put a short link in the artifact's subheading when a
+chart needs commentary or a table needs more explanation than its notes can
+provide. Link directly to the relevant section of the technical account if
+the commentary fits there. Otherwise, link to a standalone Markdown page.
+The link could open in a new tab or window so readers can keep the explanation
+beside the chart or table while interacting with it, with their selections
+still in place. For Career Comparisons, the subheading could link to the
+general guide with the label **How to read this chart**.

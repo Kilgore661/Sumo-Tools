@@ -7,6 +7,12 @@ and any detailed proposals. Project-wide liabilities are tracked in
 
 ## Elo-89 and rating models
 
+- **Deferred — Short-window performance ratings.** A maximum-likelihood
+  performance rating can support phrases such as “fighting like a 2550,” but a
+  15-bout basho cannot estimate it with the precision suggested by the bare
+  number. Reconsider a research artifact only if it can present uncertainty
+  honestly and answer something more useful than actual versus expected wins.
+  [Decision record and derivation](Elo-89%20Performance%20Ratings%20-%20Deferred%20Artifact.md)
 - **TBD — Glicko-2-like systems.** Compare Elo-89 with a model that tracks
   uncertainty alongside each rikishi’s rating. Would that improve forecasts
   for newcomers or returning rikishi, where two equally large rating gaps
