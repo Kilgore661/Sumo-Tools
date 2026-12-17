@@ -60,7 +60,7 @@ BASHO_RESULTS_ARTIFACT = IndexedTableArtifact(
     column_groups=(
         ColumnGroup(id="identity", heading="", always_visible=True, columns=("row_number", "shikona", "chii")),
         ColumnGroup(id="previous_basho", heading="Previous Basho", controlling_filter_id="previous_context", columns=("previous_chii", "previous_result")),
-        ColumnGroup(id="result_state", heading="After/During", always_visible=True, columns=("score", "rating", "rating_delta")),
+        ColumnGroup(id="result_state", heading="After/During", always_visible=True, columns=("score", "rating", "rating_delta", "surprise")),
     ),
     columns=(
         TableColumn(id="row_number", heading="#", group="identity", always_visible=True, sort_kind="none", align="center"),
@@ -71,10 +71,12 @@ BASHO_RESULTS_ARTIFACT = IndexedTableArtifact(
         TableColumn(id="score", heading="Score", source_field="score", group="result_state", always_visible=True, sort_kind="record", align="center"),
         TableColumn(id="rating", heading="Elo-89", source_field="rating", group="result_state", sort_kind="numeric", align="center"),
         TableColumn(id="rating_delta", heading="Delta Elo-89", source_field="rating_delta", group="result_state", sort_kind="numeric", align="right"),
+        TableColumn(id="surprise", heading="Surprise", source_field="surprise_label", group="result_state", sort_key="surprise_tier", sort_kind="numeric", align="center", note_id="note_surprise"),
     ),
     default_sort_column="chii",
     notes=(
         Note(id="note_annotations", applies_to=("all",), text="On the current basho only, an asterisk means the rikishi is at a new career-high chii for the first time on this banzuke. A parenthesised number is the remaining site-defined Ozeki32 wins target; an exclamation mark identifies an unresolved site-defined YokYDJ prospect; a tick means the relevant results condition was achieved. These are indicators, not official JSA promotion rules or guarantees. See Promotion > Ozeki and Promotion > Yokozuna."),
         Note(id="note_result", applies_to=("all",), text="Result shows the number of wins, losses, absences and prizes."),
+        Note(id="note_surprise", applies_to=("surprise_context",), text="Surprise compares actual wins with wins expected from Elo-89 before each rated fight, against historical results in the same division after the same number of rated fights. Classifications begin after five rated fights. Notable lies outside the central 90%, exceptional outside the central 95%, and astonishing outside the central 99%. Fusen and non-appearances are excluded under Elo-89's no-fight, no-information rule. How best to represent absences, especially Yokozuna non-appearances, remains unresolved."),
     ),
 )

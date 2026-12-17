@@ -204,6 +204,13 @@ BRB_FILTERS = (
         default=False,
         url_key="ratings",
     ),
+    Filter(
+        id="surprise_context",
+        label="Surprise",
+        control="checkbox",
+        default=False,
+        url_key="surprise",
+    ),
 )
 
 TORIKUMI_FILTERS = (

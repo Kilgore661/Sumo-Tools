@@ -14,6 +14,7 @@ from src.analysis.banzuke_compare.banzuke_diff import (
 from src.analysis.banzuke_compare.report_view import format_delta as format_banzuke_delta
 from src.analysis.banzuke_compare.shikona_links import graph_shikona_for
 from src.analysis.elo89.api import Elo89Artifacts
+from src.analysis.surprises.producer import SurpriseArtifacts
 from src.analysis.sumo_history.basho_results.build import DIVISION_IDS, DIVISION_LABELS
 from src.analysis.sumo_history.basho_results.dates import (
     basho_label,
@@ -36,20 +37,24 @@ FIELDS = (
     "previous_delta_direction", "previous_delta", "previous_result",
     "previous_rank_level_movement", "previous_chii", "previous_chii_ordinal",
     "previous_rating", "rating", "rating_delta",
+    "surprise_label", "surprise_level", "surprise_direction", "surprise_tier",
+    "surprise_score", "surprise_percentile", "surprise_rated_fights",
+    "surprise_latest_day",
     "highest_chii", "promotion_kind", "promotion_status", "promotion_required",
     "promotion_previous_result",
 )
 
 
 def produce_basho_results(
-    *, history: History, ratings: Elo89Artifacts, output_root: Path
+    *, history: History, ratings: Elo89Artifacts, surprises: SurpriseArtifacts,
+    output_root: Path
 ) -> tuple[Path, ...]:
     dates = represented_dates(history)
     names = FullShikonaStore.from_sources(history)
     entries = []
     paths = []
     for date in dates:
-        rows = _rows(history, date, ratings, names)
+        rows = _rows(history, date, ratings, surprises, names)
         paths.append(write_csv(output_root / "by-basho" / payload_file_name(date), rows, FIELDS))
         entries.append(
             {
@@ -74,7 +79,7 @@ def produce_basho_results(
     return (index, *paths)
 
 
-def _rows(history, date, ratings, names):
+def _rows(history, date, ratings, surprises, names):
     dates = represented_dates(history)
     previous_date = previous_represented_date(dates, date)
     current = history(date)
@@ -109,6 +114,19 @@ def _rows(history, date, ratings, names):
                 "rating": rating_text(end),
                 "rating_delta": delta_text(None if start is None or end is None else end - start),
             }
+        surprise = surprises.measurement(date, rid)
+        row.update(
+            surprise.basho_results_fields() if surprise is not None else {
+                "surprise_label": "",
+                "surprise_level": "",
+                "surprise_direction": "",
+                "surprise_tier": 0,
+                "surprise_score": "",
+                "surprise_percentile": "",
+                "surprise_rated_fights": 0,
+                "surprise_latest_day": "",
+            }
+        )
         annotation = annotations.get(rid)
         row.update(
             annotation.csv_fields() if annotation is not None else {

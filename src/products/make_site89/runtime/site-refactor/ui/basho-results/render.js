@@ -147,7 +147,24 @@ function renderBashoResultsCell(row, path, index) {
       },
     );
   }
+  if (path === "selected.expectation.surprise") return renderSurpriseCell(row);
   return escapeHtml(valueAtPath(row, path));
+}
+
+function renderSurpriseCell(row) {
+  const label = valueAtPath(row, "selected.expectation.surprise");
+  if (!label) return "";
+  const level = valueAtPath(row, "selected.expectation.surprise_level");
+  const direction = valueAtPath(row, "selected.expectation.surprise_direction");
+  const score = Number(valueAtPath(row, "selected.expectation.surprise_score"));
+  const percentile = Number(valueAtPath(row, "selected.expectation.surprise_percentile"));
+  const fights = valueAtPath(row, "selected.expectation.surprise_rated_fights");
+  const latestDay = valueAtPath(row, "selected.expectation.surprise_latest_day");
+  const scoreText = Number.isFinite(score) ? `${score >= 0 ? "+" : ""}${score.toFixed(2)}` : "unknown";
+  const percentileText = Number.isFinite(percentile) ? `${(100 * percentile).toFixed(2)}th percentile` : "unknown percentile";
+  const latestText = latestDay ? `; latest rated fight on Day ${latestDay}` : "";
+  const title = `${label}: ${scoreText} wins versus Elo-89 expectation after ${fights} rated fights; ${percentileText}${latestText}. Fusen and non-appearances are excluded.`;
+  return `<span class="surprise-label surprise-label--${escapeHtml(level)} surprise-label--${escapeHtml(direction)}" title="${escapeHtml(title)}">${escapeHtml(label)}</span>`;
 }
 
 function renderRikishiLink(shikona, rikishiId) {
@@ -200,6 +217,7 @@ export {
   resolveLeafSortPath,
   isVisiblePath,
   renderBashoResultsCell,
+  renderSurpriseCell,
   renderRikishiLink,
   valueAtPath,
   leafCellAttributes,

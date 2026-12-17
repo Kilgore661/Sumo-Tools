@@ -129,6 +129,36 @@
   padding-right: 0;
 }
 
+.brb-redesign-table .surprise-label {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 0.86em;
+  font-weight: 650;
+  line-height: 1.2;
+  padding: 0.12rem 0.38rem;
+  white-space: nowrap;
+}
+
+.brb-redesign-table .surprise-label--positive {
+  background: rgba(34, 132, 105, 0.16);
+  color: #8fe0c2;
+}
+
+.brb-redesign-table .surprise-label--negative {
+  background: rgba(181, 92, 75, 0.17);
+  color: #f0aa9d;
+}
+
+.brb-redesign-table .surprise-label--exceptional {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.brb-redesign-table .surprise-label--astonishing {
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-weight: 750;
+}
+
 .brb-redesign-table [data-column-path$=".result.wins"] {
   padding-left: 0.4rem;
 }

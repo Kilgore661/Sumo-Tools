@@ -16,6 +16,7 @@ from src.analysis.elo89 import Elo89Artifacts, produce_elo89
 from src.analysis.elo89.producer import DEFAULT_PRIOR
 from src.analysis.ages.average_age_by_division import produce_average_age_by_division
 from src.analysis.prospects import produce as produce_prospects
+from src.analysis.surprises.producer import produce_surprises
 from src.infra.get_bios.api import load_bio_store
 from src.infra.get_bios.career_rows import DEFAULT_RIKISHI_PAGES
 from src.infra.get_bios.parser import OUTPUT_JSON as DEFAULT_BIOS_JSON
@@ -134,10 +135,16 @@ def produce_site89_bundle(
         )
     )
 
+    report("Producing surprise measurements...")
+    surprise_run = produce_surprises(
+        ratings=ratings,
+        output_root=work_root / "surprises",
+    )
     report("Producing basho results and career comparisons...")
     artifacts["basho_results_browser"] = produce_basho_results(
         history=history,
         ratings=ratings,
+        surprises=surprise_run,
         output_root=site_root / "sumo-history/basho-results/data",
     )
     artifacts["career_comparisons"] = produce_career_comparisons(
@@ -270,6 +277,7 @@ def produce_site89_bundle(
             "end": str(dates[-1]),
         },
         "rating_run": "sources/elo89/manifest.json",
+        "surprise_run": "sources/surprises/manifest.json",
         "artifacts": [
             {
                 "id": artifact_id,

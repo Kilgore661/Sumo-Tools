@@ -68,6 +68,9 @@ function bashoResultsVisiblePaths(state) {
       "selected.context.skill.rating_delta",
     );
   }
+  if (state.surprise_context) {
+    visible.push("selected.expectation.surprise");
+  }
   return visible;
 }
 

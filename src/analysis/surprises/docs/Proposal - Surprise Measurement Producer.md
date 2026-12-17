@@ -1,0 +1,138 @@
+# Proposal: Elo-89 Surprise Measurement Producer
+
+## Status
+
+Implemented as a first production-facing producer and Basho Results column.
+The measurement is usable, but the treatment and interpretation of
+non-appearances remain explicitly unresolved.
+
+## Purpose
+
+For each rikishi in a represented basho, measure how far his rated results so
+far depart from Elo-89's pre-fight expectations, then describe historically
+unusual positive and negative departures with a compact label.
+
+The intended first use is an optional **Surprise** column in Basho Results. It
+allows equal records to be distinguished by the strength of opposition and
+can identify an ordinary-looking record which was highly unexpected.
+
+This is a measurement of results against model expectation. It is not an
+estimate of a temporary hidden rating, a judgement of absolute sumo quality,
+or a forecast of the remaining basho.
+
+## Measurement
+
+After a rikishi's \(d\)-th rated fight in a basho:
+
+\[
+S_{i,d}=\sum_{b=1}^{d}(y_b-p_b),
+\]
+
+where \(y_b\) is 1 for a win and 0 for a loss, and \(p_b\) is Elo-89's win
+probability immediately before that fight. The value is actual rated wins
+minus expected wins.
+
+Completed rated fights are the comparison coordinate. Calendar day is retained
+as context but does not define the reference population. This gives Makuuchi,
+Juryo and the seven-fight lower divisions the same calculation without
+predicting lower-division fight days.
+
+Public classifications begin after five rated fights. Before then the Surprise
+column is blank: the calculation is possible, but the first draft deliberately
+avoids presenting very early results as historically notable.
+
+Raw rating change is not the measure because Elo-89 uses different \(K\) values
+across the banzuke. Rating change divided by the applicable fixed basho \(K\)
+is retained only as a possible reconciliation of the same residual sum.
+
+## Historical reference and levels
+
+Reference distributions are separate for every `(division, completed rated
+fights)` pair from the default January 1989 epoch. They are not recalculated
+within each individual basho. Therefore the same surprise value in the same
+division after the same number of rated fights receives the same label within
+one version of the reference run.
+
+Each performance receives only its strongest applicable label:
+
+| Signed tier | Display label | Empirical band |
+|---:|---|---|
+| +3 | Astonishingly good | at or above 99.5% |
+| +2 | Exceptionally good | 97.5–99.5% |
+| +1 | Notably good | 95–97.5% |
+| 0 | blank | 5–95% |
+| −1 | Notably bad | 2.5–5% |
+| −2 | Exceptionally bad | 0.5–2.5% |
+| −3 | Astonishingly bad | at or below 0.5% |
+
+Equivalently, notable-or-better results occupy the outer 10 per cent,
+exceptional-or-better the outer 5 per cent, and astonishing results the outer
+1 per cent, all combining the two tails.
+
+## Producer contract
+
+`src.analysis.surprises.producer` consumes one saved `Elo89Artifacts` run and
+defaults to epoch `1989/01`. It:
+
+1. reads only bouts already rated by Elo-89;
+2. builds cumulative observations after each rated fight and classifies from
+   the fifth rated fight onward;
+3. caps ordinary lower-division analytical endpoints at seven fights;
+4. calculates empirical thresholds by division and fight count;
+5. assigns the strongest signed tier to each observation;
+6. retains the latest available observation for each `(basho, rikishi)`; and
+7. writes `thresholds.csv`, `measurements.csv` and `manifest.json` beneath the
+   site bundle's `sources/surprises/` directory.
+
+The Basho Results producer consumes the returned measurement mapping and adds
+the label, signed tier, surprise value, percentile, rated-fight count and latest
+rated calendar day to every payload row. Rows with no rated fight remain blank.
+
+## Basho Results presentation
+
+The table has a **Surprise** checkbox, off by default. Enabling it shows one
+sortable column with the seven display states above. Text carries the meaning;
+colour and intensity are supplementary rather than the only encoding.
+
+The hover text gives the raw surprise, empirical percentile, rated-fight count,
+latest contributing day, and an explicit reminder that fusen and
+non-appearances are excluded.
+
+## Known unresolved matters
+
+### Fusen
+
+Elo-89 excludes paired fusen outcomes under the accepted “no fight, no
+information” rule. The official score shown in Basho Results can therefore
+contain a win or loss which is absent from the surprise calculation. The
+producer does not invent a probability or residual for that result. This can
+make the visible record and rated-fight count differ.
+
+### Absences and withdrawals
+
+A rikishi with no rated fight has no surprise value. A rikishi who withdraws
+retains the classification reached after his last rated fight. The measurement
+does not currently say whether withdrawing itself was surprising, harmful or
+informative.
+
+### Yokozuna non-appearance
+
+Yokozuna non-appearance is the most conspicuous case where readers may regard
+absence as noteworthy even though the rating model records no competitive
+information. It is not yet clear whether this belongs in the Surprise column,
+in a separate availability/absence indicator, or only in the displayed result.
+The first implementation leaves it blank or unchanged and documents the gap.
+
+### Threshold drift
+
+The empirical boundaries can move when later basho are added. The run manifest
+records the epoch and History coverage, but a policy for freezing or versioning
+public thresholds remains TBD.
+
+### Interpretation and validation
+
+The labels are descriptive percentile bands, not statistical-significance
+claims. Further review should inspect boundary examples, particularly notable
+but non-exceptional cases, and check whether the words retain face validity in
+Makuuchi. Juryo and lower divisions are supported by the same code without a
+present commitment to publish or promote their classifications.

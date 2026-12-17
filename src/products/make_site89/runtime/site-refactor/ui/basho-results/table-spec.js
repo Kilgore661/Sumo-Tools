@@ -52,6 +52,15 @@ function recordSpec() {
         presentation: PRESENTATION.SPECIAL_NON_NUMERIC,
       }),
     ], { help: "See Notes.", note_id: "note_result" }),
+    group("expectation", "Against Expectation", [
+      column("surprise", "Surprise", {
+        help: "Historical surprise classification. See Notes.",
+        note_id: "note_surprise",
+        sort_kind: "numeric",
+        sort_path: "surprise_tier",
+        presentation: PRESENTATION.COMPACT_TEXT,
+      }),
+    ]),
   ];
 }
 

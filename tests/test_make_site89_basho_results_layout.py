@@ -35,6 +35,53 @@ def test_basho_results_public_model_excludes_ratings_fit_and_nu_chii() -> None:
     assert "nu_chii" not in {column.id for column in BASHO_RESULTS_ARTIFACT.columns}
     assert "nu_chii" not in BASHO_RESULTS_FIELDS
     assert "nu_chii_ordinal" not in BASHO_RESULTS_FIELDS
+    surprise = next(item for item in BRB_FILTERS if item.id == "surprise_context")
+    assert surprise.default is False
+    assert surprise.url_key == "surprise"
+
+
+def test_basho_results_surprise_option_renders_label_and_context() -> None:
+    script = f"""
+import {{ buildBashoResultsPresentationModel, renderBashoResultsPresentationTable }} from {json.dumps(MODULE.as_uri())};
+
+const model = buildBashoResultsPresentationModel({{
+  rows: [{{
+    shikona: "Test Rikishi",
+    chii: "K1e",
+    score: "4-1",
+    surprise_label: "Exceptionally good",
+    surprise_level: "exceptional",
+    surprise_direction: "positive",
+    surprise_tier: "2",
+    surprise_score: "2.314",
+    surprise_percentile: "0.981",
+    surprise_rated_fights: "5",
+    surprise_latest_day: "5",
+  }}],
+  state: {{
+    previous_context: false,
+    rating_context: false,
+    surprise_context: true,
+  }},
+  entry: {{ latest_day: 5 }},
+  title: "Makuuchi Results, May 2026",
+}});
+console.log(renderBashoResultsPresentationTable(model));
+"""
+    result = subprocess.run(
+        [str(NODE), "--input-type=module", "-e", script],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        encoding="utf-8",
+        text=True,
+    )
+    html = result.stdout
+    assert "Against Expectation" in html
+    assert "Exceptionally good" in html
+    assert "surprise-label--exceptional" in html
+    assert "+2.31 wins versus Elo-89 expectation after 5 rated fights" in html
+    assert "Fusen and non-appearances are excluded" in html
 
 
 def test_basho_results_hides_removed_ratings_fit_and_nu_chii_columns() -> None:
