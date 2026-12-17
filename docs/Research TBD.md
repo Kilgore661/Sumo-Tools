@@ -54,3 +54,14 @@ and any detailed proposals. Project-wide liabilities are tracked in
   remain legible. Keep this out of the ordinary Career Comparisons skill
   options and treat it as research rather than a first-class public
   deliverable. [Related artifact and UI issue](Open%20Issues.md#career-comparison-explanation-goat-discussion-and-both-validation)
+
+## Basho results
+
+- **TBD — Wins by banzuke rank and era.** Create a research artifact showing
+  the observed probability that a rikishi listed at rank *x* gets exactly
+  *n* official wins in a basho. Break the distribution down by era and
+  report sample counts and percentages separately for full records and
+  records with absences, including complete non-appearances. For example,
+  how often does a Yokozuna finish exactly 13–2 in each era? These are
+  historical frequencies by rank. The Basho Results Surprise label instead
+  uses Elo-89 expectations against the opponents actually faced.

@@ -11,6 +11,8 @@ The first-draft proposal is in
 
 The production-facing contract and unresolved matters are in
 [`docs/Proposal - Surprise Measurement Producer.md`](docs/Proposal%20-%20Surprise%20Measurement%20Producer.md).
+The [handoff on Surprise and absences](docs/Handoff%20-%20Surprise%20and%20Absences.md)
+records the current behaviour, review examples and open decisions.
 
 The first production use is the optional **Surprise** column in Basho Results.
 It is off by default and is populated by the Site89 analysis producer.

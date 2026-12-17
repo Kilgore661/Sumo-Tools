@@ -131,6 +131,18 @@ retains the classification reached after his last rated fight. The measurement
 does not currently say whether withdrawing itself was surprising, harmful or
 informative.
 
+One proposed rule is to classify only rikishi who have missed no bouts as of
+the displayed results. Under that rule, a 14–0–1 record would have a blank
+Surprise cell. A blank would mean either an ordinary result or insufficient
+information for a classification. The Result note would explain both meanings.
+
+Applying the rule would require deciding how to handle fusen on each side and
+how to identify missed opportunities in an in-progress basho, especially
+below Juryo. We would also need to decide whether to apply the same eligibility
+rule to the historical reference distributions. An absence-sensitive measure
+remains a separate research question, particularly when the missing opponent
+is unknown.
+
 ### Yokozuna non-appearance
 
 Yokozuna non-appearance is the most conspicuous case where readers may regard
