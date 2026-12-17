@@ -245,11 +245,11 @@ def build_thresholds(
 def classify_surprise(value: float, thresholds: SurpriseThresholds) -> tuple[str, str, int, str]:
     """Return level, direction, signed tier and display label."""
     if value <= thresholds.negative_astonishing:
-        return "astonishing", "negative", -3, "Astonishingly bad"
+        return "astonishing", "negative", -3, "Astonishingly disappointing"
     if value <= thresholds.negative_exceptional:
-        return "exceptional", "negative", -2, "Exceptionally bad"
+        return "exceptional", "negative", -2, "Exceptionally disappointing"
     if value <= thresholds.negative_notable:
-        return "notable", "negative", -1, "Notably bad"
+        return "notable", "negative", -1, "Notably disappointing"
     if value >= thresholds.positive_astonishing:
         return "astonishing", "positive", 3, "Astonishingly good"
     if value >= thresholds.positive_exceptional:

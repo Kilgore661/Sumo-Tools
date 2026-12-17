@@ -52,9 +52,9 @@ def thresholds() -> SurpriseThresholds:
 @pytest.mark.parametrize(
     ("value", "expected"),
     [
-        (-3.0, ("astonishing", "negative", -3, "Astonishingly bad")),
-        (-2.5, ("exceptional", "negative", -2, "Exceptionally bad")),
-        (-1.5, ("notable", "negative", -1, "Notably bad")),
+        (-3.0, ("astonishing", "negative", -3, "Astonishingly disappointing")),
+        (-2.5, ("exceptional", "negative", -2, "Exceptionally disappointing")),
+        (-1.5, ("notable", "negative", -1, "Notably disappointing")),
         (0.0, ("", "", 0, "")),
         (1.5, ("notable", "positive", 1, "Notably good")),
         (2.5, ("exceptional", "positive", 2, "Exceptionally good")),

@@ -69,7 +69,7 @@ function bashoResultsVisiblePaths(state) {
     );
   }
   if (state.surprise_context) {
-    visible.push("selected.expectation.surprise");
+    visible.push("selected.result.surprise");
   }
   return visible;
 }

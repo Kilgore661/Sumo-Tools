@@ -41,8 +41,11 @@ def test_basho_results_public_model_excludes_ratings_fit_and_nu_chii() -> None:
 
 
 def test_basho_results_surprise_option_renders_label_and_context() -> None:
+    notes_module = MODULE.parent / "notes.js"
+    note = next(note for note in BASHO_RESULTS_ARTIFACT.notes if note.id == "note_result")
     script = f"""
 import {{ buildBashoResultsPresentationModel, renderBashoResultsPresentationTable }} from {json.dumps(MODULE.as_uri())};
+import {{ renderNotes }} from {json.dumps(notes_module.as_uri())};
 
 const model = buildBashoResultsPresentationModel({{
   rows: [{{
@@ -50,13 +53,20 @@ const model = buildBashoResultsPresentationModel({{
     chii: "K1e",
     score: "4-1",
     surprise_label: "Exceptionally good",
-    surprise_level: "exceptional",
-    surprise_direction: "positive",
     surprise_tier: "2",
     surprise_score: "2.314",
     surprise_percentile: "0.981",
     surprise_rated_fights: "5",
     surprise_latest_day: "5",
+  }}, {{
+    shikona: "Negative example",
+    chii: "M1w",
+    score: "0-5",
+    surprise_label: "Astonishingly bad",
+    surprise_tier: "-3",
+    surprise_score: "-3.2",
+    surprise_percentile: "0.001",
+    surprise_rated_fights: "5",
   }}],
   state: {{
     previous_context: false,
@@ -67,6 +77,7 @@ const model = buildBashoResultsPresentationModel({{
   title: "Makuuchi Results, May 2026",
 }});
 console.log(renderBashoResultsPresentationTable(model));
+console.log(renderNotes({{ notes: [{json.dumps(vars(note))}] }}, {{}}));
 """
     result = subprocess.run(
         [str(NODE), "--input-type=module", "-e", script],
@@ -77,11 +88,19 @@ console.log(renderBashoResultsPresentationTable(model));
         text=True,
     )
     html = result.stdout
-    assert "Against Expectation" in html
-    assert "Exceptionally good" in html
-    assert "surprise-label--exceptional" in html
+    assert "Against Expectation" not in html
+    heading_paths = re.findall(r'<th [^>]*data-column-path="([^"]+)"', html)
+    assert heading_paths.index("selected.result.surprise") == heading_paths.index("selected.result.prizes") + 1
+    assert 'data-basho-results-sort-path="selected.result.surprise" aria-label="Surprise"' in html
+    assert "😮" in html
+    assert 'title="Exceptionally good:' in html
+    assert 'aria-hidden="true">!!</span>' in html
+    assert 'title="Astonishingly disappointing:' in html
+    assert 'aria-hidden="true">???</span>' in html
     assert "+2.31 wins versus Elo-89 expectation after 5 rated fights" in html
     assert "Fusen and non-appearances are excluded" in html
+    assert 'href="prose/surprise-methodology.html"' in html
+    assert "! means above expectation and ? means below expectation" in html
 
 
 def test_basho_results_surprise_sort_breaks_tier_ties_by_score() -> None:
@@ -103,7 +122,7 @@ const model = buildBashoResultsPresentationModel({{
   state: {{ surprise_context: true }},
 }});
 const leaves = terminalNodes(model.table_spec, [], new Set(model.projection.visible_paths));
-const path = "selected.expectation.surprise";
+const path = "selected.result.surprise";
 const orders = ["descending", "ascending"].map(direction =>
   sortBashoResultsRows(model.values, leaves, {{ path, direction }})
     .map(row => row["reference.shikona"])

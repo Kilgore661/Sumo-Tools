@@ -75,9 +75,9 @@ Each performance receives only its strongest applicable label:
 | +2 | Exceptionally good | 97.5–99.5% |
 | +1 | Notably good | 95–97.5% |
 | 0 | blank | 5–95% |
-| −1 | Notably bad | 2.5–5% |
-| −2 | Exceptionally bad | 0.5–2.5% |
-| −3 | Astonishingly bad | at or below 0.5% |
+| −1 | Notably disappointing | 2.5–5% |
+| −2 | Exceptionally disappointing | 0.5–2.5% |
+| −3 | Astonishingly disappointing | at or below 0.5% |
 
 Equivalently, notable-or-better results occupy the outer 10 per cent,
 exceptional-or-better the outer 5 per cent, and astonishing results the outer
@@ -104,12 +104,13 @@ rated calendar day to every payload row. Rows with no rated fight remain blank.
 
 ## Basho Results presentation
 
-The table has a **Surprise** checkbox, off by default. Enabling it shows one
-sortable column with the seven display states above. The table sorts by tier
-first and by raw Surprise score within each tier. The labels give the tier,
-with colour and intensity as additional cues.
+The table has a **Surprise** checkbox, off by default. Enabling it adds a
+sortable 😮 column after prizes. One, two or three exclamation marks show
+notable, exceptional or astonishing results above expectation. Question marks
+show the equivalent tiers below expectation. Other results appear blank.
+Sorting uses the tier first and the raw Surprise score within each tier.
 
-The hover text gives the raw surprise, empirical percentile, rated-fight count,
+The hover text gives the full label, raw Surprise, empirical percentile, rated-fight count,
 latest contributing day, and an explicit reminder that fusen and
 non-appearances are excluded.
 

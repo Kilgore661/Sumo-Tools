@@ -26,20 +26,19 @@ function transitionalRowValues(row, index) {
     "selected.context.skill.bp_ordinal": row.chii_ordinal || "",
     "selected.context.skill.rating": row.rating || "",
     "selected.context.skill.rating_delta": row.rating_delta || "",
-    "selected.expectation.surprise": row.surprise_label || "",
-    "selected.expectation.surprise_tier": row.surprise_tier || "0",
-    "selected.expectation.surprise_level": row.surprise_level || "",
-    "selected.expectation.surprise_direction": row.surprise_direction || "",
-    "selected.expectation.surprise_score": row.surprise_score ?? "",
-    "selected.expectation.surprise_percentile": row.surprise_percentile || "",
-    "selected.expectation.surprise_rated_fights": row.surprise_rated_fights || "0",
-    "selected.expectation.surprise_latest_day": row.surprise_latest_day || "",
     "selected.result.wins": selectedResult.wins,
     "selected.result.wins_losses_separator": "-",
     "selected.result.losses": selectedResult.losses,
     "selected.result.losses_absences_separator": Number(selectedResult.absences) > 0 ? "-" : "",
     "selected.result.absences": selectedResult.absences,
     "selected.result.prizes": selectedResult.prizes,
+    // Older bundles used "bad" in the three below-expectation labels.
+    "selected.result.surprise": (row.surprise_label || "").replace(/ bad$/, " disappointing"),
+    "selected.result.surprise_tier": row.surprise_tier || "0",
+    "selected.result.surprise_score": row.surprise_score ?? "",
+    "selected.result.surprise_percentile": row.surprise_percentile || "",
+    "selected.result.surprise_rated_fights": row.surprise_rated_fights || "0",
+    "selected.result.surprise_latest_day": row.surprise_latest_day || "",
   };
 }
 

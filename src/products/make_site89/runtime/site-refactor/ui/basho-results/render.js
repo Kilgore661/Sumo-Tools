@@ -105,9 +105,12 @@ function renderNestedHeaderCell(cell, leaf, sortState, boundaries = null) {
     ? escapedLabel
     : `${escapedLabel} ▼`;
   const visibleSortText = `${renderLabelWithHelp(cell.label, cell.help, { noteId: cell.note_id })}${indicator}`;
+  const accessibleLabel = leaf.accessible_label
+    ? ` aria-label="${escapeHtml(leaf.accessible_label)}"`
+    : "";
   return [
     `<th ${attributes.join(" ")} aria-sort="${direction}">`,
-    `<button type="button" class="table-sort-button" data-basho-results-sort-path="${escapeHtml(leaf.path)}" style="display: inline-grid; place-items: center; ${buttonMarginStyle(alignment, presentation)} text-align: ${alignment};">`,
+    `<button type="button" class="table-sort-button" data-basho-results-sort-path="${escapeHtml(leaf.path)}"${accessibleLabel} style="display: inline-grid; place-items: center; ${buttonMarginStyle(alignment, presentation)} text-align: ${alignment};">`,
     `<span class="table-sort-width-reserver" aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; white-space: nowrap;">${reservedSortText}</span>`,
     `<span class="table-sort-visible-content" style="grid-area: 1 / 1; white-space: nowrap;">${visibleSortText}</span>`,
     '</button>',
@@ -147,24 +150,25 @@ function renderBashoResultsCell(row, path, index) {
       },
     );
   }
-  if (path === "selected.expectation.surprise") return renderSurpriseCell(row);
+  if (path === "selected.result.surprise") return renderSurpriseCell(row);
   return escapeHtml(valueAtPath(row, path));
 }
 
 function renderSurpriseCell(row) {
-  const label = valueAtPath(row, "selected.expectation.surprise");
-  if (!label) return "";
-  const level = valueAtPath(row, "selected.expectation.surprise_level");
-  const direction = valueAtPath(row, "selected.expectation.surprise_direction");
-  const score = Number(valueAtPath(row, "selected.expectation.surprise_score"));
-  const percentile = Number(valueAtPath(row, "selected.expectation.surprise_percentile"));
-  const fights = valueAtPath(row, "selected.expectation.surprise_rated_fights");
-  const latestDay = valueAtPath(row, "selected.expectation.surprise_latest_day");
+  const label = valueAtPath(row, "selected.result.surprise");
+  const tier = Number(valueAtPath(row, "selected.result.surprise_tier"));
+  if (!label || !Number.isInteger(tier) || tier === 0 || Math.abs(tier) > 3) return "";
+  const marks = (tier > 0 ? "!" : "?").repeat(Math.abs(tier));
+  const direction = tier > 0 ? "positive" : "negative";
+  const score = Number(valueAtPath(row, "selected.result.surprise_score"));
+  const percentile = Number(valueAtPath(row, "selected.result.surprise_percentile"));
+  const fights = valueAtPath(row, "selected.result.surprise_rated_fights");
+  const latestDay = valueAtPath(row, "selected.result.surprise_latest_day");
   const scoreText = Number.isFinite(score) ? `${score >= 0 ? "+" : ""}${score.toFixed(2)}` : "unknown";
   const percentileText = Number.isFinite(percentile) ? `${(100 * percentile).toFixed(2)}th percentile` : "unknown percentile";
   const latestText = latestDay ? `; latest rated fight on Day ${latestDay}` : "";
   const title = `${label}: ${scoreText} wins versus Elo-89 expectation after ${fights} rated fights; ${percentileText}${latestText}. Fusen and non-appearances are excluded.`;
-  return `<span class="surprise-label surprise-label--${escapeHtml(level)} surprise-label--${escapeHtml(direction)}" title="${escapeHtml(title)}">${escapeHtml(label)}</span>`;
+  return `<span class="surprise-mark surprise-mark--${direction}" title="${escapeHtml(title)}"><span aria-hidden="true">${marks}</span><span class="visually-hidden">${escapeHtml(label)}</span></span>`;
 }
 
 function renderRikishiLink(shikona, rikishiId) {

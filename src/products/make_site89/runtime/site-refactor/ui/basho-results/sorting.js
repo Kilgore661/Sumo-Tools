@@ -67,7 +67,7 @@ function sortBashoResultsRows(rows, leaves, sortState) {
       leaf,
       multiplier,
     );
-    if (primary !== 0 || leaf.path !== "selected.expectation.surprise") return primary;
+    if (primary !== 0 || leaf.path !== "selected.result.surprise") return primary;
     return compareNullableSortValues(
       rawSurpriseScore(left),
       rawSurpriseScore(right),
@@ -78,7 +78,7 @@ function sortBashoResultsRows(rows, leaves, sortState) {
 }
 
 function rawSurpriseScore(row) {
-  const value = row["selected.expectation.surprise_score"];
+  const value = row["selected.result.surprise_score"];
   const score = value === "" || value == null ? NaN : Number(value);
   return Number.isFinite(score) ? score : null;
 }

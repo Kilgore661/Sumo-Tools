@@ -111,7 +111,6 @@ function noteApplies(note, state) {
   if (applies.includes("all")) return true;
   if (applies.includes("previous_basho")) return Boolean(state.previous_context);
   if (applies.includes("rating_context")) return Boolean(state.rating_context);
-  if (applies.includes("surprise_context")) return Boolean(state.surprise_context);
   if (applies.includes("ratings_fit")) return Boolean(state.ratings_fit);
   if (applies.includes("delta_bz")) return Boolean(state.delta_bz);
   if (applies.includes("context")) return Boolean(state.context);

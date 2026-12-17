@@ -9,7 +9,6 @@ const PRESENTATION = {
   RECORD_SEPARATOR: "record_separator",
   SPECIAL_NON_NUMERIC: "special_non_numeric",
   NUMERIC_MAGNITUDE: "numeric_magnitude",
-  COMPACT_TEXT: "compact_text",
   };
 
 const PRIZE_DISPLAY_ORDER = ["Y", "D", "J", "K", "S", "G"];
@@ -51,16 +50,13 @@ function recordSpec() {
         sort_default_direction: "descending",
         presentation: PRESENTATION.SPECIAL_NON_NUMERIC,
       }),
-    ], { help: "See Notes.", note_id: "note_result" }),
-    group("expectation", "Against Expectation", [
-      column("surprise", "Surprise", {
-        help: "Historical surprise classification. See Notes.",
-        note_id: "note_surprise",
+      column("surprise", "😮", {
+        accessible_label: "Surprise",
         sort_kind: "numeric",
         sort_path: "surprise_tier",
-        presentation: PRESENTATION.COMPACT_TEXT,
+        presentation: PRESENTATION.SPECIAL_NON_NUMERIC,
       }),
-    ]),
+    ], { help: "See Notes.", note_id: "note_result" }),
   ];
 }
 
