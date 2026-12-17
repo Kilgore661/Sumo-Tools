@@ -60,14 +60,27 @@ function sortBashoResultsRows(rows, leaves, sortState) {
   const leaf = leaves.find(item => item.path === sortState?.path);
   if (!isSortableLeaf(leaf)) return [...rows];
   const multiplier = sortMultiplierForLeaf(leaf, sortState.direction);
-  return [...rows].sort((left, right) =>
-    compareNullableSortValues(
+  return [...rows].sort((left, right) => {
+    const primary = compareNullableSortValues(
       sortValueForLeaf(leaf, left),
       sortValueForLeaf(leaf, right),
       leaf,
       multiplier,
-    )
-  );
+    );
+    if (primary !== 0 || leaf.path !== "selected.expectation.surprise") return primary;
+    return compareNullableSortValues(
+      rawSurpriseScore(left),
+      rawSurpriseScore(right),
+      leaf,
+      multiplier,
+    );
+  });
+}
+
+function rawSurpriseScore(row) {
+  const value = row["selected.expectation.surprise_score"];
+  const score = value === "" || value == null ? NaN : Number(value);
+  return Number.isFinite(score) ? score : null;
 }
 
 function sortMultiplierForLeaf(leaf, direction) {

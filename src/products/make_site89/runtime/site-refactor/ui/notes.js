@@ -18,7 +18,12 @@ function renderNotes(artifact, state) {
     '</div>',
     '<div class="notes-content" data-notes-body>',
     '<ol>',
-    ...notes.map(note => `<li data-note-id="${escapeHtml(note.id)}">${escapeHtml(note.text)}</li>`),
+    ...notes.map(note => {
+      const link = note.link_href && note.link_label
+        ? ` <a href="${escapeHtml(note.link_href)}">${escapeHtml(note.link_label)}</a>`
+        : "";
+      return `<li data-note-id="${escapeHtml(note.id)}">${escapeHtml(note.text)}${link}</li>`;
+    }),
     '</ol>',
     '</div>',
     '</aside>'

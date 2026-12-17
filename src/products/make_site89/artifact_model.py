@@ -104,6 +104,8 @@ class Note:
     id: str
     applies_to: tuple[str, ...]
     text: str
+    link_href: str = ""
+    link_label: str = ""
 
 
 @dataclass(frozen=True, kw_only=True)

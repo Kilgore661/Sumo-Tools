@@ -30,7 +30,7 @@ function transitionalRowValues(row, index) {
     "selected.expectation.surprise_tier": row.surprise_tier || "0",
     "selected.expectation.surprise_level": row.surprise_level || "",
     "selected.expectation.surprise_direction": row.surprise_direction || "",
-    "selected.expectation.surprise_score": row.surprise_score || "",
+    "selected.expectation.surprise_score": row.surprise_score ?? "",
     "selected.expectation.surprise_percentile": row.surprise_percentile || "",
     "selected.expectation.surprise_rated_fights": row.surprise_rated_fights || "0",
     "selected.expectation.surprise_latest_day": row.surprise_latest_day || "",

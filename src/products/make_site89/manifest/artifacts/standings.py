@@ -77,6 +77,12 @@ BASHO_RESULTS_ARTIFACT = IndexedTableArtifact(
     notes=(
         Note(id="note_annotations", applies_to=("all",), text="On the current basho only, an asterisk means the rikishi is at a new career-high chii for the first time on this banzuke. A parenthesised number is the remaining site-defined Ozeki32 wins target; an exclamation mark identifies an unresolved site-defined YokYDJ prospect; a tick means the relevant results condition was achieved. These are indicators, not official JSA promotion rules or guarantees. See Promotion > Ozeki and Promotion > Yokozuna."),
         Note(id="note_result", applies_to=("all",), text="Result shows the number of wins, losses, absences and prizes."),
-        Note(id="note_surprise", applies_to=("surprise_context",), text="Surprise compares actual wins with wins expected from Elo-89 before each rated fight, against historical results in the same division after the same number of rated fights. Classifications begin after five rated fights. Notable lies outside the central 90%, exceptional outside the central 95%, and astonishing outside the central 99%. Fusen and non-appearances are excluded under Elo-89's no-fight, no-information rule. How best to represent absences, especially Yokozuna non-appearances, remains unresolved."),
+        Note(
+            id="note_surprise",
+            applies_to=("surprise_context",),
+            text="Surprise shows how unusually far a rikishi’s wins are above or below what Elo-89 expected, given his rating and those of his opponents.",
+            link_href="prose/surprise-methodology.html",
+            link_label="See the Surprise methodology for details.",
+        ),
     ),
 )

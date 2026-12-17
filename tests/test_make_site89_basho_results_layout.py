@@ -84,6 +84,46 @@ console.log(renderBashoResultsPresentationTable(model));
     assert "Fusen and non-appearances are excluded" in html
 
 
+def test_basho_results_surprise_sort_breaks_tier_ties_by_score() -> None:
+    modules = MODULE.parent / "basho-results"
+    script = f"""
+import {{ buildBashoResultsPresentationModel }} from {json.dumps(MODULE.as_uri())};
+import {{ terminalNodes }} from {json.dumps((modules / "render.js").as_uri())};
+import {{ sortBashoResultsRows }} from {json.dumps((modules / "sorting.js").as_uri())};
+
+const model = buildBashoResultsPresentationModel({{
+  rows: [
+    {{ shikona: "Mudoho", surprise_tier: "1", surprise_score: "2.526" }},
+    {{ shikona: "Tochimusashi", surprise_tier: "1", surprise_score: "2.613" }},
+    {{ shikona: "Shosei", surprise_tier: "1", surprise_score: "2.631" }},
+    {{ shikona: "Higher tier", surprise_tier: "2", surprise_score: "2.400" }},
+    {{ shikona: "No measurement" }},
+    {{ shikona: "Neutral", surprise_tier: "0", surprise_score: -0.5 }},
+  ],
+  state: {{ surprise_context: true }},
+}});
+const leaves = terminalNodes(model.table_spec, [], new Set(model.projection.visible_paths));
+const path = "selected.expectation.surprise";
+const orders = ["descending", "ascending"].map(direction =>
+  sortBashoResultsRows(model.values, leaves, {{ path, direction }})
+    .map(row => row["reference.shikona"])
+);
+console.log(JSON.stringify(orders));
+"""
+    result = subprocess.run(
+        [str(NODE), "--input-type=module", "-e", script],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        encoding="utf-8",
+        text=True,
+    )
+    assert json.loads(result.stdout) == [
+        ["Higher tier", "Shosei", "Tochimusashi", "Mudoho", "Neutral", "No measurement"],
+        ["Neutral", "No measurement", "Mudoho", "Tochimusashi", "Shosei", "Higher tier"],
+    ]
+
+
 def test_basho_results_hides_removed_ratings_fit_and_nu_chii_columns() -> None:
     script = f"""
 import {{ buildBashoResultsPresentationModel, renderBashoResultsPresentationTable }} from {json.dumps(MODULE.as_uri())};

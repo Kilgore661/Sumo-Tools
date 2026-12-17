@@ -26,6 +26,9 @@ RUNTIME_CSS_SOURCE_ROOT = PACKAGE_ROOT / "runtime" / "css"
 RUNTIME_MODULE_SOURCE_ROOT = PACKAGE_ROOT / "runtime" / "site-refactor"
 PROSE_SOURCE_ROOT = PACKAGE_ROOT / "prose"
 ELO89_VS_CHII_PAGE = "Elo-89 vs Chii.html"
+SURPRISE_METHODOLOGY_SOURCE = Path(
+    "src/analysis/surprises/docs/Proposal - Surprise Measurement Producer.md"
+)
 INPUT_ASSET_ROOT = REPO_ROOT / "files" / "input"
 OUTPUT_ASSET_ROOT_NAME = "assets"
 STATIC_ASSETS = {
@@ -55,6 +58,7 @@ def build_site(
         raise ValueError(f"Unsupported cache mode: {cache_mode!r}")
     bundle = load_site_data_bundle(data_bundle)
     account_prose = render_account_prose(REPO_ROOT)
+    surprise_methodology = render_surprise_methodology()
     p89_rows = load_p89_rows(REPO_ROOT)
     p89_chart_data = render_p89_chart_data(REPO_ROOT, p89_rows)
     elo89_vs_chii = render_elo89_vs_chii(p89_rows)
@@ -102,6 +106,9 @@ def build_site(
     copy_static_assets(output_root=output_root)
     copy_prose(output_root=output_root)
     (output_root / "prose" / ELO89_VS_CHII_PAGE).write_text(elo89_vs_chii, encoding="utf-8")
+    (output_root / "prose" / "surprise-methodology.html").write_text(
+        surprise_methodology, encoding="utf-8"
+    )
     for relative_path, html in account_prose.items():
         path = output_root / relative_path
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -126,6 +133,33 @@ def copy_static_assets(*, output_root: Path) -> None:
         if not source.is_file():
             raise FileNotFoundError(f"Static asset not found: {source}")
         shutil.copyfile(source, asset_output_root / output_name)
+
+
+def render_surprise_methodology() -> str:
+    from markdown_it import MarkdownIt
+
+    source = (REPO_ROOT / SURPRISE_METHODOLOGY_SOURCE).read_text(encoding="utf-8")
+    body = MarkdownIt("commonmark", {"html": False}).enable("table").render(source)
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surprise methodology</title>
+  <style>
+    body {{ max-width: 48rem; margin: 2rem auto; padding: 0 1rem;
+           font: 1rem/1.55 system-ui, sans-serif; }}
+    table {{ border-collapse: collapse; }}
+    th, td {{ padding: 0.3rem 0.6rem; border-bottom: 1px solid #888; }}
+  </style>
+</head>
+<body>
+<main>
+{body}
+</main>
+</body>
+</html>
+"""
 
 
 def copy_prose(*, output_root: Path) -> None:

@@ -1,4 +1,4 @@
-# Proposal: Elo-89 Surprise Measurement Producer
+# Surprise methodology
 
 ## Status
 
@@ -22,15 +22,16 @@ or a forecast of the remaining basho.
 
 ## Measurement
 
-After a rikishi's \(d\)-th rated fight in a basho:
+After a rikishi's first `d` rated fights in a basho, Surprise is actual rated
+wins minus expected wins. For each fight, subtract the pre-bout Elo-89 win
+probability from the result (1 for a win, 0 for a loss), then sum the
+differences. A positive score means more wins than expected and a negative
+score means fewer.
 
-\[
-S_{i,d}=\sum_{b=1}^{d}(y_b-p_b),
-\]
-
-where \(y_b\) is 1 for a win and 0 for a loss, and \(p_b\) is Elo-89's win
-probability immediately before that fight. The value is actual rated wins
-minus expected wins.
+The expected wins depend on both rikishi's ratings before each fight. A 10–5
+record can be close to expectation for a 2600-rated rikishi and well above
+expectation for a 2200-rated rikishi. The actual opponents determine how much
+each record exceeds expectations.
 
 Completed rated fights are the comparison coordinate. Calendar day is retained
 as context but does not define the reference population. This gives Makuuchi,
@@ -41,9 +42,22 @@ Public classifications begin after five rated fights. Before then the Surprise
 column is blank: the calculation is possible, but the first draft deliberately
 avoids presenting very early results as historically notable.
 
-Raw rating change is not the measure because Elo-89 uses different \(K\) values
-across the banzuke. Rating change divided by the applicable fixed basho \(K\)
-is retained only as a possible reconciliation of the same residual sum.
+### Relationship to ΔElo and K
+
+In each rated bout, the rikishi's Elo change is the difference between the
+result and the expected win probability, multiplied by his own `K`. If his
+`K` is fixed across the rated bouts being measured, his bout-only ΔElo is
+`K × Surprise`. If `K` varies across those bouts, Surprise is the sum of the
+individual bout changes divided by their respective `K` values. The displayed
+ΔElo can also include a basho-end rating adjustment and is rounded for display.
+
+At a given rated-fight count in a division with a shared `K`, such as Juryo
+(`K = 25`) or Makushita (`K = 35`), every Surprise cutoff has an equivalent
+bout-only ΔElo cutoff. Multiplying the positive and negative Surprise cutoffs by
+the shared `K` gives the Elo gains and losses that qualify for each tier.
+Makuuchi uses different `K` values by rank, so the equivalent ΔElo cutoff
+depends on the rikishi's rank. Dividing out each rikishi's own `K` puts their
+results on the same scale before applying the division's historical cutoffs.
 
 ## Historical reference and levels
 
@@ -91,8 +105,9 @@ rated calendar day to every payload row. Rows with no rated fight remain blank.
 ## Basho Results presentation
 
 The table has a **Surprise** checkbox, off by default. Enabling it shows one
-sortable column with the seven display states above. Text carries the meaning;
-colour and intensity are supplementary rather than the only encoding.
+sortable column with the seven display states above. The table sorts by tier
+first and by raw Surprise score within each tier. The labels give the tier,
+with colour and intensity as additional cues.
 
 The hover text gives the raw surprise, empirical percentile, rated-fight count,
 latest contributing day, and an explicit reminder that fusen and
