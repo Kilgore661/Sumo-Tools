@@ -1,13 +1,16 @@
-"""Tests for the provisional window-adjudicated streak artifact."""
+"""Tests for the canonical window-adjudicated streak artifact."""
 
 from __future__ import annotations
 
 from src.analysis.absences.jsa_check.model import FinalRecord
-from src.analysis.sumo_history.records.consecutive_bouts_v2 import (
+from src.analysis.sumo_history.records.consecutive_bouts import (
     Streak,
-    compute_refined_streaks,
-    refined_candidate_rows,
+    compute_consecutive_bout_records,
+    longest_streak_rows,
 )
+from src.products.make_site89.manifest.builder import build_runtime_manifest
+from src.products.make_site89.publication_model import build_publication_plan
+from src.products.make_site89.site_definition import SITE
 from src.sumo_core.Banzuke import Banzuke, RikChii, RikShikona
 from src.sumo_core.BashoState import BashoState
 from src.sumo_core.BasicEnums import Outcome, Symbol
@@ -26,7 +29,7 @@ def test_assigned_empty_window_splits_a_subsekitori_streak() -> None:
     history = _history((1, 3, 7, 9, 11, 13))
     records = {DATE: {A: _record("3-3-1", 3, 3, 1), B: _record("3-3-1", 3, 3, 1)}}
 
-    guaranteed, possible, breaks, ambiguity = compute_refined_streaks(history, records)
+    guaranteed, possible, breaks, ambiguity = compute_consecutive_bout_records(history, records)
     a_guaranteed = [streak for streak in guaranteed if streak.rikishi_id == A]
     a_possible = [streak for streak in possible if streak.rikishi_id == A]
 
@@ -46,7 +49,7 @@ def test_ambiguous_empty_windows_produce_guaranteed_and_possible_bounds() -> Non
     history = _history((1, 5, 9))
     records = {DATE: {A: _record("2-1-1", 2, 1, 1), B: _record("1-2-1", 1, 2, 1)}}
 
-    guaranteed, possible, breaks, ambiguity = compute_refined_streaks(history, records)
+    guaranteed, possible, breaks, ambiguity = compute_consecutive_bout_records(history, records)
     a_guaranteed = [streak.bouts for streak in guaranteed if streak.rikishi_id == A]
     a_possible = [streak.bouts for streak in possible if streak.rikishi_id == A]
 
@@ -62,7 +65,7 @@ def test_unrelated_career_ambiguity_does_not_mark_an_exact_longest_streak() -> N
     longest = Streak(A, "2000/01/01", "2010/01/01", 100, False)
     later = Streak(A, "2011/01/01", "2011/01/15", 7, False)
 
-    rows = refined_candidate_rows(
+    rows = longest_streak_rows(
         guaranteed=(longest, later),
         possible=(longest, later),
         definite_breaks={A},
@@ -80,7 +83,7 @@ def test_unrelated_career_ambiguity_does_not_mark_an_exact_longest_streak() -> N
 def test_open_end_uses_a_sort_key_later_than_every_dated_end() -> None:
     open_streak = Streak(A, "2020/01/01", "2026/11/15", 50, True)
 
-    row = refined_candidate_rows(
+    row = longest_streak_rows(
         guaranteed=(open_streak,),
         possible=(open_streak,),
         definite_breaks=set(),
@@ -91,6 +94,26 @@ def test_open_end_uses_a_sort_key_later_than_every_dated_end() -> None:
 
     assert row.end == "-"
     assert row.end_sort == "9999/99/99"
+
+
+def test_refined_artifact_owns_the_canonical_public_contract() -> None:
+    manifest = build_runtime_manifest(build_publication_plan(SITE))
+
+    assert "most_consecutive_bouts_refined" not in manifest["artifacts"]
+    artifact = manifest["artifacts"]["most_consecutive_bouts"]
+    assert artifact["rows_source"]["path"].endswith(
+        "/longest_streak_candidates.csv"
+    )
+    columns = {column["id"]: column for column in artifact["columns"]}
+    assert columns["clean"]["heading"] == "Whole"
+    assert columns["end"]["sort_key"] == "end_sort"
+
+    panel = next(
+        panel
+        for panel in manifest["ui"]["content_panels"]
+        if panel["page_id"] == "most_consecutive_bouts"
+    )
+    assert panel["contents"]["filter_section"]["filters"][0]["label"] == "Whole career"
 
 
 def _history(days: tuple[int, ...]) -> History:

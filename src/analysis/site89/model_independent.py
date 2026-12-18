@@ -14,7 +14,6 @@ from src.analysis.sumo_history.career_lifecycle.rank_at_retirement import build_
 from src.analysis.sumo_history.records.career_losses import build_career_losses_outputs
 from src.analysis.sumo_history.records.career_wins import build_career_wins_outputs
 from src.analysis.sumo_history.records.consecutive_bouts import build_consecutive_bouts_outputs
-from src.analysis.sumo_history.records.consecutive_bouts_v2 import build_refined_consecutive_bouts_outputs
 from src.misc.banzuke_by_era import build_banzuke_division_by_era_outputs
 from src.misc.finish_by_chii import (
     DEFAULT_DIVISIONS,
@@ -85,17 +84,6 @@ def produce_model_independent(
     result["rank_at_retirement"] = (_copy(retirement.distribution_csv, site_root / "sumo-history/career-lifecycle/rank-at-retirement/data/distribution.csv"),)
     consecutive = build_consecutive_bouts_outputs(history, output_root=work_root / "consecutive")
     result["most_consecutive_bouts"] = (_copy(consecutive.longest_streak_candidates_csv, site_root / "sumo-history/records/most-consecutive-bouts/data/longest_streak_candidates.csv"),)
-    refined_consecutive = build_refined_consecutive_bouts_outputs(
-        history,
-        output_root=work_root / "consecutive",
-        original_candidates_csv=consecutive.longest_streak_candidates_csv,
-    )
-    result["most_consecutive_bouts_refined"] = (
-        _copy(
-            refined_consecutive.longest_streak_candidates_v2_csv,
-            site_root / "sumo-history/records/most-consecutive-bouts/data/longest_streak_candidates_v2.csv",
-        ),
-    )
     wins = build_career_wins_outputs(history, output_root=work_root / "wins")
     result["most_career_wins"] = (_copy(wins.career_wins_csv, site_root / "sumo-history/records/most-career-wins/data/career_wins.csv"),)
     losses = build_career_losses_outputs(history, output_root=work_root / "losses")

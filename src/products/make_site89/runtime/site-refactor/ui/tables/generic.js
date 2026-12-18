@@ -174,7 +174,7 @@ function careerLossesRowsForState(rows, state) {
 function genericCellValue(column, row, index, artifact = null) {
   if (column.id === "row_number") return escapeHtml(String(index + 1));
   if (column.id === "clean") return String(row[column.source_field || column.id]) === "True" ? "✓" : "";
-  if (artifact?.id === "most_consecutive_bouts_refined" && column.id === "bouts") {
+  if (artifact?.id === "most_consecutive_bouts" && column.id === "bouts") {
     const value = escapeHtml(row[column.source_field || column.id] || "");
     if (String(row.precision) !== "ambiguous") return value;
     const help = escapeHtml(row.uncertainty_help || "This total is a guaranteed lower bound.");

@@ -400,16 +400,6 @@ FASTEST_RISERS_FILTERS = (
 MOST_CONSECUTIVE_BOUTS_FILTERS = (
     Filter(
         id="clean_only",
-        label="Clean only?",
-        control="checkbox",
-        default=False,
-        url_key="clean_only",
-    ),
-)
-
-MOST_CONSECUTIVE_BOUTS_REFINED_FILTERS = (
-    Filter(
-        id="clean_only",
         label="Whole career",
         control="checkbox",
         default=False,

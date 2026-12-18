@@ -1,15 +1,13 @@
-# Refined Consecutive Bouts Candidate
+# Most Consecutive Bouts
 
 ## Status
 
-This is an additional provisional public artifact. It does not replace or
-modify `most_consecutive_bouts`. Its purpose is to permit side-by-side sanity
-checking of the later sub-sekitori scheduling-window policy.
+Settled public artifact using the sub-sekitori scheduling-window policy.
 
 The public page id is:
 
 ```text
-most_consecutive_bouts_refined
+most_consecutive_bouts
 ```
 
 ## Policy
@@ -40,13 +38,12 @@ statement about the validity of the displayed streak.
 The producer writes:
 
 ```text
-longest_streak_candidates_v2.csv
-streaks_v2_audit.csv
-comparison_v1_v2.csv
+longest_streak_candidates.csv
+streaks_audit.csv
 ```
 
-Only `longest_streak_candidates_v2.csv` is published. The other files support
-review and comparison with the established artifact.
+Only `longest_streak_candidates.csv` is published. The audit file supports
+review of the streak partitions behind the public candidates.
 
 ## Production
 

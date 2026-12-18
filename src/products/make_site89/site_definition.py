@@ -288,23 +288,12 @@ PAGES = PageRegistry(
         "most_consecutive_bouts": PageDefinition(
             id="most_consecutive_bouts",
             title="Most Consecutive Bouts",
-            summary="Rikishi with the longest policy-continuous bout appearance streaks.",
+            summary="Window-adjudicated longest bout appearance streaks.",
             status=PageStatus.PROMOTED,
             artifact=artifact(
                 "most_consecutive_bouts",
                 "table",
                 producer="sumo_history.records.consecutive_bouts",
-            ),
-        ),
-        "most_consecutive_bouts_refined": PageDefinition(
-            id="most_consecutive_bouts_refined",
-            title="Most Consecutive Bouts — Refined Candidate",
-            summary="Provisional window-adjudicated longest appearance streaks for sanity checking.",
-            status=PageStatus.PROMOTED,
-            artifact=artifact(
-                "most_consecutive_bouts_refined",
-                "table",
-                producer="sumo_history.records.consecutive_bouts_v2",
             ),
         ),
         "most_career_wins": PageDefinition(

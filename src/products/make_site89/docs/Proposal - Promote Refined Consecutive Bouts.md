@@ -2,9 +2,8 @@
 
 ## Status
 
-Proposed. This document records the work required to replace the established
-Most Consecutive Bouts artifact with the refined scheduling-window artifact.
-It does not authorize or implement the replacement.
+Implemented on 2026-12-18. This document remains the migration and acceptance
+record for replacing the established artifact.
 
 ## Decision proposed
 
