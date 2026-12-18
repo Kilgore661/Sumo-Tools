@@ -108,6 +108,12 @@ PUBLIC_NAVIGATION = NavigationTree(
                         page_id="most_consecutive_bouts",
                     ),
                     nav(
+                        "most_consecutive_bouts_refined",
+                        "Most consecutive bouts — refined",
+                        "most-consecutive-bouts-refined",
+                        page_id="most_consecutive_bouts_refined",
+                    ),
+                    nav(
                         "most_career_wins",
                         "Most career wins",
                         "most-career-wins",

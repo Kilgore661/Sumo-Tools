@@ -158,6 +158,10 @@ PANEL_DECLARATIONS: dict[str, PanelDeclaration] = {
         filters=f.MOST_CONSECUTIVE_BOUTS_FILTERS,
         artifact=a.MOST_CONSECUTIVE_BOUTS_ARTIFACT,
     ),
+    "most_consecutive_bouts_refined": PanelDeclaration(
+        filters=f.MOST_CONSECUTIVE_BOUTS_REFINED_FILTERS,
+        artifact=a.MOST_CONSECUTIVE_BOUTS_REFINED_ARTIFACT,
+    ),
     "most_career_wins": PanelDeclaration(
         filters=f.MOST_CAREER_WINS_FILTERS,
         artifact=a.MOST_CAREER_WINS_ARTIFACT,

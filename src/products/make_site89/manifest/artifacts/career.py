@@ -127,6 +127,25 @@ MOST_CONSECUTIVE_BOUTS_ARTIFACT = TableArtifact(
     ),
 )
 
+MOST_CONSECUTIVE_BOUTS_REFINED_ARTIFACT = TableArtifact(
+    id="most_consecutive_bouts_refined", heading="Most Consecutive Bouts — Refined Candidate", kind="table", renderer="generic_table",
+    rows_source=DataSource(id="longest_streak_candidates_v2", label="Window-adjudicated longest streak candidates", path="sumo-history/records/most-consecutive-bouts/data/longest_streak_candidates_v2.csv", media_type="text/csv"),
+    columns=(
+        TableColumn(id="row_number", heading="", sort_kind="none", align="right"),
+        TableColumn(id="position", heading="#", source_field="position", sort_key="position", sort_kind="numeric", sort_default_direction="ascending", align="right"),
+        TableColumn(id="shikona", heading="Shikona", source_field="shikona", sort_kind="text", align="left"),
+        TableColumn(id="bouts", heading="Bouts", source_field="bouts", sort_kind="numeric", align="right", note_id="refined_precision"),
+        TableColumn(id="start", heading="Start", source_field="start", help="year/month/day of basho", sort_kind="text", align="left"),
+        TableColumn(id="end", heading="End", source_field="end", sort_key="end_sort", help="year/month/day of basho; an open end sorts after every dated end", sort_kind="text", align="left"),
+        TableColumn(id="clean", heading="Whole", source_field="clean", help="See Notes", sort_kind="none", align="center", note_id="whole_observed_career"),
+    ),
+    default_sort_column="position",
+    notes=(
+        Note(id="refined_precision", applies_to=("all",), text="An asterisk marks a guaranteed total whose exact value is uncertain. Hover over it for the possible maximum and the responsible absence windows."),
+        Note(id="whole_observed_career", applies_to=("all",), text="Whole marks a rikishi with no break in his entire represented career."),
+    ),
+)
+
 MOST_CAREER_WINS_ARTIFACT = TableArtifact(
     id="most_career_wins", heading="Most Career Wins", kind="table", renderer="generic_table",
     rows_source=DataSource(id="career_wins", label="Career wins", path="sumo-history/records/most-career-wins/data/career_wins.csv", media_type="text/csv"),

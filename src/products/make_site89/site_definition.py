@@ -296,6 +296,17 @@ PAGES = PageRegistry(
                 producer="sumo_history.records.consecutive_bouts",
             ),
         ),
+        "most_consecutive_bouts_refined": PageDefinition(
+            id="most_consecutive_bouts_refined",
+            title="Most Consecutive Bouts — Refined Candidate",
+            summary="Provisional window-adjudicated longest appearance streaks for sanity checking.",
+            status=PageStatus.PROMOTED,
+            artifact=artifact(
+                "most_consecutive_bouts_refined",
+                "table",
+                producer="sumo_history.records.consecutive_bouts_v2",
+            ),
+        ),
         "most_career_wins": PageDefinition(
             id="most_career_wins",
             title="Most Career Wins",

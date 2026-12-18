@@ -407,6 +407,17 @@ MOST_CONSECUTIVE_BOUTS_FILTERS = (
     ),
 )
 
+MOST_CONSECUTIVE_BOUTS_REFINED_FILTERS = (
+    Filter(
+        id="clean_only",
+        label="Whole career",
+        control="checkbox",
+        default=False,
+        url_key="clean_only",
+        help="Show only rikishi with no break in the represented career.",
+    ),
+)
+
 HIGHEST_RATING_FILTERS = (
     Filter(
         id="current_only",

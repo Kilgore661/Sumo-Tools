@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+from time import perf_counter
 
 from src.infra.history_artifacts import POST_1988_START_YEAR, history_from_year
 from src.infra.live_store.api import get_history
@@ -16,6 +17,12 @@ from .producer import DEFAULT_BANZUKE_SOURCE, DEFAULT_OUTPUT_ROOT, produce_site8
 
 
 def main(argv: list[str] | None = None) -> int:
+    started = perf_counter()
+
+    def report(message: str) -> None:
+        elapsed = perf_counter() - started
+        print(f"[site89 +{elapsed:6.1f}s] {message}", flush=True)
+
     parser = argparse.ArgumentParser(description="Produce the complete Elo-89 site-data bundle.")
     parser.add_argument(
         "--history-zip",
@@ -38,9 +45,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     if args.history_zip is None:
+        report("Loading History from the live store...")
         history = history_from_year(get_history(), POST_1988_START_YEAR)
         history_source = "live store (selected from 1989/01)"
     else:
+        report(f"Loading History snapshot {args.history_zip}...")
         zipless = (
             args.history_zip.with_suffix("")
             if args.history_zip.suffix == ".zip"
@@ -51,15 +60,27 @@ def main(argv: list[str] | None = None) -> int:
             POST_1988_START_YEAR,
         )
         history_source = str(args.history_zip)
+    dates = sorted(history)
+    report(
+        f"Selected {len(dates)} basho from {dates[0]} through {dates[-1]}."
+    )
+    if args.future.is_file():
+        report(f"Loading Future snapshot {args.future}...")
+        future = load_future(args.future)
+    else:
+        report("No Future snapshot found; Torikumi will use the empty fallback.")
+        future = None
+    report(f"Producing site-data bundle in {args.output_root}...")
     root = produce_site89_bundle(
         history=history,
         output_root=args.output_root,
         history_source=history_source,
         banzuke_source_root=args.banzuke_source_root,
         prior_path=args.prior,
-        future=load_future(args.future) if args.future.is_file() else None,
+        future=future,
+        progress=report,
     )
-    print(root)
+    report(f"Completed site-data bundle: {root}")
     return 0
 
 

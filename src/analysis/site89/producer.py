@@ -242,7 +242,7 @@ def produce_site89_bundle(
         "first_chii_appearance", "highest_rating", "longest_careers",
         "fastest_risers",
         "makuuchi_rank_by_era", "most_career_losses", "most_career_wins",
-        "most_consecutive_bouts", "rank_at_retirement", "rating_changes",
+        "most_consecutive_bouts", "most_consecutive_bouts_refined", "rank_at_retirement", "rating_changes",
         "prospects", "rikishi_bio_data", "standings_by_wins", "torikumi", "typical_rating_values", "win_probability_by_standing",
     }
     if set(artifacts) != expected:
