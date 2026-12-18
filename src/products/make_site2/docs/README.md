@@ -1,15 +1,20 @@
 # make_site2 Documentation
 
-This directory is the active documentation set for `src/products/make_site2`.
-It contains normative design documents, current audit records and supporting
-outcome notes for recent work.
+This directory is the retained documentation set for the legacy
+`src/products/make_site2` publication system. It records that system's design,
+audits and implementation outcomes, but it does not govern new public-site
+work. `src/products/make_site89` is the current production publication system;
+see [`src/products/make_site89/README.md`](../../make_site89/README.md) for its
+production contract and documentation.
 
-`make_site2` is a static publication layer. It assembles curated, precomputed
-sumo analysis into a coherent public site. Producers own analytical computation;
-`make_site2` owns public structure, planning, validation, rendering, output and
-deployment.
+Within its historical product boundary, `make_site2` is a static publication
+layer. It assembles curated, precomputed sumo analysis into a coherent public
+site. Producers own analytical computation; `make_site2` owns public structure,
+planning, validation, rendering, output and deployment. References below to
+"current", "active" and "normative" describe the last documented `make_site2`
+baseline, not the repository's current production direction.
 
-## Current Reading Order
+## Historical Reading Order
 
 For orientation, read:
 
@@ -57,9 +62,9 @@ Then read the detailed model/design document for the area being changed:
 | Background / style | `A Appendix - Better Models.md`, `House Style.md` | Useful context, not the main contract. |
 | Historical | `archive/` | Evidence only; do not treat as current unless active docs say so. |
 
-## Current Baseline
+## Last Documented Baseline
 
-The active page grammar is:
+The last documented `make_site2` page grammar is:
 
 ```text
 PublicUI -> NavigationBar . ContentPanel
@@ -72,7 +77,7 @@ Notes -> <hider> . NotesContent
 NotesContent -> Note*
 ```
 
-The active public-link policy is:
+The last documented `make_site2` public-link policy is:
 
 ```text
 one static application shell
@@ -80,7 +85,7 @@ canonical link = selected Page + all applicable material Filter values
 Navigation link = canonical default view of the selected Page
 ```
 
-The active build/data policy is:
+The last documented `make_site2` build/data policy is:
 
 ```text
 An explicit History input selects the History/data instance for the whole built
@@ -90,7 +95,7 @@ Every included promoted PA whose meaning depends on History must be derived
 from, or validated against, that selected History.
 ```
 
-The active Basho Results (7.1) policy is now in:
+The last documented Basho Results (7.1) policy is in:
 
 ```text
 04.5 Basho Results Model.md
@@ -101,7 +106,7 @@ public meaning requires grouped reference, before, current/after and comparison
 structure. This does not decide that ordinary flat table PAs should be recast
 into the same shape.
 
-## Current Implementation Status
+## Last Documented Implementation Status
 
 Implemented and verified:
 
@@ -125,9 +130,10 @@ Implemented and verified:
   Career Length producer's longest-careers output, but it is no longer a view
   owned by the Career Length page.
 
-Known gaps:
+Known gaps at the end of active `make_site2` development:
 
-- Selected-History coherence is the active production P0. `build_site(...)`
+- Selected-History coherence was the production P0 when active development
+  ended. `build_site(...)`
   accepts an explicit `History`/`history_zip`, but only Basho Results is
   currently derived from that resolved History. Other promoted PA inputs are
   copied from existing producer outputs without selected-History validation.
